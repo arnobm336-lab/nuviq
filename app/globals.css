@@ -6027,8 +6027,8 @@ html[data-mode="light"] .logo-mark.footer-logo::before {
 }
 
 .spotlight-sound-badge {
-  top: 16px;
-  left: 16px
+  top: 40px;
+  left: 8px
 }
 
 /* ===== Pricing rate card: delivery under name, bigger price ===== */
@@ -6113,6 +6113,7 @@ html {
 .nav.nav-hidden:not(.nav-scrolled) {
   transform: translate(-50%, -110%)
 }
+
 /* ===== Spotlight video: full frame, no crop + volume slider ===== */
 .spotlight-frame video {
   aspect-ratio: 16/9;
