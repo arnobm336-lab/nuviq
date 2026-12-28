@@ -40,15 +40,35 @@ export default function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
   const [beam, setBeam] = useState({ x: 0, y: 0, len: 0, angle: 0, on: false });
-  const aimBeam = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const hoveredRef = useRef<HTMLAnchorElement | null>(null);
+  const computeBeam = (target: HTMLAnchorElement) => {
     const header = headerRef.current, logo = logoRef.current;
     if (!header || !logo) return;
-    const h = header.getBoundingClientRect(), l = logo.getBoundingClientRect(), t = e.currentTarget.getBoundingClientRect();
-    const fx = scrolled ? 0.30 : 0.46, fy = scrolled ? 0.28 : 0.20; // beam origin: capsule vs normal navbar
+    const h = header.getBoundingClientRect(), l = logo.getBoundingClientRect(), t = target.getBoundingClientRect();
+    const capsule = header.classList.contains("nav-scrolled");
+    const fx = capsule ? 0.30 : 0.46, fy = capsule ? 0.28 : 0.20; // beam origin: capsule vs normal navbar
     const ox = l.left - h.left + l.width * fx, oy = l.top - h.top + l.height * fy; // logo lamp light
     const tx = t.left - h.left + t.width / 2, ty = t.top - h.top + t.height / 2;
     setBeam({ x: ox, y: oy, len: Math.hypot(tx - ox, ty - oy), angle: Math.atan2(ty - oy, tx - ox) * 180 / Math.PI, on: true });
   };
+  const aimBeam = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    hoveredRef.current = e.currentTarget;
+    computeBeam(e.currentTarget);
+  };
+  // Keep the beam glued to the hovered link every frame, so it follows
+  // smoothly through capsule<->normal morphs, scrolling and page changes.
+  useEffect(() => {
+    if (!beam.on) return;
+    let raf = 0;
+    const loop = () => {
+      const target = hoveredRef.current;
+      if (target && target.isConnected) computeBeam(target);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [beam.on]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -74,7 +94,7 @@ export default function Navbar() {
           <LogoMark width={150} />
         </Link>
         <span className={`nav-beam ${beam.on ? "on" : ""}`} style={{ left: beam.x, top: beam.y, width: beam.len, transform: `rotate(${beam.angle}deg)` }} aria-hidden="true" />
-        <nav className="nav-links" onMouseLeave={() => setBeam(b => ({ ...b, on: false }))}>
+        <nav className="nav-links" onMouseLeave={() => { hoveredRef.current = null; setBeam(b => ({ ...b, on: false })); }}>
           {LINKS.map(([label, href]) => (
             <Link key={href} href={href} onMouseEnter={aimBeam} className={pathname === href ? "active" : ""}><span>{label}</span></Link>
           ))}

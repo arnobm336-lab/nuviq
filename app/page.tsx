@@ -188,7 +188,7 @@ export default function Home() {
 
         </div>
         <div className="process">
-          {processSteps.map(([n, t]) => <div key={n} data-reveal><b>{n}</b><h3>{t}</h3><span className="process-arrow" aria-hidden="true">→</span></div>)}
+          {processSteps.map(([n, t], i) => <div key={n} data-reveal><b>{n}</b><h3>{t}</h3>{i < processSteps.length - 1 && <span className="process-arrow" aria-hidden="true">→</span>}</div>)}
         </div>
       </div></section>
 

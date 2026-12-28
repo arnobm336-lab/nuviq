@@ -20,7 +20,7 @@ export default function StudioPage() {
         <div className="section-head" style={{ marginTop: 100 }}>
           <div><p className="eyebrow" data-reveal>Process</p><h2 data-reveal>How a film gets made</h2></div>
         </div>
-        <div className="process">{processSteps.map(([n, t]) => <div key={n} data-reveal><b>{n}</b><h3>{t}</h3><span className="process-arrow" aria-hidden="true">→</span></div>)}</div>
+        <div className="process">{processSteps.map(([n, t], i) => <div key={n} data-reveal><b>{n}</b><h3>{t}</h3>{i < processSteps.length - 1 && <span className="process-arrow" aria-hidden="true">→</span>}</div>)}</div>
         <div style={{ textAlign: "center", marginTop: 80 }}>
           <h2 data-reveal style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", marginBottom: 22 }}>Meet us on a call.</h2>
           <Link href="/contact" className="btn btn-gold" data-reveal>Book 15 minutes ↗</Link>

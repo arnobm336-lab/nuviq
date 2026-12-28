@@ -3194,7 +3194,7 @@ html[data-mode="light"] .trusted-logo:hover {
   z-index: 0;
   opacity: 0;
   transform-origin: left center;
-  transition: opacity .45s ease, width .55s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1), left .55s ease, top .55s ease;
+  transition: opacity .45s ease; /* position is tracked per-frame in Navbar.tsx */
   background: linear-gradient(90deg, rgba(255, 238, 196, .55), rgba(232, 200, 140, .28) 45%, rgba(214, 198, 168, .12) 80%, transparent);
   clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%);
   filter: blur(6px)
