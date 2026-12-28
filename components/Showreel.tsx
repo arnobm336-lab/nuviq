@@ -85,7 +85,7 @@ export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClass
   if (!src || src.kind === "file") {
     return (
       <>
-        <video ref={videoRef} autoPlay muted loop playsInline preload="auto" poster={poster}
+        <video ref={videoRef} autoPlay muted loop playsInline preload="auto" poster={poster} controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()}
           aria-label="NUVIQ showreel">
           <source src={videoUrl} type={videoUrl.endsWith(".webm") ? "video/webm" : "video/mp4"} />
         </video>

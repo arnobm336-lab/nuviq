@@ -30,7 +30,7 @@ export default function WorkCasePage({ params }: { params: Promise<{ slug: strin
           <p className="case-brand">NUVIQ <span>AI STUDIO</span></p>
           <div className={`case-player ${ratio === "9:16" ? "case-vertical" : ""}`}>
             {src && (src.kind === "file" ? (
-              <video src={src.url} autoPlay controls playsInline />
+              <video src={src.url} autoPlay controls playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()} />
             ) : (
               <iframe title={cur.title} src={playerEmbed(src) ?? undefined}
                 allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />

@@ -24,7 +24,7 @@ export function VimeoCard({ item, large }: { item: WorkItem; large?: boolean }) 
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={item.poster} alt={item.title} loading="lazy" />
           {hover && src && (src.kind === "file" ? (
-            <video src={src.url} autoPlay muted loop playsInline />
+            <video src={src.url} autoPlay muted loop playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()} />
           ) : (
             <iframe title={`${item.title} preview`} src={previewEmbed(src) ?? undefined}
               allow="autoplay; fullscreen" loading="lazy" />
