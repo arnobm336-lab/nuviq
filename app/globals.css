@@ -6144,3 +6144,16 @@ html {
 .founders-layout .team-card:first-child .team-photo {
   background: #82001e
 }
+
+/* Hero video: whole 16:9 frame visible, no top/bottom crop */
+.video-first {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16/9;
+  max-height: 100svh
+}
+
+.video-first video,
+.video-first iframe {
+  object-fit: contain
+}
