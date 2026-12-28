@@ -6203,3 +6203,25 @@ html {
   height: 100%;
   object-fit: contain
 }
+
+/* Hero video exempt from 90% site zoom: counter-zoom, true full screen, no blur */
+.video-first {
+  zoom: calc(1 / .9);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: 100svh;
+  min-height: 560px;
+  padding: 0;
+  background: #050505
+}
+
+.video-first::before {
+  content: none
+}
+
+.video-first video,
+.video-first iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
