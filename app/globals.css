@@ -1503,13 +1503,11 @@ footer {
 }
 
 .preloader-curtain.left {
-  left: 0;
-  border-right: 1px solid var(--line)
+  left: 0
 }
 
 .preloader-curtain.right {
-  right: 0;
-  border-left: 1px solid var(--line)
+  right: 0
 }
 
 .preloader-out .preloader-curtain.left {
@@ -5000,7 +4998,7 @@ html[data-mode="light"] .concept h2 em {
 
 /* Login button premium text colour — light mode normal state */
 html[data-mode="light"] .nav-login {
-  color: white;
+  color: #8A6D2F
 }
 
 .nav-scrolled .nav-login {
@@ -5343,8 +5341,8 @@ html[data-mode="dark"] .trusted-logo:hover {
 }
 
 .logo-mark.footer-logo::before {
-  left: 46% !important;
-  top: -14% !important
+  left: 23% !important;
+  top: 12% !important
 }
 
 /* Footer: beam removed, round lamp lighting flicker only */
