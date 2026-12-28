@@ -20,9 +20,11 @@ export default function WorkCasePage({ params }: { params: Promise<{ slug: strin
   const src = parseVideo(("videoUrl" in cur ? (cur as { videoUrl?: string }).videoUrl : undefined)) ?? parseVideo(cur.vimeoId);
   const searchParams = useSearchParams();
   const ratio = searchParams.get("ratio") === "9:16" ? "9:16" : ratioOf(cur);
-  const similar = ratio === "9:16"
-    ? work.filter(w => w.title !== cur.title).slice(0, 4) // reel rail: all shown as 9:16
-    : work.filter(w => w.title !== cur.title && ratioOf(w) === ratio);
+  const similar = reel
+    ? reels.filter(r => r.slug !== reel.slug).slice(0, 4).map(r => ({ title: r.title, client: "NUVIQ Original", service: "AI Commercial", poster: r.poster, duration: r.duration, slug: r.slug }))
+    : ratio === "9:16"
+      ? work.filter(w => w.title !== cur.title).slice(0, 4).map(w => ({ ...w, slug: slugify(w.title) }))
+      : work.filter(w => w.title !== cur.title && ratioOf(w) === ratio).map(w => ({ ...w, slug: slugify(w.title) }));
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
   const shareText = `${cur.title} — ${cur.client} | NUVIQ AI Studio`;
 
@@ -105,7 +107,7 @@ export default function WorkCasePage({ params }: { params: Promise<{ slug: strin
           <h3>Similar {ratio} films</h3>
           <div className={`case-similar ${ratio === "9:16" ? "sim-vertical" : ""}`}>
             {similar.map(w => (
-              <Link key={w.title} href={`/work/${slugify(w.title)}${ratio === "9:16" ? "?ratio=9:16" : ""}`} className="sim-card">
+              <Link key={w.title} href={`/work/${w.slug}${ratio === "9:16" ? "?ratio=9:16" : ""}`} className="sim-card">
                 <span className="sim-media"><img src={w.poster} alt={w.title} loading="lazy" /><i>▶</i><em>{w.duration}</em></span>
                 <b>{w.title}</b><span>{w.client} · {w.service}</span>
               </Link>
