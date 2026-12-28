@@ -1,13 +1,14 @@
 "use client";
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
-export type CurrencyCode = "BDT" | "USD" | "EUR" | "GBP" | "INR";
+export type CurrencyCode = "BDT" | "USD" | "EUR" | "GBP" | "JPY" | "INR";
 // Indicative rates from BDT — update in one place, or wire to a live FX API.
 export const RATES: Record<CurrencyCode, { rate: number; symbol: string; label: string }> = {
   BDT: { rate: 1, symbol: "৳", label: "BDT ৳" },
   USD: { rate: 0.0083, symbol: "$", label: "USD $" },
   EUR: { rate: 0.0076, symbol: "€", label: "EUR €" },
   GBP: { rate: 0.0065, symbol: "£", label: "GBP £" },
+  JPY: { rate: 1.29, symbol: "¥", label: "JPY ¥" },
   INR: { rate: 0.69, symbol: "₹", label: "INR ₹" },
 };
 
@@ -24,7 +25,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   const setCurrency = (c: CurrencyCode) => { setCurrencyState(c); localStorage.setItem("nuviq-currency", c); };
   const format = (bdt: number) => {
     const v = bdt * RATES[currency].rate;
-    const rounded = currency === "BDT" || currency === "INR" ? Math.round(v / 100) * 100 : Math.round(v / 5) * 5;
+    const rounded = currency === "BDT" || currency === "INR" || currency === "JPY" ? Math.round(v / 100) * 100 : Math.round(v / 5) * 5;
     return `${RATES[currency].symbol}${rounded.toLocaleString("en-US")}`;
   };
   return <Ctx.Provider value={{ currency, setCurrency, format }}>{children}</Ctx.Provider>;
