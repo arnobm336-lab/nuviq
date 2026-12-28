@@ -6312,3 +6312,10 @@ img, video {
   color: #e0245e;
   border-color: #e0245e
 }
+
+/* Hero volume slider: top-right, YouTube-style show/hide like spotlight */
+.video-volume.hero-volume {
+  top: 18px;
+  right: 18px;
+  left: auto
+}

@@ -9,7 +9,7 @@ import { parseVideo, playerEmbed } from "@/lib/video";
  * `label` prefixes the badge text (hero: "Showreel — ").
  */
 export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClassName = "", control = "badge" }:
-  { videoUrl: string; poster?: string; label?: string; badgeClassName?: string; control?: "badge" | "volume" }) {
+  { videoUrl: string; poster?: string; label?: string; badgeClassName?: string; control?: "badge" | "volume" | "both" }) {
   const src = parseVideo(videoUrl);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [soundOn, setSoundOn] = useState(false);
@@ -20,7 +20,7 @@ export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClass
   // YouTube-style: slider shows on mouse move over the video,
   // hides after 2.5s idle or when the mouse leaves.
   useEffect(() => {
-    if (control !== "volume") return;
+    if (control === "badge") return;
     const frame = sliderRef.current?.parentElement;
     if (!frame) return;
     let timer: ReturnType<typeof setTimeout>;
@@ -54,7 +54,7 @@ export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClass
     const v = videoRef.current;
     if (v) {
       v.muted = soundOn; // currently on -> mute; currently off -> unmute
-      if (!soundOn) { v.volume = 1; v.play().catch(() => {}); }
+      if (!soundOn) { v.volume = 1; setVolume(100); v.play().catch(() => {}); } else setVolume(0);
       setSoundOn(!soundOn);
     } else {
       setSoundOn(!soundOn); // iframe: re-render embed with/without mute
@@ -66,21 +66,24 @@ export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClass
     const v = videoRef.current; if (!v) return;
     v.volume = value / 100;
     v.muted = value === 0;
+    setSoundOn(value > 0);
     if (value > 0) v.play().catch(() => {});
   };
 
-  const badge = control === "volume" ? (
-    <div ref={sliderRef} className={`video-volume ${sliderVisible ? "show" : ""} ${badgeClassName}`}>
+  const slider = (
+    <div ref={sliderRef} className={`video-volume ${sliderVisible ? "show" : ""} ${control === "both" ? "hero-volume" : badgeClassName}`}>
       <span aria-hidden="true">{volume === 0 ? "🔇" : volume < 50 ? "🔉" : "🔊"}</span>
       <input type="range" min={0} max={100} value={volume} aria-label="Video volume"
         onChange={e => changeVolume(Number(e.target.value))} />
     </div>
-  ) : (
+  );
+  const soundBadge = (
     <button type="button" className={`video-first-badge ${badgeClassName}`} onClick={toggleSound}
       aria-pressed={soundOn} aria-label={soundOn ? "Turn sound off" : "Turn sound on"}>
       {soundOn ? `🔊 ${label}sound on` : `🔇 ${label}sound off`}
     </button>
   );
+  const badge = control === "volume" ? slider : control === "both" ? <>{soundBadge}{slider}</> : soundBadge;
 
   if (!src || src.kind === "file") {
     return (

@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <section className="video-first">
-        <Showreel videoUrl={showreel.videoUrl} poster={showreel.poster} />
+        <Showreel videoUrl={showreel.videoUrl} poster={showreel.poster} control="both" />
         <div className="scroll-hint">Scroll</div>
       </section>
 
