@@ -1,0 +1,28 @@
+# NUVIQ AI Studio — Render Blueprint
+# Deploy: Render Dashboard -> New -> Blueprint -> select this repo (branch: main).
+# Render will ask for the sync: false values below before the first build.
+# NEXT_PUBLIC_SITE_URL example: https://nuviq.onrender.com
+# (use your custom domain instead if you connect one; if the service name
+#  "nuviq" is taken, Render adds a suffix to the onrender.com URL —
+#  update NEXT_PUBLIC_SITE_URL to match and redeploy.)
+services:
+  - type: web
+    name: nuviq
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: NEXT_PUBLIC_CONTACT_EMAIL
+        sync: false
+      - key: NEXT_PUBLIC_FORM_ENDPOINT
+        sync: false
