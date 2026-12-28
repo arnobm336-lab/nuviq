@@ -5876,3 +5876,80 @@ html[data-mode="dark"] .dash-palette {
 html[data-mode="light"] .logo-mark.footer-logo::before {
   display: none;
 }
+/* ===== Spotlight copy: bigger eyebrow / heading / button ===== */
+.spotlight-copy .eyebrow {
+  font-size: 1rem
+}
+
+.spotlight-copy h2 {
+  font-size: clamp(3rem, 6vw, 5.2rem);
+  line-height: 1.05;
+  margin-top: 18px
+}
+
+.spotlight-copy .btn {
+  padding: 20px 42px;
+  font-size: 1.15rem
+}
+
+/* ===== Scroll-top: arrow + % packed inside the circle ===== */
+.scroll-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0
+}
+
+.scroll-top i {
+  font-size: .9rem;
+  line-height: .95
+}
+
+.scroll-top span {
+  font-size: .68rem;
+  line-height: .95;
+  margin-top: -1px
+}
+
+/* ===== Chatbot WhatsApp button ===== */
+.chat-whatsapp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 14px 12px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: #25D366;
+  color: #fff;
+  font-weight: 700;
+  font-size: .95rem;
+  text-decoration: none;
+  transition: transform .3s, box-shadow .3s;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, .3)
+}
+
+.chat-whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(37, 211, 102, .45)
+}
+
+.chat-whatsapp svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  fill: #fff
+}
+
+.chat-whatsapp span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25
+}
+
+.chat-whatsapp small {
+  font-size: .78rem;
+  font-weight: 600;
+  opacity: .9
+}

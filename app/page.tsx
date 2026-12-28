@@ -92,7 +92,7 @@ export default function Home() {
       </div></section>
 
       <section className="section spotlight-product"><div className="wrap spotlight-grid">
-        <div>
+        <div className="spotlight-copy">
           <p className="eyebrow" data-reveal>AI Product Film</p>
           <h2 data-reveal>Ads that look<br />like a shoot.</h2>
           <Link href="/services" className="btn btn-gold" data-reveal>Order now ↗</Link>
