@@ -5000,7 +5000,7 @@ html[data-mode="light"] .concept h2 em {
 
 /* Login button premium text colour — light mode normal state */
 html[data-mode="light"] .nav-login {
-  color: #8A6D2F
+  color: white;
 }
 
 .nav-scrolled .nav-login {
