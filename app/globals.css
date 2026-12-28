@@ -6315,7 +6315,7 @@ img, video {
 
 /* Hero volume slider: top-right, YouTube-style show/hide like spotlight */
 .video-volume.hero-volume {
-  top: 18px;
-  right: 18px;
+  top: 104px;
+  right: clamp(18px, 4vw, 54px);
   left: auto
 }
