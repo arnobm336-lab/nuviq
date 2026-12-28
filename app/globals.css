@@ -3188,9 +3188,8 @@ html[data-mode="light"] .trusted-logo:hover {
 /* Navlink spotlight: beam from the logo lamp light to the hovered link */
 .nav-beam {
   position: absolute;
-  height: 44px;
-  margin-top: -25px;
-  margin-left: 20px;
+  height: clamp(30px, 4.5vw, 44px);
+  translate: clamp(12px, 1.5vw, 20px) -50%;
   pointer-events: none;
   z-index: 0;
   opacity: 0;
@@ -3203,6 +3202,11 @@ html[data-mode="light"] .trusted-logo:hover {
 
 .nav-beam.on {
   opacity: 1
+}
+
+/* Normal navbar (not capsule): beam sits slightly lower */
+.nav:not(.nav-scrolled) .nav-beam {
+  translate: clamp(12px, 1.5vw, 20px) calc(-50% + 6px)
 }
 
 .nav-logo,
@@ -5954,6 +5958,7 @@ html[data-mode="light"] .logo-mark.footer-logo::before {
   font-weight: 600;
   opacity: .9
 }
+
 /* ===== Capsule navbar width ===== */
 .nav.nav-scrolled {
   width: min(var(--page-width, 1320px), calc(100vw - (var(--page-pad, 24px) * 2)));
