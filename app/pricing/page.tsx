@@ -45,7 +45,8 @@ export default function PricingPage() {
         <div className="service-list">
           {services.map(s => (
             <div key={s.slug} className="service-row" data-reveal>
-              <span className="num">✦</span><h3>{s.name}</h3><p>{s.days}</p>
+              <span className="num">✦</span>
+              <div className="service-main"><h3>{s.name}</h3><p className="service-delivery">Delivery time: {s.days}</p></div>
               <div className="service-price"><b><Price bdt={s.priceBDT} /></b><span>{s.unit}</span></div>
             </div>
           ))}

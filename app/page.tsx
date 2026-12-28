@@ -98,7 +98,7 @@ export default function Home() {
           <Link href="/services" className="btn btn-gold" data-reveal>Order now ↗</Link>
         </div>
         <div className="spotlight-frame" data-reveal>
-          <img src={work[0].poster} alt="Product film still under spotlight" />
+          <Showreel videoUrl="/videos/spotlight-film.webm" label="" badgeClassName="spotlight-sound-badge" />
           <span className="spotlight-beam" aria-hidden="true" />
         </div>
       </div></section>
@@ -188,7 +188,7 @@ export default function Home() {
 
         </div>
         <div className="process">
-          {processSteps.map(([n, t]) => <div key={n} data-reveal><b>{n}</b><h3>{t}</h3></div>)}
+          {processSteps.map(([n, t]) => <div key={n} data-reveal><b>{n}</b><h3>{t}</h3><span className="process-arrow" aria-hidden="true">→</span></div>)}
         </div>
       </div></section>
 

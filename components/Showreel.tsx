@@ -3,11 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import { parseVideo, playerEmbed } from "@/lib/video";
 
 /**
- * First-load showreel: autoplay muted with media controls, whatever the source.
- * Badge reads "Showreel — sound off" by default; turning sound on (badge click
- * or the player's own volume control) flips it to "Showreel — sound on".
+ * Autoplay-muted video with NO media controls — only a sound on/off badge.
+ * Sound is off by default; clicking the badge turns it on, clicking again mutes.
+ * `label` prefixes the badge text (hero: "Showreel — ", spotlight: "").
  */
-export function Showreel({ videoUrl, poster }: { videoUrl: string; poster?: string }) {
+export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClassName = "" }:
+  { videoUrl: string; poster?: string; label?: string; badgeClassName?: string }) {
   const src = parseVideo(videoUrl);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [soundOn, setSoundOn] = useState(false);
@@ -33,18 +34,17 @@ export function Showreel({ videoUrl, poster }: { videoUrl: string; poster?: stri
   };
 
   const badge = (
-    <button type="button" className="video-first-badge" onClick={toggleSound}
-      aria-pressed={soundOn} aria-label={soundOn ? "Mute showreel" : "Unmute showreel"}>
-      {soundOn ? "🔊 Showreel — sound on" : "🔇 Showreel — sound off"}
+    <button type="button" className={`video-first-badge ${badgeClassName}`} onClick={toggleSound}
+      aria-pressed={soundOn} aria-label={soundOn ? "Turn sound off" : "Turn sound on"}>
+      {soundOn ? `🔊 ${label}sound on` : `🔇 ${label}sound off`}
     </button>
   );
 
   if (!src || src.kind === "file") {
     return (
       <>
-        <video ref={videoRef} autoPlay muted loop playsInline controls preload="auto" poster={poster}
-          aria-label="NUVIQ showreel"
-          onVolumeChange={(e) => setSoundOn(!e.currentTarget.muted && e.currentTarget.volume > 0)}>
+        <video ref={videoRef} autoPlay muted loop playsInline preload="auto" poster={poster}
+          aria-label="NUVIQ showreel">
           <source src={videoUrl} type={videoUrl.endsWith(".webm") ? "video/webm" : "video/mp4"} />
         </video>
         {badge}

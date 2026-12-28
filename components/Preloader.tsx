@@ -57,6 +57,7 @@ export default function Preloader() {
           <div className="preloader-core">
             <div className="preloader-logo-wrap">
               <Image src="/images/nuviq-logo.webp" alt="NUVIQ AI Studio" width={560} height={560} priority className="preloader-logo" />
+              <span className="preloader-lamp" aria-hidden="true" />
               <span className="preloader-shine" />
             </div>
             <div className="preloader-filmstrip" aria-hidden="true"><span /></div>

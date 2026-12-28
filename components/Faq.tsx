@@ -12,8 +12,8 @@ export default function Faq() {
   const [open, setOpen] = useState(0);
   return (
     <section className="section faq"><div className="wrap">
-      <p className="eyebrow" data-reveal>Questions people ask</p>
-      <h2 data-reveal style={{ margin: "16px 0 34px" }}>Frequently asked <em>questions</em></h2>
+      <p className="eyebrow faq-eyebrow" data-reveal>Questions people ask</p>
+      <h2 className="faq-title" data-reveal style={{ margin: "16px 0 34px" }}>Frequently asked <em>questions</em></h2>
       <div className="faq-list" data-reveal>
         {FAQS.map(([q, a], i) => (
           <div key={q} className={`faq-item ${open === i ? "open" : ""}`}>

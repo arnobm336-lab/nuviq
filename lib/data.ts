@@ -12,7 +12,7 @@ export const services = [
 //   YouTube: "https://www.youtube.com/watch?v=XXXXXXXXXXX"
 //   Direct:  "https://…/showreel.mp4" (or .webm, as now)
 export const showreel = {
-  videoUrl: "/videos/showreel.mp4",
+  videoUrl: "/videos/hero-showreel.webm",
   poster: "/images/showreel-poster.webp",
 };
 
