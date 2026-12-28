@@ -5001,6 +5001,10 @@ html[data-mode="light"] .nav-login {
   color: black
 }
 
+html[data-mode="light"] .nav-scrolled .nav-login {
+  color: white
+}
+
 .nav-scrolled .nav-login {
   color: #F5E1A5
 }

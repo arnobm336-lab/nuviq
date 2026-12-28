@@ -87,14 +87,14 @@ export default function Home() {
           ))}
         </div>
         <div className="brand-stats" data-reveal>
-          <span><b>14+</b> brands</span><span><b>0</b> shoots booked</span><span><b>2–5 days</b> delivery</span>
+          <span><b>14+</b> brands</span><span><b>2–5 days</b> delivery</span>
         </div>
       </div></section>
 
       <section className="section spotlight-product"><div className="wrap spotlight-grid">
         <div>
           <p className="eyebrow" data-reveal>AI Product Film</p>
-          <h2 data-reveal>Ads that look<br />like a <em>shoot.</em></h2>
+          <h2 data-reveal>Ads that look<br />like a shoot.</h2>
           <Link href="/services" className="btn btn-gold" data-reveal>Order now ↗</Link>
         </div>
         <div className="spotlight-frame" data-reveal>
