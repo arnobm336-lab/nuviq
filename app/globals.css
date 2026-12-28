@@ -6158,3 +6158,20 @@ html {
 .video-first iframe {
   object-fit: contain
 }
+
+/* Hero video: full screen, full width, no padding */
+.video-first {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: 100svh;
+  min-height: 560px;
+  aspect-ratio: auto;
+  padding: 0
+}
+
+.video-first video,
+.video-first iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
