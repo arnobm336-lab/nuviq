@@ -14,6 +14,32 @@ export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClass
   const videoRef = useRef<HTMLVideoElement>(null);
   const [soundOn, setSoundOn] = useState(false);
   const [volume, setVolume] = useState(0);
+  const [sliderVisible, setSliderVisible] = useState(false);
+  const sliderRef = useRef<HTMLDivElement>(null);
+
+  // YouTube-style: slider shows on mouse move over the video,
+  // hides after 2.5s idle or when the mouse leaves.
+  useEffect(() => {
+    if (control !== "volume") return;
+    const frame = sliderRef.current?.parentElement;
+    if (!frame) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const show = () => {
+      setSliderVisible(true);
+      clearTimeout(timer);
+      timer = setTimeout(() => setSliderVisible(false), 2500);
+    };
+    const hide = () => { clearTimeout(timer); setSliderVisible(false); };
+    frame.addEventListener("mousemove", show);
+    frame.addEventListener("touchstart", show, { passive: true });
+    frame.addEventListener("mouseleave", hide);
+    return () => {
+      clearTimeout(timer);
+      frame.removeEventListener("mousemove", show);
+      frame.removeEventListener("touchstart", show);
+      frame.removeEventListener("mouseleave", hide);
+    };
+  }, [control]);
 
   useEffect(() => {
     const v = videoRef.current; if (!v) return;
@@ -44,7 +70,7 @@ export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClass
   };
 
   const badge = control === "volume" ? (
-    <div className={`video-volume ${badgeClassName}`}>
+    <div ref={sliderRef} className={`video-volume ${sliderVisible ? "show" : ""} ${badgeClassName}`}>
       <span aria-hidden="true">{volume === 0 ? "🔇" : volume < 50 ? "🔉" : "🔊"}</span>
       <input type="range" min={0} max={100} value={volume} aria-label="Video volume"
         onChange={e => changeVolume(Number(e.target.value))} />
