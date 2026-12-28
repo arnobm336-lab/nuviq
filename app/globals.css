@@ -6142,15 +6142,16 @@ html {
 }
 /* Safran founder photo: red fills the round frame, no black showing */
 .founders-layout .team-card:first-child .team-photo {
-  background: #82001e
+  background: transparent /* same as Salwa & Arnob photos */
 }
 
 /* Hero video: whole 16:9 frame visible, no top/bottom crop */
 .video-first {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
   height: auto;
   min-height: 0;
-  aspect-ratio: 16/9;
-  max-height: 100svh
+  aspect-ratio: 16/9
 }
 
 .video-first video,

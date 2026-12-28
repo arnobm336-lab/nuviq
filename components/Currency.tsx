@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
-export type CurrencyCode = "BDT" | "USD" | "EUR" | "GBP" | "JPY" | "INR";
+export type CurrencyCode = "BDT" | "USD" | "EUR" | "GBP" | "JPY" | "CAD" | "AUD" | "NZD" | "CHF" | "AED" | "INR";
 // Indicative rates from BDT — update in one place, or wire to a live FX API.
 export const RATES: Record<CurrencyCode, { rate: number; symbol: string; label: string }> = {
   BDT: { rate: 1, symbol: "৳", label: "BDT ৳" },
@@ -9,6 +9,11 @@ export const RATES: Record<CurrencyCode, { rate: number; symbol: string; label: 
   EUR: { rate: 0.0076, symbol: "€", label: "EUR €" },
   GBP: { rate: 0.0065, symbol: "£", label: "GBP £" },
   JPY: { rate: 1.29, symbol: "¥", label: "JPY ¥" },
+  CAD: { rate: 0.0119, symbol: "$", label: "CAD $" },
+  AUD: { rate: 0.0128, symbol: "$", label: "AUD $" },
+  NZD: { rate: 0.0143, symbol: "$", label: "NZD $" },
+  CHF: { rate: 0.0073, symbol: "CHF ", label: "CHF" },
+  AED: { rate: 0.0305, symbol: "AED ", label: "AED" },
   INR: { rate: 0.69, symbol: "₹", label: "INR ₹" },
 };
 
