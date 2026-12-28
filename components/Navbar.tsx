@@ -44,7 +44,8 @@ export default function Navbar() {
     const header = headerRef.current, logo = logoRef.current;
     if (!header || !logo) return;
     const h = header.getBoundingClientRect(), l = logo.getBoundingClientRect(), t = e.currentTarget.getBoundingClientRect();
-    const ox = l.left - h.left + l.width * 0.30, oy = l.top - h.top + l.height * 0.28; // logo lamp light
+    const fx = scrolled ? 0.30 : 0.38, fy = scrolled ? 0.28 : 0.35; // beam origin: capsule vs normal navbar
+    const ox = l.left - h.left + l.width * fx, oy = l.top - h.top + l.height * fy; // logo lamp light
     const tx = t.left - h.left + t.width / 2, ty = t.top - h.top + t.height / 2;
     setBeam({ x: ox, y: oy, len: Math.hypot(tx - ox, ty - oy), angle: Math.atan2(ty - oy, tx - ox) * 180 / Math.PI, on: true });
   };
@@ -60,6 +61,11 @@ export default function Navbar() {
     return () => removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => { setMenu(false); setCurOpen(false); }, [pathname]);
+  useEffect(() => { // beam coordinates go stale on resize — hide until next hover
+    const off = () => setBeam(b => ({ ...b, on: false }));
+    addEventListener("resize", off);
+    return () => removeEventListener("resize", off);
+  }, []);
 
   return (
     <>
