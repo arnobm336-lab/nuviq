@@ -6231,3 +6231,20 @@ html {
 .video-first iframe {
   object-fit: fill
 }
+
+/* Hero video: height grows with width at exact 16:9 — no crop, no stretch */
+.video-first {
+  zoom: calc(1 / .9);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: calc(100vw * 9 / 16);
+  min-height: 0;
+  padding: 0
+}
+
+.video-first video,
+.video-first iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover
+}
