@@ -1,0 +1,118 @@
+// NUVIQ backend schema — PostgreSQL (Neon/Supabase), pooled URL for serverless, direct URL for migrations.
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL"); directUrl = env("DIRECT_URL") }
+
+enum Role { USER ADMIN }
+enum BookingStatus { PENDING CONFIRMED CANCELLED COMPLETED }
+enum QuotationStatus { DRAFT SENT ACCEPTED REJECTED PAID }
+
+model User {
+  id String @id @default(cuid())
+  name String
+  email String @unique
+  passwordHash String?
+  role Role @default(USER)
+  emailVerified DateTime?
+  avatarUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  accounts Account[]; sessions Session[]
+  calls CallBooking[]; documents Document[]; quotations Quotation[]
+  applications JobApplication[]; notifications Notification[]; auditLogs AuditLog[]
+  @@index([role])
+}
+model Account {
+  id String @id @default(cuid())
+  userId String; type String; provider String; providerAccountId String
+  refresh_token String?; access_token String?; expires_at Int?; token_type String?; scope String?; id_token String?
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@unique([provider,providerAccountId]); @@index([userId])
+}
+model Session {
+  id String @id @default(cuid())
+  sessionToken String @unique; userId String; expires DateTime
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@index([userId])
+}
+model VerificationToken {
+  identifier String; token String @unique; expires DateTime
+  @@unique([identifier,token])
+}
+model PasswordResetToken {
+  id String @id @default(cuid())
+  userId String; tokenHash String @unique; expires DateTime; createdAt DateTime @default(now())
+  @@index([userId])
+}
+model Video {
+  id String @id @default(cuid())
+  vimeoId String; title String; slug String @unique; category String
+  published Boolean @default(true); order Int @default(0)
+  createdAt DateTime @default(now()); projects Project[]
+  @@index([published,order]); @@index([category])
+}
+model Image {
+  id String @id @default(cuid())
+  url String; alt String; category String; order Int @default(0)
+  projectId String?; project Project? @relation(fields:[projectId],references:[id],onDelete:SetNull)
+  @@index([category,order])
+}
+model Project {
+  id String @id @default(cuid())
+  title String; slug String @unique; client String; category String; year Int
+  videoId String?; video Video? @relation(fields:[videoId],references:[id],onDelete:SetNull)
+  images Image[]; createdAt DateTime @default(now())
+  @@index([category,year])
+}
+model CallBooking {
+  id String @id @default(cuid())
+  userId String; startsAt DateTime; timezone String @default("Asia/Dhaka")
+  status BookingStatus @default(PENDING); notes String?
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@index([userId,startsAt]); @@index([status])
+}
+model Quotation {
+  id String @id @default(cuid())
+  userId String; currency String @default("BDT"); status QuotationStatus @default(DRAFT)
+  total Decimal @default(0); createdAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  items QuotationItem[]
+  @@index([userId,status])
+}
+model QuotationItem {
+  id String @id @default(cuid())
+  quotationId String; description String; quantity Int @default(1); unitPrice Decimal
+  quotation Quotation @relation(fields:[quotationId],references:[id],onDelete:Cascade)
+  @@index([quotationId])
+}
+model Document {
+  id String @id @default(cuid())
+  userId String; name String; url String; mimeType String; size Int
+  createdAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@index([userId])
+}
+model JobRole {
+  id String @id @default(cuid())
+  title String; slug String @unique; description String; published Boolean @default(true)
+  applications JobApplication[]; @@index([published])
+}
+model JobApplication {
+  id String @id @default(cuid())
+  userId String; jobRoleId String; coverNote String?; status String @default("APPLIED")
+  createdAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  jobRole JobRole @relation(fields:[jobRoleId],references:[id],onDelete:Cascade)
+  @@unique([userId,jobRoleId]); @@index([jobRoleId])
+}
+model Notification {
+  id String @id @default(cuid())
+  userId String; title String; body String; readAt DateTime?; createdAt DateTime @default(now())
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  @@index([userId,readAt])
+}
+model AuditLog {
+  id String @id @default(cuid())
+  userId String?; action String; meta Json?; createdAt DateTime @default(now())
+  user User? @relation(fields:[userId],references:[id],onDelete:SetNull)
+  @@index([action,createdAt])
+}

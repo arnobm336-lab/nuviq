@@ -1,0 +1,206 @@
+import Link from "next/link";
+import Image from "next/image";
+import ThreeSpotlight from "@/components/ThreeSpotlight";
+import { VimeoCard } from "@/components/Vimeo";
+import { Price } from "@/components/Currency";
+import { Showreel } from "@/components/Showreel";
+import Faq from "@/components/Faq";
+import { services, work, processSteps, showreel } from "@/lib/data";
+const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+export default function Home() {
+  return (
+    <>
+      <section className="video-first">
+        <Showreel videoUrl={showreel.videoUrl} poster={showreel.poster} />
+        <div className="scroll-hint">Scroll</div>
+      </section>
+
+      <section className="hero hero-after-video">
+        <div className="hero-shade" />
+        <ThreeSpotlight />
+        <div className="scroll-hint">Scroll</div>
+        <div className="hero-inner">
+          <p className="eyebrow" data-reveal>NUVIQ AI Studio — AI Advertising Agency</p>
+          <h1 style={{ marginTop: 22 }}>
+            <span className="hero-line"><span>Ads that look</span></span>
+            <span className="hero-line"><span>like a <em>shoot.</em></span></span>
+            <span className="hero-line"><span>Without one.</span></span>
+          </h1>
+          <div className="hero-sub">
+            <p data-reveal>AI commercials, product films &amp; UGC — directed by humans, delivered in days.</p>
+            <div className="hero-ctas" data-reveal>
+              <Link href="/contact" className="btn btn-gold">Start a project ↗</Link>
+              <Link href="/work" className="btn btn-ghost">▶ Watch the work</Link>
+            </div>
+          </div>
+          <div className="hero-stats" data-reveal>
+            <div><b>3×</b><span>more ads</span></div>
+            <div><b>5 days</b><span>first cut</span></div>
+            <div><b>70%</b><span>saved vs shoot</span></div>
+            <div><b>2</b><span>revision rounds</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div className="marquee" aria-hidden="true"><div className="marquee-track">
+        {[0, 1].map(n => (
+          <span key={n} className="marquee-set">
+            {["AI Commercials", "Product Films", "UGC Ads", "Brand Models", "Voice & Dubbing", "Motion Design", "Social Content"].map(t => (
+              <span key={t} className="marquee-item">{t}<i>✦</i></span>
+            ))}
+          </span>
+        ))}
+      </div></div>
+
+      <section className="trusted"><div className="wrap">
+        <p data-reveal>Brands that stopped booking shoots</p>
+        <div className="brand-marquee dual-marquee" data-reveal>
+          {[
+            {
+              dir: "brand-ltr", items: [
+                ["a-to-z-service", "A to Z Service"], ["deer-furniture", "DEER Furniture"],
+                ["green-architect", "Green Architect"], ["griho-sheba", "Griho Sheba A To Z"],
+                ["lalbagh-chemical", "Lalbagh Chemical"], ["lihan-electrical", "Lihan Electrical Appliances"],
+                ["physiotherapy-seba", "Physiotherapy Seba"],
+              ]
+            },
+            {
+              dir: "brand-rtl", items: [
+                ["sk-construction", "SK Construction Admixture"], ["tancoffee", "TanCoffee"],
+                ["the-scented-wash", "The Scented Wash"], ["white-property", "White Property"],
+                ["zidan-enterprise", "Zidan Enterprise"], ["rupsha", "Rupsha"], ["shahi-darbar", "Shahi Darbar"],
+              ]
+            },
+          ].map(row => (
+            <div className={`brand-row ${row.dir}`} key={row.dir}>
+              <div className="brand-track">
+                {[0, 1].map(copy => (
+                  <div className="brand-set" key={copy} aria-hidden={copy === 1}>
+                    {row.items.map(([slug, name]) => (
+                      <span key={slug} className="trusted-logo"><img src={`/images/brands/${slug}.webp`} alt={name} loading="lazy" /></span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="brand-stats" data-reveal>
+          <span><b>14+</b> brands</span><span><b>0</b> shoots booked</span><span><b>2–5 days</b> delivery</span>
+        </div>
+      </div></section>
+
+      <section className="section spotlight-product"><div className="wrap spotlight-grid">
+        <div>
+          <p className="eyebrow" data-reveal>AI Product Film</p>
+          <h2 data-reveal>Ads that look<br />like a <em>shoot.</em></h2>
+          <Link href="/services" className="btn btn-gold" data-reveal>Order now ↗</Link>
+        </div>
+        <div className="spotlight-frame" data-reveal>
+          <img src={work[0].poster} alt="Product film still under spotlight" />
+          <span className="spotlight-beam" aria-hidden="true" />
+        </div>
+      </div></section>
+
+      <div className="poster-strip" aria-hidden="true"><div className="poster-track">
+        {[0, 1].map(n => <span key={n} className="poster-set">{work.map(w => <img key={w.title + n} src={w.poster} alt="" loading="lazy" />)}</span>)}
+      </div></div>
+      <section className="section"><div className="wrap">
+        <div className="section-head">
+          <div><p className="eyebrow" data-reveal>Selected work</p><h2 data-reveal>Selected films</h2></div>
+          <p data-reveal><Link href="/work" style={{ color: "var(--gold)", fontWeight: 700 }}>See all work ↗</Link></p>
+        </div>
+        <div className="work-grid">{work.slice(0, 4).map(w => <VimeoCard key={w.title} item={w} />)}</div>
+      </div></section>
+
+      <section className="section reels-section"><div className="wrap">
+        <div className="section-head"><div><p className="eyebrow" data-reveal>Social first</p><h2 data-reveal>Ads for<br />the feed.</h2></div></div>
+        <div className="reels-row">
+          {work.slice(0, 3).map((w, i) => {
+            const phones = [
+              { cls: "phone-pixel", name: "Google Pixel" },
+              { cls: "phone-iphone", name: "iPhone" },
+              { cls: "phone-galaxy", name: "Galaxy" },
+            ];
+            const ph = phones[i % phones.length];
+            return (
+              <div key={w.title} className="phone-wrap" data-reveal>
+                <Link href={`/work/${slugify(w.title)}?ratio=9:16`} className={`phone-frame ${ph.cls}`} aria-label={`${w.title} on ${ph.name}`}>
+                  <img src={w.poster} alt={w.title} />
+                  <span className="phone-play">▶</span>
+                  <span className="phone-notch" aria-hidden="true" />
+                  <span className="phone-cam" aria-hidden="true" />
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+      </div></section>
+
+      <section className="section" style={{ paddingTop: 0 }}><div className="wrap">
+        <div className="section-head">
+          <div><p className="eyebrow" data-reveal>What we make</p><h2 data-reveal>What we make</h2></div>
+
+        </div>
+        <div className="matrix-wrap" data-reveal>
+          <table className="pricing-matrix">
+            <thead>
+              <tr>
+                <th className="matrix-corner">Per ad</th>
+                <th><span className="matrix-plan">Essential</span><span className="matrix-price"><Price bdt={5900} /></span></th>
+                <th className="matrix-featured"><span className="matrix-badge">Most Popular</span><span className="matrix-plan">Studio Pro</span><span className="matrix-price"><Price bdt={17900} /></span></th>
+                <th><span className="matrix-plan">Scale</span><span className="matrix-price"><Price bdt={48000} /></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                ["AI video ad", "1 ad", "1 ad", "Campaign pack"],
+                ["Export quality", "1080p", "4K cinematic", "4K cinematic"],
+                ["Virtual studio sets", "—", "✓", "✓"],
+                ["Voice & sound", "AI voice & music", "Premium voice & sound", "Premium voice & sound"],
+                ["Revisions", "2 rounds", "Unlimited", "Unlimited"],
+                ["Priority rendering", "—", "✓", "✓"],
+                ["Dedicated AI director", "—", "—", "✓"],
+                ["Commercial license", "✓", "✓", "✓"],
+              ].map(([feature, a, b, c]) => (
+                <tr key={feature}>
+                  <td className="matrix-feature">{feature}</td>
+                  <td>{a}</td>
+                  <td className="matrix-featured">{b}</td>
+                  <td>{c}</td>
+                </tr>
+              ))}
+              <tr className="matrix-cta-row">
+                <td />
+                <td><Link href="/#contact" className="btn btn-ghost">Choose Essential</Link></td>
+                <td className="matrix-featured"><Link href="/#contact" className="btn btn-gold">Choose Studio Pro →</Link></td>
+                <td><Link href="/#contact" className="btn btn-ghost">Choose Scale</Link></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div></section>
+
+      <section className="section" style={{ paddingTop: 0 }}><div className="wrap">
+        <div className="section-head">
+          <div><p className="eyebrow" data-reveal>How it works</p><h2 data-reveal>How it works</h2></div>
+
+        </div>
+        <div className="process">
+          {processSteps.map(([n, t]) => <div key={n} data-reveal><b>{n}</b><h3>{t}</h3></div>)}
+        </div>
+      </div></section>
+
+      <Faq />
+
+      <section className="cta"><div className="wrap">
+        {/* <Image src="/images/nuviq-logo.webp" alt="NUVIQ AI Studio" width={600} height={400} className="cta-logo " data-reveal /> */}
+        <p className="eyebrow" data-reveal>Have a product? A launch? A deadline?</p>
+        <h2 data-reveal style={{ marginTop: 20 }}>Let&apos;s make your<br /><em>next ad.</em></h2>
+        <p data-reveal>One photo. 15 minutes. Fixed quote in 24 hours.</p>
+        <Link href="/contact" className="btn btn-gold" data-reveal>Book a free call ↗</Link>
+      </div></section>
+    </>
+  );
+}

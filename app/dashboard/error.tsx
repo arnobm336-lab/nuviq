@@ -1,0 +1,1 @@
+"use client";export default function Error({reset}:{reset:()=>void}){return <div className="dash-empty"><h2>Something went wrong.</h2><button className="btn btn-gold" onClick={reset}>Try again</button></div>}

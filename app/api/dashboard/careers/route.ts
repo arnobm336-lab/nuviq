@@ -1,0 +1,7 @@
+import {NextResponse} from "next/server";import {currentUser,store} from "@/lib/auth";
+export const dynamic="force-dynamic";
+export async function GET(){const u=await currentUser();if(!u)return NextResponse.json({error:"Unauthorized"},{status:401});
+ return NextResponse.json({items:(store.data["careers"]||[]).filter((x:any)=>x.userId===u.id)})}
+export async function POST(req:Request){const u=await currentUser();if(!u)return NextResponse.json({error:"Unauthorized"},{status:401});
+ const b=await req.json().catch(()=>({}));const item={id:Date.now().toString(),userId:u.id,...b,createdAt:new Date().toISOString()};
+ (store.data["careers"]=store.data["careers"]||[]).push(item);return NextResponse.json({item})}

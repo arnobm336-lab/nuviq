@@ -1,0 +1,43 @@
+"use client";
+import { useState } from "react";
+import { parseVideo, previewEmbed } from "@/lib/video";
+import Link from "next/link";
+
+export type WorkItem = {
+  title: string; client: string; category: string; duration: string;
+  ratio?: string;
+  videoUrl?: string;
+  vimeoId?: string;
+  poster: string; service: string;
+};
+
+export const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+export function VimeoCard({ item, large }: { item: WorkItem; large?: boolean }) {
+  const [hover, setHover] = useState(false);
+  const src = parseVideo(item.videoUrl) ?? parseVideo(item.vimeoId);
+  return (
+    <>
+      <Link href={`/work/${slugify(item.title)}`} className={`work-card ${large ? "work-large" : ""}`}
+        onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} data-reveal>
+        <div className="work-media">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={item.poster} alt={item.title} loading="lazy" />
+          {hover && src && (src.kind === "file" ? (
+            <video src={src.url} autoPlay muted loop playsInline />
+          ) : (
+            <iframe title={`${item.title} preview`} src={previewEmbed(src) ?? undefined}
+              allow="autoplay; fullscreen" loading="lazy" />
+          ))}
+          <span className="play-badge">▶</span>
+          <span className="duration">{item.duration}</span>
+        </div>
+        <div className="work-meta">
+          <div><h3>{item.title}</h3><p>{item.client} · {item.service}</p></div>
+          <span className="chip">{item.category}</span>
+        </div>
+      </Link>
+
+    </>
+  );
+}
