@@ -6,6 +6,7 @@ import Preloader from "@/components/Preloader";
 import LogoMark from "@/components/LogoMark";
 import Effects from "@/components/Effects";
 import Floating from "@/components/Floating";
+import MediaGuard from "@/components/MediaGuard";
 import { CurrencyProvider } from "@/components/Currency";
 import Link from "next/link";
 
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${cinzel.variable} ${manrope.variable}`} style={{ ["--serif" as string]: "var(--font-cinzel), Georgia, serif", ["--sans" as string]: "var(--font-manrope), system-ui, sans-serif" }}>
         <CurrencyProvider>
           <Preloader />
+          <MediaGuard />
           <Effects />
           <Navbar />
           <main>{children}</main>
