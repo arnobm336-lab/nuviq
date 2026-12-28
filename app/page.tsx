@@ -87,7 +87,7 @@ export default function Home() {
           ))}
         </div>
         <div className="brand-stats" data-reveal>
-          <span><b>14+</b> brands</span><span><b>2–5 days</b> delivery</span>
+          <span><b>14+</b> brands</span><span><b>0</b> shoots booked</span><span><b>2–5 days</b> delivery</span>
         </div>
       </div></section>
 

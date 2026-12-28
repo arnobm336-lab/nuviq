@@ -4998,7 +4998,7 @@ html[data-mode="light"] .concept h2 em {
 
 /* Login button premium text colour — light mode normal state */
 html[data-mode="light"] .nav-login {
-  color: #8A6D2F
+  color: black
 }
 
 .nav-scrolled .nav-login {
@@ -5341,8 +5341,8 @@ html[data-mode="dark"] .trusted-logo:hover {
 }
 
 .logo-mark.footer-logo::before {
-  left: 23% !important;
-  top: 12% !important
+  left: 46% !important;
+  top: -13% !important
 }
 
 /* Footer: beam removed, round lamp lighting flicker only */
@@ -5868,4 +5868,8 @@ html[data-mode="dark"] .dash-palette {
   color: #000;
   font-weight: 900;
   font-size: .95rem
+}
+
+html[data-mode="light"] .logo-mark.footer-logo::before {
+  display: none;
 }
