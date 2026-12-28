@@ -117,7 +117,7 @@ export default function Home() {
       <section className="section reels-section"><div className="wrap">
         <div className="section-head"><div><p className="eyebrow" data-reveal>Social first</p><h2 data-reveal>Ads for<br />the feed.</h2></div></div>
         <div className="reels-row">
-          {reels.slice(0, 3).map((w, i) => {
+          {[reels[1], reels[0], reels[2]].map((w, i) => {
             const phones = [
               { cls: "phone-pixel", name: "Google Pixel" },
               { cls: "phone-iphone", name: "iPhone" },

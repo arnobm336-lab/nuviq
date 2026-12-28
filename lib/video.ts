@@ -16,6 +16,9 @@ export function parseVideo(input?: string | null): VideoSource | null {
   if (!raw) return null;
   if (/^\d+$/.test(raw)) return { kind: "vimeo", id: raw };
 
+  // Relative site path, e.g. /videos/reel-01.webm
+  if (/^\//.test(raw) && /\.(mp4|webm|mov)(\?|$)/i.test(raw)) return { kind: "file", url: raw };
+
   let url: URL;
   try { url = new URL(raw); } catch { return null; }
   const host = url.hostname.replace(/^www\.|^player\./, "");
