@@ -5876,6 +5876,7 @@ html[data-mode="dark"] .dash-palette {
 html[data-mode="light"] .logo-mark.footer-logo::before {
   display: none;
 }
+
 /* ===== Spotlight copy: bigger eyebrow / heading / button ===== */
 .spotlight-copy .eyebrow {
   font-size: 1rem

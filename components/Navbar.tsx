@@ -19,7 +19,7 @@ export default function Navbar() {
   const [user, setUser] = useState<any>(null);
   const [userOpen, setUserOpen] = useState(false);
   const userRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { fetch("/api/auth/me").then(r => r.json()).then(j => setUser(j.user)).catch(() => {}); }, [pathname]);
+  useEffect(() => { fetch("/api/auth/me").then(r => r.json()).then(j => setUser(j.user)).catch(() => { }); }, [pathname]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setUserOpen(false); };
     const onClick = (e: MouseEvent) => { if (userRef.current && !userRef.current.contains(e.target as Node)) setUserOpen(false); };
