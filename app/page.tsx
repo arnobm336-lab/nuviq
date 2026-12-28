@@ -5,7 +5,7 @@ import { VimeoCard } from "@/components/Vimeo";
 import { Price } from "@/components/Currency";
 import { Showreel } from "@/components/Showreel";
 import Faq from "@/components/Faq";
-import { services, work, processSteps, showreel } from "@/lib/data";
+import { services, work, processSteps, showreel, slideImages } from "@/lib/data";
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export default function Home() {
@@ -104,7 +104,7 @@ export default function Home() {
       </div></section>
 
       <div className="poster-strip" aria-hidden="true"><div className="poster-track">
-        {[0, 1].map(n => <span key={n} className="poster-set">{work.map(w => <img key={w.title + n} src={w.poster} alt="" loading="lazy" />)}</span>)}
+        {[0, 1].map(n => <span key={n} className="poster-set">{[...work.map(w => w.poster), ...slideImages].map((src, i) => <img key={src + i + n} src={src} alt="" loading="lazy" draggable={false} />)}</span>)}
       </div></div>
       <section className="section"><div className="wrap">
         <div className="section-head">

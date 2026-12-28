@@ -29,6 +29,17 @@ export const work = [
   { title:"Founder Story", client:"Startup", category:"Brand Films", ratio:"16:9", duration:"1:00", vimeoId:"76979871", poster:"https://nuviq-portfolio-zrmq.vercel.app/images/project-analytics-dashboard.jpg", service:"AI Commercial 60s" },
 ];
 
+// Landing page image slide (poster strip) extra images, WebP
+export const slideImages = [
+  "/images/slide-1.webp",
+  "/images/slide-2.webp",
+  "/images/slide-3.webp",
+  "/images/slide-4.webp",
+  "/images/slide-5.webp",
+  "/images/slide-6.webp",
+  "/images/slide-7.webp",
+];
+
 export const processSteps = [
   ["01","Brief","A 15-minute call and one photo of the product, the model or you."],
   ["02","Concept & script","We send the idea, hooks and script for approval before anything is generated."],
