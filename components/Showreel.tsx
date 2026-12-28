@@ -3,15 +3,17 @@ import { useEffect, useRef, useState } from "react";
 import { parseVideo, playerEmbed } from "@/lib/video";
 
 /**
- * Autoplay-muted video with NO media controls — only a sound on/off badge.
- * Sound is off by default; clicking the badge turns it on, clicking again mutes.
- * `label` prefixes the badge text (hero: "Showreel — ", spotlight: "").
+ * Autoplay-muted video with NO media controls.
+ * control="badge" (hero): sound on/off badge, off by default, click toggles.
+ * control="volume" (spotlight): volume slider top-left, starts at 0.
+ * `label` prefixes the badge text (hero: "Showreel — ").
  */
-export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClassName = "" }:
-  { videoUrl: string; poster?: string; label?: string; badgeClassName?: string }) {
+export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClassName = "", control = "badge" }:
+  { videoUrl: string; poster?: string; label?: string; badgeClassName?: string; control?: "badge" | "volume" }) {
   const src = parseVideo(videoUrl);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [soundOn, setSoundOn] = useState(false);
+  const [volume, setVolume] = useState(0);
 
   useEffect(() => {
     const v = videoRef.current; if (!v) return;
@@ -33,7 +35,21 @@ export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClass
     }
   };
 
-  const badge = (
+  const changeVolume = (value: number) => {
+    setVolume(value);
+    const v = videoRef.current; if (!v) return;
+    v.volume = value / 100;
+    v.muted = value === 0;
+    if (value > 0) v.play().catch(() => {});
+  };
+
+  const badge = control === "volume" ? (
+    <div className={`video-volume ${badgeClassName}`}>
+      <span aria-hidden="true">{volume === 0 ? "🔇" : volume < 50 ? "🔉" : "🔊"}</span>
+      <input type="range" min={0} max={100} value={volume} aria-label="Video volume"
+        onChange={e => changeVolume(Number(e.target.value))} />
+    </div>
+  ) : (
     <button type="button" className={`video-first-badge ${badgeClassName}`} onClick={toggleSound}
       aria-pressed={soundOn} aria-label={soundOn ? "Turn sound off" : "Turn sound on"}>
       {soundOn ? `🔊 ${label}sound on` : `🔇 ${label}sound off`}
