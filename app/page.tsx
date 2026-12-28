@@ -108,7 +108,7 @@ export default function Home() {
       </div></div>
       <section className="section"><div className="wrap">
         <div className="section-head">
-          <div><p className="eyebrow" data-reveal>Popular works</p><h2 data-reveal>Selected films</h2></div>
+          <div><p className="eyebrow" data-reveal>Popular works</p><h2 data-reveal>Popular films</h2></div>
           <p data-reveal><Link href="/work" style={{ color: "var(--gold)", fontWeight: 700 }}>See all work ↗</Link></p>
         </div>
         <div className="work-grid">{work.slice(0, 4).map(w => <VimeoCard key={w.title} item={w} />)}</div>
