@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { parseVideo, playerEmbed } from "@/lib/video";
-import { work, reels } from "@/lib/data";
+import { work, reels, films } from "@/lib/data";
 
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const ratioOf = (w: (typeof work)[number]) => ("ratio" in w ? (w as { ratio?: string }).ratio : undefined) ?? (w.category === "UGC" ? "9:16" : "16:9");
@@ -12,9 +12,13 @@ const ratioOf = (w: (typeof work)[number]) => ("ratio" in w ? (w as { ratio?: st
 export default function WorkCasePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const reel = reels.find(r => r.slug === slug);
+  const film = films.find(f => f.slug === slug);
+  const counts = reel ?? film;
   const cur = reel
     ? { title: reel.title, client: "NUVIQ Original", category: "Reels", ratio: "9:16", duration: reel.duration, vimeoId: "", poster: reel.poster, service: "AI Commercial", videoUrl: reel.videoUrl }
-    : work.find(w => slugify(w.title) === slug);
+    : film
+      ? { title: film.title, client: film.client, category: film.category, ratio: "16:9", duration: film.duration, vimeoId: "", poster: film.poster, service: film.service, videoUrl: film.videoUrl }
+      : work.find(w => slugify(w.title) === slug);
   const [liked, setLiked] = useState(false);
   if (!cur) notFound();
   const src = parseVideo(("videoUrl" in cur ? (cur as { videoUrl?: string }).videoUrl : undefined)) ?? parseVideo(cur.vimeoId);
@@ -22,6 +26,8 @@ export default function WorkCasePage({ params }: { params: Promise<{ slug: strin
   const ratio = searchParams.get("ratio") === "9:16" ? "9:16" : ratioOf(cur);
   const similar = reel
     ? reels.filter(r => r.slug !== reel.slug).slice(0, 4).map(r => ({ title: r.title, client: "NUVIQ Original", service: "AI Commercial", poster: r.poster, duration: r.duration, slug: r.slug }))
+    : film
+      ? films.filter(f => f.slug !== film.slug).slice(0, 4).map(f => ({ title: f.title, client: f.client, service: f.service, poster: f.poster, duration: f.duration, slug: f.slug }))
     : ratio === "9:16"
       ? work.filter(w => w.title !== cur.title).slice(0, 4).map(w => ({ ...w, slug: slugify(w.title) }))
       : work.filter(w => w.title !== cur.title && ratioOf(w) === ratio).map(w => ({ ...w, slug: slugify(w.title) }));
@@ -43,13 +49,14 @@ export default function WorkCasePage({ params }: { params: Promise<{ slug: strin
             ))}
           </div>
           <p className="case-meta">{cur.service} · {cur.client} · 2026 · {cur.duration}</p>
-          {reel && (
+          {counts && (
             <div className="case-counts">
+              <span>👁 {counts.views.toLocaleString()} views</span>
               <button type="button" className={liked ? "on" : ""} onClick={() => setLiked(!liked)} aria-pressed={liked}>
-                ♥ {(reel.likes + (liked ? 1 : 0)).toLocaleString()}
+                ♥ {(counts.likes + (liked ? 1 : 0)).toLocaleString()}
               </button>
-              <span>💬 {reel.comments.toLocaleString()}</span>
-              <span>↗ {reel.shares.toLocaleString()} shares</span>
+              <span>💬 {counts.comments.toLocaleString()}</span>
+              <span>↗ {counts.shares.toLocaleString()} shares</span>
             </div>
           )}
           <h1 className="case-title">{cur.title}</h1>

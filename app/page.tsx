@@ -5,7 +5,7 @@ import { VimeoCard } from "@/components/Vimeo";
 import { Price } from "@/components/Currency";
 import { Showreel } from "@/components/Showreel";
 import Faq from "@/components/Faq";
-import { services, work, processSteps, showreel, slideImages, reels } from "@/lib/data";
+import { services, work, processSteps, showreel, slideImages, reels, films } from "@/lib/data";
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export default function Home() {
@@ -111,7 +111,7 @@ export default function Home() {
           <div><p className="eyebrow" data-reveal>Popular works</p><h2 data-reveal>Popular films</h2></div>
           <p data-reveal><Link href="/work" style={{ color: "var(--gold)", fontWeight: 700 }}>See all work ↗</Link></p>
         </div>
-        <div className="work-grid">{work.slice(0, 4).map(w => <VimeoCard key={w.title} item={w} />)}</div>
+        <div className="work-grid">{["film-06", "film-04", "film-05", "film-03"].map(slug => films.find(f => f.slug === slug)!).map(w => <VimeoCard key={w.slug} item={w} autoplay />)}</div>
       </div></section>
 
       <section className="section reels-section"><div className="wrap">

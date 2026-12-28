@@ -9,21 +9,22 @@ export type WorkItem = {
   videoUrl?: string;
   vimeoId?: string;
   poster: string; service: string;
+  slug?: string;
 };
 
 export const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-export function VimeoCard({ item, large }: { item: WorkItem; large?: boolean }) {
+export function VimeoCard({ item, large, autoplay }: { item: WorkItem; large?: boolean; autoplay?: boolean }) {
   const [hover, setHover] = useState(false);
   const src = parseVideo(item.videoUrl) ?? parseVideo(item.vimeoId);
   return (
     <>
-      <Link href={`/work/${slugify(item.title)}`} className={`work-card ${large ? "work-large" : ""}`}
+      <Link href={`/work/${item.slug ?? slugify(item.title)}`} className={`work-card ${large ? "work-large" : ""}`}
         onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} data-reveal>
         <div className="work-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={item.poster} alt={item.title} loading="lazy" />
-          {hover && src && (src.kind === "file" ? (
+          {(autoplay || hover) && src && (src.kind === "file" ? (
             <video src={src.url} autoPlay muted loop playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()} />
           ) : (
             <iframe title={`${item.title} preview`} src={previewEmbed(src) ?? undefined}

@@ -1,17 +1,8 @@
 "use client";
-import { useState } from "react";
 import Link from "next/link";
 import { VimeoCard } from "@/components/Vimeo";
-import { work, reels } from "@/lib/data";
-const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-
-const CATS = ["All", ...Array.from(new Set(work.map(w => w.category)))];
+import { films, reels } from "@/lib/data";
 export default function WorkPage() {
-  const [cat, setCat] = useState("All");
-  const [query, setQuery] = useState("");
-  const shown = work.filter(w =>
-    (cat === "All" || w.category === cat) &&
-    (w.title + " " + w.client + " " + w.service).toLowerCase().includes(query.trim().toLowerCase()));
   return (
     <>
       <section className="page-hero"><div className="wrap">
@@ -20,16 +11,7 @@ export default function WorkPage() {
 
       </div></section>
       <section className="section" style={{ paddingTop: 20 }}><div className="wrap">
-        <div className="work-search" data-reveal>
-          <span>⌕</span>
-          <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search by name, client or service…" aria-label="Search work by name" />
-          {query && <button onClick={() => setQuery("")} aria-label="Clear search">✕</button>}
-        </div>
-        <div className="filters">
-          {CATS.map(c => <button key={c} className={c === cat ? "on" : ""} onClick={() => setCat(c)}>{c}</button>)}
-        </div>
-        <div className="work-grid" key={cat + query}>{shown.map(w => <VimeoCard key={w.title} item={w} />)}</div>
-        {shown.length === 0 && <p className="work-empty">No films match “{query}”. Try another name.</p>}
+        <div className="work-grid">{films.map(w => <VimeoCard key={w.slug} item={w} />)}</div>
 
         <section className="section work-reels" style={{ paddingTop: 110, marginTop: 40 }}><div className="wrap">
           <p className="eyebrow" data-reveal>Vertical Reels</p>
