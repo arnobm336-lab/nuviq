@@ -40,6 +40,19 @@ export const slideImages = [
   "/images/slide-7.webp",
 ];
 
+// Vertical ad reels (9:16). Landing shows first 3 autoplaying muted;
+// work page shows all 8; click opens the Vimeo-style player page.
+export const reels = [
+  { slug: "reel-01", title: "Reel 01", duration: "0:28", videoUrl: "/videos/reel-01.webm", poster: "/images/reel-01.webp", likes: 1284, comments: 96, shares: 213 },
+  { slug: "reel-02", title: "Reel 02", duration: "0:44", videoUrl: "/videos/reel-02.webm", poster: "/images/reel-02.webp", likes: 3421, comments: 287, shares: 540 },
+  { slug: "reel-03", title: "Reel 03", duration: "0:20", videoUrl: "/videos/reel-03.webm", poster: "/images/reel-03.webp", likes: 864, comments: 57, shares: 129 },
+  { slug: "reel-04", title: "Reel 04", duration: "0:14", videoUrl: "/videos/reel-04.webm", poster: "/images/reel-04.webp", likes: 2197, comments: 174, shares: 388 },
+  { slug: "reel-05", title: "Reel 05", duration: "0:36", videoUrl: "/videos/reel-05.webm", poster: "/images/reel-05.webp", likes: 4752, comments: 391, shares: 826 },
+  { slug: "reel-06", title: "Reel 06", duration: "0:27", videoUrl: "/videos/reel-06.webm", poster: "/images/reel-06.webp", likes: 1538, comments: 112, shares: 264 },
+  { slug: "reel-07", title: "Reel 07", duration: "0:24", videoUrl: "/videos/reel-07.webm", poster: "/images/reel-07.webp", likes: 2916, comments: 203, shares: 451 },
+  { slug: "reel-08", title: "Reel 08", duration: "0:30", videoUrl: "/videos/reel-08.webm", poster: "/images/reel-08.webp", likes: 1107, comments: 78, shares: 196 },
+];
+
 export const processSteps = [
   ["01","Brief","A 15-minute call and one photo of the product, the model or you."],
   ["02","Concept & script","We send the idea, hooks and script for approval before anything is generated."],

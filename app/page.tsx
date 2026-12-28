@@ -5,7 +5,7 @@ import { VimeoCard } from "@/components/Vimeo";
 import { Price } from "@/components/Currency";
 import { Showreel } from "@/components/Showreel";
 import Faq from "@/components/Faq";
-import { services, work, processSteps, showreel, slideImages } from "@/lib/data";
+import { services, work, processSteps, showreel, slideImages, reels } from "@/lib/data";
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export default function Home() {
@@ -117,7 +117,7 @@ export default function Home() {
       <section className="section reels-section"><div className="wrap">
         <div className="section-head"><div><p className="eyebrow" data-reveal>Social first</p><h2 data-reveal>Ads for<br />the feed.</h2></div></div>
         <div className="reels-row">
-          {work.slice(0, 3).map((w, i) => {
+          {reels.slice(0, 3).map((w, i) => {
             const phones = [
               { cls: "phone-pixel", name: "Google Pixel" },
               { cls: "phone-iphone", name: "iPhone" },
@@ -126,9 +126,9 @@ export default function Home() {
             const ph = phones[i % phones.length];
             return (
               <div key={w.title} className="phone-wrap" data-reveal>
-                <Link href={`/work/${slugify(w.title)}?ratio=9:16`} className={`phone-frame ${ph.cls}`} aria-label={`${w.title} on ${ph.name}`}>
-                  <img src={w.poster} alt={w.title} />
-                  <span className="phone-play">▶</span>
+                <Link href={`/work/${w.slug}?ratio=9:16`} className={`phone-frame ${ph.cls}`} aria-label={`${w.title} on ${ph.name}`}>
+                  <video src={w.videoUrl} poster={w.poster} autoPlay muted loop playsInline preload="metadata"
+                    controlsList="nodownload" disablePictureInPicture draggable={false} />
                   <span className="phone-notch" aria-hidden="true" />
                   <span className="phone-cam" aria-hidden="true" />
                 </Link>

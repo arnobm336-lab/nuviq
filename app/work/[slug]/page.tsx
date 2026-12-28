@@ -1,17 +1,21 @@
 "use client";
-import { use } from "react";
+import { use, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { parseVideo, playerEmbed } from "@/lib/video";
-import { work } from "@/lib/data";
+import { work, reels } from "@/lib/data";
 
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const ratioOf = (w: (typeof work)[number]) => ("ratio" in w ? (w as { ratio?: string }).ratio : undefined) ?? (w.category === "UGC" ? "9:16" : "16:9");
 
 export default function WorkCasePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
-  const cur = work.find(w => slugify(w.title) === slug);
+  const reel = reels.find(r => r.slug === slug);
+  const cur = reel
+    ? { title: reel.title, client: "NUVIQ Original", category: "Reels", ratio: "9:16", duration: reel.duration, vimeoId: "", poster: reel.poster, service: "AI Commercial", videoUrl: reel.videoUrl }
+    : work.find(w => slugify(w.title) === slug);
+  const [liked, setLiked] = useState(false);
   if (!cur) notFound();
   const src = parseVideo(("videoUrl" in cur ? (cur as { videoUrl?: string }).videoUrl : undefined)) ?? parseVideo(cur.vimeoId);
   const searchParams = useSearchParams();
@@ -37,6 +41,15 @@ export default function WorkCasePage({ params }: { params: Promise<{ slug: strin
             ))}
           </div>
           <p className="case-meta">{cur.service} · {cur.client} · 2026 · {cur.duration}</p>
+          {reel && (
+            <div className="case-counts">
+              <button type="button" className={liked ? "on" : ""} onClick={() => setLiked(!liked)} aria-pressed={liked}>
+                ♥ {(reel.likes + (liked ? 1 : 0)).toLocaleString()}
+              </button>
+              <span>💬 {reel.comments.toLocaleString()}</span>
+              <span>↗ {reel.shares.toLocaleString()} shares</span>
+            </div>
+          )}
           <h1 className="case-title">{cur.title}</h1>
           <p className="case-desc">A {cur.service.toLowerCase()} for {cur.client} — directed, generated and finished by NUVIQ, with no shoot day.</p>
           <p className="case-tags">#{cur.category.replace(/\s/g, "").toLowerCase()} #{cur.client.replace(/\s/g, "").toLowerCase()}</p>

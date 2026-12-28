@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { VimeoCard } from "@/components/Vimeo";
-import { work } from "@/lib/data";
+import { work, reels } from "@/lib/data";
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const CATS = ["All", ...Array.from(new Set(work.map(w => w.category)))];
@@ -34,13 +34,13 @@ export default function WorkPage() {
         <section className="section work-reels" style={{ paddingTop: 110, marginTop: 40 }}><div className="wrap">
           <p className="eyebrow" data-reveal>Vertical Reels</p>
           <h2 data-reveal style={{ margin: "16px 0 30px" }}>Ads for the <em>feed.</em></h2>
-          <div className="reels-row reels-five">
-            {work.slice(0, 4).map(w => (
-              <figure key={w.title} className="phone-wrap" data-reveal>
-                <Link href={`/work/${slugify(w.title)}?ratio=9:16`} className="phone-frame phone-generic" aria-label={w.title}>
-                  <img src={w.poster} alt={w.title} loading="lazy" />
+          <div className="reels-row reels-grid">
+            {reels.map(w => (
+              <figure key={w.slug} className="phone-wrap" data-reveal>
+                <Link href={`/work/${w.slug}?ratio=9:16`} className="phone-frame phone-generic" aria-label={w.title}>
+                  <img src={w.poster} alt={w.title} loading="lazy" draggable={false} />
                   <span className="phone-play">▶</span>
-                  <figcaption className="phone-caption"><b>{w.title}</b><span>{w.client}</span></figcaption>
+                  <figcaption className="phone-caption"><b>{w.title}</b><span>{w.duration}</span></figcaption>
                 </Link>
               </figure>
             ))}
