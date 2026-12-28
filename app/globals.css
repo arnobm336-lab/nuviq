@@ -5954,16 +5954,16 @@ html[data-mode="light"] .logo-mark.footer-logo::before {
   font-weight: 600;
   opacity: .9
 }
-/* ===== Capsule navbar: shorter width ===== */
+/* ===== Capsule navbar width ===== */
 .nav.nav-scrolled {
-  width: min(940px, 95vw);
-  max-width: min(940px, 95vw);
-  padding: 8px 12px 8px 18px;
-  gap: 16px
+  width: min(var(--page-width, 1320px), calc(100vw - (var(--page-pad, 24px) * 2)));
+  max-width: min(var(--page-width, 1320px), calc(100vw - (var(--page-pad, 24px) * 2)));
+  padding: 8px 16px 8px 24px;
+  gap: 32px
 }
 
 .nav.nav-scrolled .nav-links {
-  gap: 24px
+  gap: 32px
 }
 
 .nav.nav-scrolled .nav-links a {
@@ -5975,27 +5975,6 @@ html[data-mode="light"] .logo-mark.footer-logo::before {
   font-size: .88rem
 }
 
-/* ===== Preloader lamp: same flickering beam as footer logo ===== */
-.preloader-logo-wrap {
-  overflow: visible
-}
-
-.preloader-lamp {
-  position: absolute;
-  left: 48%;
-  top: 10%;
-  width: 46%;
-  height: 22%;
-  margin-top: -11%;
-  pointer-events: none;
-  z-index: 2;
-  transform-origin: left center;
-  transform: rotate(16deg);
-  background: linear-gradient(90deg, rgba(212, 175, 55, .55), rgba(235, 205, 120, .3) 50%, rgba(250, 232, 180, .1) 82%, transparent);
-  clip-path: polygon(0 44%, 100% 0, 100% 100%, 0 56%);
-  filter: blur(7px);
-  animation: footerBeamFlicker 3.6s linear infinite
-}
 
 /* ===== How it works: right-facing arrow inside every box ===== */
 .process div {
@@ -6081,4 +6060,51 @@ html[data-mode="light"] .logo-mark.footer-logo::before {
     grid-column: 2;
     text-align: left
   }
+}
+
+/* ===== 90% zoom scale + one shared page padding line =====
+   Content (wrap), normal navbar and capsule navbar all align to the
+   same edges. Excluded (full-bleed, unchanged): footer, hero video,
+   marquees/ribbons, trusted-brand slider, poster strip. */
+html {
+  zoom: .9
+}
+
+:root {
+  --page-width: 1320px;
+  --page-pad: clamp(20px, 4vw, 54px)
+}
+
+.wrap {
+  width: min(var(--page-width), calc(100vw - (var(--page-pad) * 2)))
+}
+
+/* Normal navbar: full-width bar, inner content on the page line */
+.nav:not(.nav-scrolled) {
+  padding-left: max(var(--page-pad), calc((100vw - var(--page-width)) / 2));
+  padding-right: max(var(--page-pad), calc((100vw - var(--page-width)) / 2))
+}
+
+/* ===== Smooth capsule <-> normal navbar transition ===== */
+.nav {
+  left: 50%;
+  right: auto;
+  width: 100%;
+  max-width: 100%;
+  transform: translateX(-50%);
+  border-radius: 0;
+  transition:
+    width .85s cubic-bezier(.22, 1, .36, 1),
+    max-width .85s cubic-bezier(.22, 1, .36, 1),
+    top .85s cubic-bezier(.22, 1, .36, 1),
+    padding .85s cubic-bezier(.22, 1, .36, 1),
+    border-radius .85s cubic-bezier(.22, 1, .36, 1),
+    background-color .6s ease,
+    border-color .6s ease,
+    box-shadow .6s ease,
+    transform .85s cubic-bezier(.22, 1, .36, 1)
+}
+
+.nav.nav-hidden:not(.nav-scrolled) {
+  transform: translate(-50%, -110%)
 }
