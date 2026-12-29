@@ -24,9 +24,11 @@ export default function WorkCasePage({ params }: { params: Promise<{ slug: strin
   const src = parseVideo(("videoUrl" in cur ? (cur as { videoUrl?: string }).videoUrl : undefined)) ?? parseVideo(cur.vimeoId);
   const searchParams = useSearchParams();
   const ratio = searchParams.get("ratio") === "9:16" ? "9:16" : ratioOf(cur);
+  const seed = [...slug].reduce((a, c) => a + c.charCodeAt(0), 0);
+  const rotate = <T,>(arr: T[], n: number, off: number) => arr.length <= n ? arr : Array.from({ length: n }, (_, i) => arr[(off + i) % arr.length]);
   const similar = [
-    ...reels.filter(r => r.slug !== slug).slice(0, 3).map(r => ({ title: r.title, client: "NUVIQ Original", service: "AI Commercial", poster: r.poster, duration: r.duration, slug: r.slug, kind: "reel" as const })),
-    ...films.filter(f => f.slug !== slug).slice(0, 3).map(f => ({ title: f.title, client: f.client, service: f.service, poster: f.poster, duration: f.duration, slug: f.slug, kind: "film" as const })),
+    ...rotate(reels.filter(r => r.slug !== slug), 5, seed).map(r => ({ title: r.title, client: "NUVIQ Original", service: "AI Commercial", poster: r.poster, duration: r.duration, slug: r.slug, kind: "reel" as const })),
+    ...rotate(films.filter(f => f.slug !== slug), 3, seed).map(f => ({ title: f.title, client: f.client, service: f.service, poster: f.poster, duration: f.duration, slug: f.slug, kind: "film" as const })),
   ];
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
   const shareText = `${cur.title} — ${cur.client} | NUVIQ AI Studio`;

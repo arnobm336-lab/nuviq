@@ -137,6 +137,10 @@ export default function Navbar() {
         </div>
       </header>
       <div className={`mobile-menu ${menu ? "open" : ""}`}>
+        <button className={`mode-toggle menu-mode-toggle ${mode}`} onClick={toggleMode} aria-label="Toggle dark mode">
+          <span className="mode-knob">{mode === "light" ? "☾" : "☀"}</span>
+          <span className="mode-label">{mode === "light" ? "Dark" : "Light"}</span>
+        </button>
         {LINKS.map(([label, href], i) => (
           <Link key={href} href={href} style={{ transitionDelay: `${i * 60}ms` }}>{label}<span>↗</span></Link>
         ))}

@@ -56,6 +56,10 @@ export const reels = [
   { slug: "reel-06", title: "Reel 06", duration: "0:27", videoUrl: "/videos/reel-06.webm", poster: "/images/reel-06.webp", views: 21560, likes: 1538, comments: 112, shares: 264 },
   { slug: "reel-07", title: "Reel 07", duration: "0:24", videoUrl: "/videos/reel-07.webm", poster: "/images/reel-07.webp", views: 37480, likes: 2916, comments: 203, shares: 451 },
   { slug: "reel-08", title: "Reel 08", duration: "0:30", videoUrl: "/videos/reel-08.webm", poster: "/images/reel-08.webp", views: 14290, likes: 1107, comments: 78, shares: 196 },
+  { slug: "reel-09", title: "Reel 09", duration: "0:22", videoUrl: "/videos/reel-09.webm", poster: "/images/reel-09.webp", views: 22940, likes: 1672, comments: 121, shares: 298 },
+  { slug: "reel-10", title: "Reel 10", duration: "0:35", videoUrl: "/videos/reel-10.webm", poster: "/images/reel-10.webp", views: 31680, likes: 2385, comments: 176, shares: 442 },
+  { slug: "reel-11", title: "Reel 11", duration: "0:20", videoUrl: "/videos/reel-11.webm", poster: "/images/reel-11.webp", views: 17450, likes: 1248, comments: 89, shares: 215 },
+  { slug: "reel-12", title: "Reel 12", duration: "0:13", videoUrl: "/videos/reel-12.webm", poster: "/images/reel-12.webp", views: 26930, likes: 1956, comments: 143, shares: 367 },
 ];
 
 // 16:9 films. Landing Popular films shows first 4 autoplaying muted;

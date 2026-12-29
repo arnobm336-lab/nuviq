@@ -6649,3 +6649,74 @@ img, video {
   right: 0;
   border-left: 1px solid rgba(214, 198, 168, .35)
 }
+
+/* Monthly plan features */
+.plan-features {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  color: var(--muted);
+  font-weight: 600
+}
+
+.mobile-svc-pricing {
+  display: none
+}
+
+.menu-mode-toggle {
+  display: none
+}
+
+@media (max-width: 680px) {
+  /* Landing pricing on mobile = services pricing list */
+  .matrix-wrap {
+    display: none
+  }
+
+  .mobile-svc-pricing {
+    display: grid;
+    gap: 16px
+  }
+
+  /* Nav capsule: logo far left, right items pulled toward middle */
+  .nav {
+    padding-left: 10px;
+    padding-right: 12px
+  }
+
+  .nav-logo {
+    margin-right: 0
+  }
+
+  .nav-actions {
+    margin-left: auto;
+    margin-right: 6vw;
+    gap: 8px
+  }
+
+  .nav-actions .mode-toggle {
+    display: none
+  }
+
+  .nav-login {
+    display: inline-flex;
+    padding: 8px 14px;
+    font-size: .8rem;
+    white-space: nowrap
+  }
+
+  .menu-mode-toggle {
+    display: inline-flex;
+    position: absolute;
+    top: 92px;
+    left: 8vw;
+    align-self: flex-start
+  }
+
+  /* Hero: no volume slider on phone, mute/unmute icon only */
+  .video-volume.hero-volume {
+    display: none
+  }
+}

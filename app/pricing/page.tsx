@@ -20,22 +20,38 @@ export default function PricingPage() {
       <section className="section" style={{ paddingTop: 20 }}><div className="wrap">
         <div className="cards">
           <article className="card" data-reveal>
-            <span className="chip">Per project</span><h3>Single films</h3>
-
-            <div className="big-price"><Price bdt={15000} /></div><p className="per">from · per piece</p>
-            <Link href="/services" className="btn btn-ghost" style={{ marginTop: 24 }}>See services ↗</Link>
+            <div className="big-price">BDT 32,000</div><p className="per">/month</p>
+            <Link href="/contact" className="btn btn-ghost" style={{ marginTop: 24 }}>Start with a call ↗</Link>
+            <ul className="plan-features">
+              <li>✓ 4 videos per month</li>
+              <li>✓ 8 statics per month</li>
+              <li>✓ 2 revision rounds</li>
+              <li>✓ 5 day turnaround</li>
+              <li>✓ Monthly strategy call</li>
+            </ul>
           </article>
           <article className="card featured" data-reveal>
-            <span className="chip">Most popular</span><h3>Content Partner</h3>
-
-            <div className="big-price"><Price bdt={65000} /></div><p className="per">per month · first cut in 5 days</p>
-            <Link href="/contact" className="btn btn-gold" style={{ marginTop: 24 }}>Become a partner ↗</Link>
+            <span className="chip">Most popular</span>
+            <div className="big-price">BDT 60,000</div><p className="per">/month</p>
+            <Link href="/contact" className="btn btn-gold" style={{ marginTop: 24 }}>Start with a call ↗</Link>
+            <ul className="plan-features">
+              <li>✓ 8 videos per month</li>
+              <li>✓ 16 statics per month</li>
+              <li>✓ 2 revision rounds</li>
+              <li>✓ First cut in 5 days</li>
+              <li>✓ Two calls a month</li>
+            </ul>
           </article>
           <article className="card" data-reveal>
-            <span className="chip">Campaign</span><h3>Launch package</h3>
-
-            <div className="big-price"><Price bdt={145000} /></div><p className="per">from · per campaign</p>
-            <Link href="/contact" className="btn btn-ghost" style={{ marginTop: 24 }}>Plan my launch ↗</Link>
+            <div className="big-price">BDT 110,000</div><p className="per">/month</p>
+            <Link href="/contact" className="btn btn-ghost" style={{ marginTop: 24 }}>Start with a call ↗</Link>
+            <ul className="plan-features">
+              <li>✓ 16 videos per month</li>
+              <li>✓ 30 statics per month</li>
+              <li>✓ 3 revision rounds</li>
+              <li>✓ 3 day turnaround</li>
+              <li>✓ Weekly call</li>
+            </ul>
           </article>
         </div>
 

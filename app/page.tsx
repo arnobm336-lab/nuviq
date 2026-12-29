@@ -147,22 +147,19 @@ export default function Home() {
           <table className="pricing-matrix">
             <thead>
               <tr>
-                <th className="matrix-corner">Per ad</th>
-                <th><span className="matrix-plan">Essential</span><span className="matrix-price"><Price bdt={5900} /></span></th>
-                <th className="matrix-featured"><span className="matrix-badge">Most Popular</span><span className="matrix-plan">Studio Pro</span><span className="matrix-price"><Price bdt={17900} /></span></th>
-                <th><span className="matrix-plan">Scale</span><span className="matrix-price"><Price bdt={48000} /></span></th>
+                <th className="matrix-corner">Per month</th>
+                <th><span className="matrix-plan">Essential</span><span className="matrix-price">BDT 32,000</span></th>
+                <th className="matrix-featured"><span className="matrix-badge">Most Popular</span><span className="matrix-plan">Studio Pro</span><span className="matrix-price">BDT 60,000</span></th>
+                <th><span className="matrix-plan">Scale</span><span className="matrix-price">BDT 110,000</span></th>
               </tr>
             </thead>
             <tbody>
               {[
-                ["AI video ad", "1 ad", "1 ad", "Campaign pack"],
-                ["Export quality", "1080p", "4K cinematic", "4K cinematic"],
-                ["Virtual studio sets", "—", "✓", "✓"],
-                ["Voice & sound", "AI voice & music", "Premium voice & sound", "Premium voice & sound"],
-                ["Revisions", "2 rounds", "Unlimited", "Unlimited"],
-                ["Priority rendering", "—", "✓", "✓"],
-                ["Dedicated AI director", "—", "—", "✓"],
-                ["Commercial license", "✓", "✓", "✓"],
+                ["Videos per month", "4 videos", "8 videos", "16 videos"],
+                ["Statics per month", "8 statics", "16 statics", "30 statics"],
+                ["Revision rounds", "2 rounds", "2 rounds", "3 rounds"],
+                ["Turnaround", "5 day turnaround", "First cut in 5 days", "3 day turnaround"],
+                ["Strategy calls", "Monthly strategy call", "Two calls a month", "Weekly call"],
               ].map(([feature, a, b, c]) => (
                 <tr key={feature}>
                   <td className="matrix-feature">{feature}</td>
@@ -173,12 +170,23 @@ export default function Home() {
               ))}
               <tr className="matrix-cta-row">
                 <td />
-                <td><Link href="/#contact" className="btn btn-ghost">Choose Essential</Link></td>
-                <td className="matrix-featured"><Link href="/#contact" className="btn btn-gold">Choose Studio Pro →</Link></td>
-                <td><Link href="/#contact" className="btn btn-ghost">Choose Scale</Link></td>
+                <td><Link href="/#contact" className="btn btn-ghost">Start with a call ↗</Link></td>
+                <td className="matrix-featured"><Link href="/#contact" className="btn btn-gold">Start with a call ↗</Link></td>
+                <td><Link href="/#contact" className="btn btn-ghost">Start with a call ↗</Link></td>
               </tr>
             </tbody>
           </table>
+        </div>
+        <div className="mobile-svc-pricing">
+          {services.map(s => (
+            <article key={s.slug} className="svc-tile">
+              <div className="svc-tile-body">
+                <h3>{s.name}</h3>
+                <p className="svc-price">from <Price bdt={s.priceBDT} /> · {s.unit}</p>
+                <Link href="/contact" className="svc-link">Get a quote ↗</Link>
+              </div>
+            </article>
+          ))}
         </div>
       </div></section>
 
