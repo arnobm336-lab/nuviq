@@ -65,12 +65,12 @@ export const reels = [
 // 16:9 films. Landing Popular films shows first 4 autoplaying muted;
 // work page shows all 6 above the reels; click opens player page.
 export const films = [
-  { slug: "film-07", title: "Film 07", client: "NUVIQ Original", category: "Commercials", ratio: "16:9", duration: "0:20", videoUrl: "/videos/film-07.webm", poster: "/images/film-07.webp", service: "AI Commercial", views: 42180, likes: 3104, comments: 228, shares: 541 },
-  { slug: "hero-film", title: "Showreel", client: "NUVIQ Original", category: "Commercials", ratio: "16:9", duration: "0:45", videoUrl: "/videos/hero-showreel.webm", poster: "/images/showreel-poster.webp", service: "AI Commercial", views: 68420, likes: 4927, comments: 356, shares: 812 },
-  { slug: "spotlight-film", title: "Spotlight Film", client: "NUVIQ Original", category: "Commercials", ratio: "16:9", duration: "0:22", videoUrl: "/videos/spotlight-film.webm", poster: "/images/spotlight-poster.webp", service: "AI Commercial", views: 35740, likes: 2548, comments: 189, shares: 433 },
-  { slug: "film-04", title: "Film 04", client: "NUVIQ Original", category: "Commercials", ratio: "16:9", duration: "0:22", videoUrl: "/videos/film-04.webm", poster: "/images/film-04.webp", service: "AI Commercial", views: 26480, likes: 1875, comments: 133, shares: 319 },
-  { slug: "film-05", title: "Film 05", client: "NUVIQ Original", category: "Commercials", ratio: "16:9", duration: "0:21", videoUrl: "/videos/film-05.webm", poster: "/images/film-05.webp", service: "AI Commercial", views: 15320, likes: 1094, comments: 76, shares: 188 },
-  { slug: "film-06", title: "Film 06", client: "NUVIQ Original", category: "Commercials", ratio: "16:9", duration: "0:29", videoUrl: "/videos/film-06.webm", poster: "/images/film-06.webp", service: "AI Commercial", views: 38960, likes: 2871, comments: 214, shares: 503 },
+  { slug: "film-07", title: "Nirala Soap", client: "Nirala", category: "Commercials", ratio: "16:9", duration: "0:20", videoUrl: "/videos/film-07.webm", poster: "/images/film-07.webp", service: "AI Commercial", views: 42180, likes: 3104, comments: 228, shares: 541 },
+  { slug: "hero-film", title: "NUVIQ Showreel", client: "NUVIQ", category: "Commercials", ratio: "16:9", duration: "0:45", videoUrl: "/videos/hero-showreel.webm", poster: "/images/showreel-poster.webp", service: "AI Commercial", views: 68420, likes: 4927, comments: 356, shares: 812 },
+  { slug: "spotlight-film", title: "Lalbagh Hair Oil", client: "Lalbagh", category: "Commercials", ratio: "16:9", duration: "0:22", videoUrl: "/videos/spotlight-film.webm", poster: "/images/spotlight-poster.webp", service: "AI Commercial", views: 35740, likes: 2548, comments: 189, shares: 433 },
+  { slug: "film-04", title: "Chicken Buzz Burger", client: "Chicken Buzz × foodpanda", category: "Commercials", ratio: "16:9", duration: "0:22", videoUrl: "/videos/film-04.webm", poster: "/images/film-04.webp", service: "AI Commercial", views: 26480, likes: 1875, comments: 133, shares: 319 },
+  { slug: "film-05", title: "LIHAN Switch & Socket", client: "LIHAN", category: "Commercials", ratio: "16:9", duration: "0:21", videoUrl: "/videos/film-05.webm", poster: "/images/film-05.webp", service: "AI Commercial", views: 15320, likes: 1094, comments: 76, shares: 188 },
+  { slug: "film-06", title: "Philips Air Fryer", client: "Philips", category: "Commercials", ratio: "16:9", duration: "0:29", videoUrl: "/videos/film-06.webm", poster: "/images/film-06.webp", service: "AI Commercial", views: 38960, likes: 2871, comments: 214, shares: 503 },
 ];
 
 export const processSteps = [
