@@ -6427,3 +6427,49 @@ img, video {
     height: 150px
   }
 }
+
+/* Mobile scroll fix + mic-only badge + vertical hero volume slider */
+.badge-mic {
+  display: none
+}
+
+@media (max-width: 680px) {
+  html, body {
+    overflow-x: clip
+  }
+
+  body {
+    overflow-x: clip;
+    touch-action: pan-y
+  }
+
+  .video-first-badge .badge-text {
+    display: none
+  }
+
+  .video-first-badge .badge-mic {
+    display: inline;
+    font-size: 1.05rem;
+    line-height: 1
+  }
+
+  .video-first-badge {
+    padding: 9px 12px;
+    border-radius: 999px
+  }
+
+  .video-volume.hero-volume {
+    flex-direction: column;
+    width: 40px;
+    height: 128px;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 0
+  }
+
+  .video-volume.hero-volume input[type="range"] {
+    width: 78px;
+    flex: none;
+    transform: rotate(-90deg)
+  }
+}

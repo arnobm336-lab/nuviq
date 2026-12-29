@@ -80,7 +80,7 @@ export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClass
   const soundBadge = (
     <button type="button" className={`video-first-badge ${badgeClassName}`} onClick={toggleSound}
       aria-pressed={soundOn} aria-label={soundOn ? "Turn sound off" : "Turn sound on"}>
-      {soundOn ? `🔊 ${label}sound on` : `🔇 ${label}sound off`}
+      <span className="badge-mic" aria-hidden="true">🎙️</span><span className="badge-text">{soundOn ? `🔊 ${label}sound on` : `🔇 ${label}sound off`}</span>
     </button>
   );
   const badge = control === "volume" ? slider : control === "both" ? <>{soundBadge}{slider}</> : soundBadge;
