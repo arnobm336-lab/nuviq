@@ -6829,3 +6829,32 @@ img, video {
     pointer-events: auto
   }
 }
+
+@media (max-width: 680px) {
+  /* Smooth normal <-> capsule navbar transition on phone */
+  .nav {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 0;
+    transform: none;
+    transition:
+      top .7s cubic-bezier(.22, 1, .36, 1),
+      left .7s cubic-bezier(.22, 1, .36, 1),
+      right .7s cubic-bezier(.22, 1, .36, 1),
+      width .7s cubic-bezier(.22, 1, .36, 1),
+      max-width .7s cubic-bezier(.22, 1, .36, 1),
+      padding .7s cubic-bezier(.22, 1, .36, 1),
+      border-radius .7s cubic-bezier(.22, 1, .36, 1),
+      background-color .55s ease,
+      border-color .55s ease,
+      box-shadow .55s ease,
+      transform .7s cubic-bezier(.22, 1, .36, 1)
+  }
+
+  .nav-logo img {
+    transition: width .7s cubic-bezier(.22, 1, .36, 1), height .7s cubic-bezier(.22, 1, .36, 1)
+  }
+}
