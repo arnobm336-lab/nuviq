@@ -38,6 +38,11 @@ export const slideImages = [
   "/images/slide-5.webp",
   "/images/slide-6.webp",
   "/images/slide-7.webp",
+  "/images/slide-8.webp",
+  "/images/slide-9.webp",
+  "/images/slide-10.webp",
+  "/images/slide-11.webp",
+  "/images/slide-12.webp",
 ];
 
 // Vertical ad reels (9:16). Landing shows first 3 autoplaying muted;
