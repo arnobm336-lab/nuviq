@@ -48,10 +48,10 @@ export const slideImages = [
 // Vertical ad reels (9:16). Landing shows first 3 autoplaying muted;
 // work page shows all 8; click opens the Vimeo-style player page.
 export const reels = [
-  { slug: "reel-01", title: "Reel 01", duration: "0:28", videoUrl: "/videos/reel-01.webm", poster: "/images/reel-01.webp", views: 18420, likes: 1284, comments: 96, shares: 213 },
+  { slug: "reel-01", title: "Reel 01", duration: "0:35", videoUrl: "/videos/reel-01.webm", poster: "/images/reel-01.webp", views: 18420, likes: 1284, comments: 96, shares: 213 },
   { slug: "reel-02", title: "Reel 02", duration: "0:44", videoUrl: "/videos/reel-02.webm", poster: "/images/reel-02.webp", views: 42750, likes: 3421, comments: 287, shares: 540 },
   { slug: "reel-03", title: "Reel 03", duration: "0:20", videoUrl: "/videos/reel-03.webm", poster: "/images/reel-03.webp", views: 9870, likes: 864, comments: 57, shares: 129 },
-  { slug: "reel-04", title: "Reel 04", duration: "0:14", videoUrl: "/videos/reel-04.webm", poster: "/images/reel-04.webp", views: 26340, likes: 2197, comments: 174, shares: 388 },
+  { slug: "reel-04", title: "Reel 04", duration: "0:23", videoUrl: "/videos/reel-04.webm", poster: "/images/reel-04.webp", views: 26340, likes: 2197, comments: 174, shares: 388 },
   { slug: "reel-05", title: "Reel 05", duration: "0:36", videoUrl: "/videos/reel-05.webm", poster: "/images/reel-05.webp", views: 58910, likes: 4752, comments: 391, shares: 826 },
   { slug: "reel-06", title: "Reel 06", duration: "0:27", videoUrl: "/videos/reel-06.webm", poster: "/images/reel-06.webp", views: 21560, likes: 1538, comments: 112, shares: 264 },
   { slug: "reel-07", title: "Reel 07", duration: "0:24", videoUrl: "/videos/reel-07.webm", poster: "/images/reel-07.webp", views: 37480, likes: 2916, comments: 203, shares: 451 },
