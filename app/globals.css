@@ -6793,3 +6793,39 @@ img, video {
     max-width: 100%
   }
 }
+
+@media (max-width: 680px) {
+  /* Capsule: px-1, big round capsule shape */
+  .nav.nav-scrolled {
+    top: 8px;
+    left: 4px;
+    right: 4px;
+    width: calc(100% - 8px);
+    max-width: calc(100% - 8px);
+    border-radius: 999px;
+    padding-left: 4px;
+    padding-right: 4px;
+    transform: none
+  }
+
+  .nav-actions {
+    margin-right: 0
+  }
+
+  .burger {
+    margin-right: 0;
+    padding-right: 6px
+  }
+
+  /* Hero mute/unmute: YouTube-style, shows on touch, hides after */
+  .video-first-badge.yt-badge {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease
+  }
+
+  .video-first-badge.yt-badge.show {
+    opacity: 1;
+    pointer-events: auto
+  }
+}

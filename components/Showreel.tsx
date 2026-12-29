@@ -78,7 +78,7 @@ export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClass
     </div>
   );
   const soundBadge = (
-    <button type="button" className={`video-first-badge ${badgeClassName}`} onClick={toggleSound}
+    <button type="button" className={`video-first-badge ${badgeClassName} ${control === "both" ? "yt-badge" : ""} ${sliderVisible ? "show" : ""}`} onClick={toggleSound}
       aria-pressed={soundOn} aria-label={soundOn ? "Turn sound off" : "Turn sound on"}>
       <span className="badge-mic" aria-hidden="true">{soundOn ? "🔊" : "🔇"}</span><span className="badge-text">{soundOn ? `🔊 ${label}sound on` : `🔇 ${label}sound off`}</span>
     </button>
