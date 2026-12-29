@@ -15,7 +15,7 @@ export default function WorkCasePage({ params }: { params: Promise<{ slug: strin
   const film = films.find(f => f.slug === slug);
   const counts = reel ?? film;
   const cur = reel
-    ? { title: reel.title, client: "NUVIQ Original", category: "Reels", ratio: "9:16", duration: reel.duration, vimeoId: "", poster: reel.poster, service: "AI Commercial", videoUrl: reel.videoUrl }
+    ? { title: (reel as any).playerTitle ?? reel.title, client: (reel as any).playerBrand ?? "NUVIQ Original", category: "Reels", ratio: "9:16", duration: reel.duration, vimeoId: "", poster: reel.poster, service: "AI Commercial", videoUrl: reel.videoUrl }
     : film
       ? { title: film.title, client: film.client, category: film.category, ratio: "16:9", duration: film.duration, vimeoId: "", poster: film.poster, service: film.service, videoUrl: film.videoUrl }
       : work.find(w => slugify(w.title) === slug);

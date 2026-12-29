@@ -6720,3 +6720,43 @@ img, video {
     display: none
   }
 }
+
+@media (max-width: 680px) {
+  /* Nav capsule: logo left corner w/ slight gap, actions toward middle, hamburger inside border */
+  .nav.nav-scrolled {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    padding-left: 12px;
+    padding-right: 18px
+  }
+
+  .nav-logo {
+    margin-right: auto
+  }
+
+  .nav-actions {
+    margin-left: auto;
+    margin-right: 10vw;
+    gap: 7px
+  }
+
+  .nav-login {
+    padding: 6px 11px;
+    font-size: .72rem
+  }
+
+  .currency-btn {
+    padding: 7px 10px;
+    font-size: .72rem
+  }
+
+  .burger {
+    margin-right: 4px;
+    padding: 9px 7px
+  }
+
+  .mobile-plan-cards {
+    gap: 18px
+  }
+}

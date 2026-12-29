@@ -48,18 +48,18 @@ export const slideImages = [
 // Vertical ad reels (9:16). Landing shows first 3 autoplaying muted;
 // work page shows all 8; click opens the Vimeo-style player page.
 export const reels = [
-  { slug: "reel-01", title: "Reel 01", duration: "0:35", videoUrl: "/videos/reel-01.webm", poster: "/images/reel-01.webp", views: 18420, likes: 1284, comments: 96, shares: 213 },
-  { slug: "reel-02", title: "Reel 02", duration: "0:44", videoUrl: "/videos/reel-02.webm", poster: "/images/reel-02.webp", views: 42750, likes: 3421, comments: 287, shares: 540 },
-  { slug: "reel-03", title: "Reel 03", duration: "0:20", videoUrl: "/videos/reel-03.webm", poster: "/images/reel-03.webp", views: 9870, likes: 864, comments: 57, shares: 129 },
-  { slug: "reel-04", title: "Reel 04", duration: "0:23", videoUrl: "/videos/reel-04.webm", poster: "/images/reel-04.webp", views: 26340, likes: 2197, comments: 174, shares: 388 },
-  { slug: "reel-05", title: "Reel 05", duration: "0:36", videoUrl: "/videos/reel-05.webm", poster: "/images/reel-05.webp", views: 58910, likes: 4752, comments: 391, shares: 826 },
-  { slug: "reel-06", title: "Reel 06", duration: "0:27", videoUrl: "/videos/reel-06.webm", poster: "/images/reel-06.webp", views: 21560, likes: 1538, comments: 112, shares: 264 },
-  { slug: "reel-07", title: "Reel 07", duration: "0:24", videoUrl: "/videos/reel-07.webm", poster: "/images/reel-07.webp", views: 37480, likes: 2916, comments: 203, shares: 451 },
-  { slug: "reel-08", title: "Reel 08", duration: "0:30", videoUrl: "/videos/reel-08.webm", poster: "/images/reel-08.webp", views: 14290, likes: 1107, comments: 78, shares: 196 },
-  { slug: "reel-09", title: "Reel 09", duration: "0:22", videoUrl: "/videos/reel-09.webm", poster: "/images/reel-09.webp", views: 22940, likes: 1672, comments: 121, shares: 298 },
-  { slug: "reel-10", title: "Reel 10", duration: "0:35", videoUrl: "/videos/reel-10.webm", poster: "/images/reel-10.webp", views: 31680, likes: 2385, comments: 176, shares: 442 },
-  { slug: "reel-11", title: "Reel 11", duration: "0:39", videoUrl: "/videos/reel-11.webm", poster: "/images/reel-11.webp", views: 17450, likes: 1248, comments: 89, shares: 215 },
-  { slug: "reel-12", title: "Reel 12", duration: "0:13", videoUrl: "/videos/reel-12.webm", poster: "/images/reel-12.webp", views: 26930, likes: 1956, comments: 143, shares: 367 },
+  { slug: "reel-01", title: "Reel 01", playerTitle: "Homemade Spice", playerBrand: "Online Shop", duration: "0:35", videoUrl: "/videos/reel-01.webm", poster: "/images/reel-01.webp", views: 18420, likes: 1284, comments: 96, shares: 213 },
+  { slug: "reel-02", title: "Reel 02", playerTitle: "DEER Plastic Chair", playerBrand: "DEER", duration: "0:44", videoUrl: "/videos/reel-02.webm", poster: "/images/reel-02.webp", views: 42750, likes: 3421, comments: 287, shares: 540 },
+  { slug: "reel-03", title: "Reel 03", playerTitle: "Lalbagh Detergent", playerBrand: "Lalbagh", duration: "0:20", videoUrl: "/videos/reel-03.webm", poster: "/images/reel-03.webp", views: 9870, likes: 864, comments: 57, shares: 129 },
+  { slug: "reel-04", title: "Reel 04", playerTitle: "Yellow Hair Oil", playerBrand: "Hair Craft Bd", duration: "0:23", videoUrl: "/videos/reel-04.webm", poster: "/images/reel-04.webp", views: 26340, likes: 2197, comments: 174, shares: 388 },
+  { slug: "reel-05", title: "Reel 05", playerTitle: "Rupsha Moyda", playerBrand: "Rupsha", duration: "0:36", videoUrl: "/videos/reel-05.webm", poster: "/images/reel-05.webp", views: 58910, likes: 4752, comments: 391, shares: 826 },
+  { slug: "reel-06", title: "Reel 06", playerTitle: "TanCoffee", playerBrand: "TanCoffee", duration: "0:27", videoUrl: "/videos/reel-06.webm", poster: "/images/reel-06.webp", views: 21560, likes: 1538, comments: 112, shares: 264 },
+  { slug: "reel-07", title: "Reel 07", playerTitle: "Black Basin & Faucet", playerBrand: "NUVIQ Original", duration: "0:24", videoUrl: "/videos/reel-07.webm", poster: "/images/reel-07.webp", views: 37480, likes: 2916, comments: 203, shares: 451 },
+  { slug: "reel-08", title: "Reel 08", playerTitle: "SK Construction Admixture", playerBrand: "SK Construction", duration: "0:30", videoUrl: "/videos/reel-08.webm", poster: "/images/reel-08.webp", views: 14290, likes: 1107, comments: 78, shares: 196 },
+  { slug: "reel-09", title: "Reel 09", playerTitle: "LIHAN LED Bulb", playerBrand: "LIHAN", duration: "0:22", videoUrl: "/videos/reel-09.webm", poster: "/images/reel-09.webp", views: 22940, likes: 1672, comments: 121, shares: 298 },
+  { slug: "reel-10", title: "Reel 10", playerTitle: "Physiotherapy Service", playerBrand: "Physiotherapy Seba Nikunjo", duration: "0:35", videoUrl: "/videos/reel-10.webm", poster: "/images/reel-10.webp", views: 31680, likes: 2385, comments: 176, shares: 442 },
+  { slug: "reel-11", title: "Reel 11", playerTitle: "STL Grain Silo", playerBrand: "STL", duration: "0:39", videoUrl: "/videos/reel-11.webm", poster: "/images/reel-11.webp", views: 17450, likes: 1248, comments: 89, shares: 215 },
+  { slug: "reel-12", title: "Reel 12", playerTitle: "Lalbagh Detergent Powder", playerBrand: "Lalbagh", duration: "0:13", videoUrl: "/videos/reel-12.webm", poster: "/images/reel-12.webp", views: 26930, likes: 1956, comments: 143, shares: 367 },
 ];
 
 // 16:9 films. Landing Popular films shows first 4 autoplaying muted;

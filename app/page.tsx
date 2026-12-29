@@ -158,7 +158,7 @@ export default function Home() {
                 ["Videos per month", "4 videos", "8 videos", "16 videos"],
                 ["Statics per month", "8 statics", "16 statics", "30 statics"],
                 ["Revision rounds", "2 rounds", "2 rounds", "3 rounds"],
-                ["Turnaround", "5 day turnaround", "First cut in 5 days", "3 day turnaround"],
+                ["Turnaround", "3 day turnaround", "First cut in 5 days", "3 day turnaround"],
                 ["Strategy calls", "Monthly strategy call", "Two calls a month", "Weekly call"],
               ].map(([feature, a, b, c]) => (
                 <tr key={feature}>
@@ -177,14 +177,17 @@ export default function Home() {
             </tbody>
           </table>
         </div>
-        <div className="mobile-svc-pricing">
-          {services.map(s => (
-            <article key={s.slug} className="svc-tile">
-              <div className="svc-tile-body">
-                <h3>{s.name}</h3>
-                <p className="svc-price">from <Price bdt={s.priceBDT} /> · {s.unit}</p>
-                <Link href="/contact" className="svc-link">Get a quote ↗</Link>
-              </div>
+        <div className="mobile-svc-pricing mobile-plan-cards">
+          {[
+            { price: "BDT 32,000", cta: "btn-ghost", features: ["4 videos per month", "8 statics per month", "2 revision rounds", "3 day turnaround", "Monthly strategy call"] },
+            { price: "BDT 60,000", cta: "btn-gold", chip: "Most popular", features: ["8 videos per month", "16 statics per month", "2 revision rounds", "First cut in 5 days", "Two calls a month"] },
+            { price: "BDT 110,000", cta: "btn-ghost", features: ["16 videos per month", "30 statics per month", "3 revision rounds", "3 day turnaround", "Weekly call"] },
+          ].map(plan => (
+            <article key={plan.price} className={`card ${plan.cta === "btn-gold" ? "featured" : ""}`}>
+              {plan.chip && <span className="chip">{plan.chip}</span>}
+              <div className="big-price">{plan.price}</div><p className="per">/month</p>
+              <Link href="/contact" className={`btn ${plan.cta}`} style={{ marginTop: 24 }}>Start with a call ↗</Link>
+              <ul className="plan-features">{plan.features.map(f => <li key={f}>✓ {f}</li>)}</ul>
             </article>
           ))}
         </div>
