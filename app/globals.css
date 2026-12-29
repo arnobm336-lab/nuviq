@@ -6473,3 +6473,107 @@ img, video {
     transform: rotate(-90deg)
   }
 }
+
+/* Spotlight slider top-right (badge top-left) */
+.video-volume.spotlight-sound-badge-volume {
+  top: 16px;
+  right: 16px;
+  left: auto
+}
+
+@media (max-width: 680px) {
+  /* Navbar capsule: logo left, currency + hamburger right, nothing squeezed */
+  .nav-inner, .nav.nav-scrolled .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-left: 14px;
+    padding-right: 10px
+  }
+
+  .nav-logo {
+    flex: none;
+    margin-right: auto
+  }
+
+  .nav-logo img, .nav-scrolled .nav-logo img {
+    width: 84px;
+    height: 46px
+  }
+
+  .nav-actions {
+    flex: none;
+    gap: 8px;
+    margin-left: auto
+  }
+
+  .currency-btn {
+    padding: 8px 12px;
+    font-size: .76rem;
+    white-space: nowrap;
+    border-radius: 999px
+  }
+
+  .burger {
+    flex: none;
+    padding: 10px 8px;
+    margin-right: 2px
+  }
+
+  /* Pricing comparison: fits, readable, comparison style kept */
+  .matrix-wrap {
+    overflow-x: hidden
+  }
+
+  .pricing-matrix th,
+  .pricing-matrix td {
+    padding: 11px 5px;
+    font-size: .7rem;
+    line-height: 1.35
+  }
+
+  .matrix-plan {
+    font-size: .68rem;
+    letter-spacing: .04em
+  }
+
+  .matrix-price {
+    font-size: .92rem
+  }
+
+  .matrix-badge {
+    font-size: .58rem;
+    padding: 3px 7px
+  }
+
+  /* Volume sliders smaller on phone */
+  .video-volume.hero-volume {
+    width: 34px;
+    height: 104px
+  }
+
+  .video-volume.hero-volume input[type="range"] {
+    width: 62px
+  }
+
+  .video-volume.spotlight-sound-badge-volume {
+    top: 10px;
+    right: 10px;
+    padding: 5px 9px
+  }
+
+  .video-volume.spotlight-sound-badge-volume input[type="range"] {
+    width: 58px
+  }
+
+  .spotlight-sound-badge {
+    top: 10px;
+    left: 10px
+  }
+
+  /* Work page reels: one per row on phone */
+  .reels-grid {
+    grid-template-columns: 1fr
+  }
+}

@@ -98,7 +98,7 @@ export default function Home() {
           <Link href="/services" className="btn btn-gold" data-reveal>Order now ↗</Link>
         </div>
         <div className="spotlight-frame" data-reveal>
-          <Showreel videoUrl="/videos/spotlight-film.webm" control="volume" badgeClassName="spotlight-sound-badge" />
+          <Showreel videoUrl="/videos/spotlight-film.webm" control="both" badgeClassName="spotlight-sound-badge" />
           <span className="spotlight-beam" aria-hidden="true" />
         </div>
       </div></section>
@@ -111,7 +111,7 @@ export default function Home() {
           <div><p className="eyebrow" data-reveal>Popular works</p><h2 data-reveal>Most viewed films</h2></div>
           <p data-reveal><Link href="/work" style={{ color: "var(--gold)", fontWeight: 700 }}>See all work ↗</Link></p>
         </div>
-        <div className="work-grid">{["film-06", "film-04", "film-05", "film-03"].map(slug => films.find(f => f.slug === slug)!).map(w => <VimeoCard key={w.slug} item={w} autoplay />)}</div>
+        <div className="work-grid">{["film-06", "film-04", "film-07", "spotlight-film"].map(slug => films.find(f => f.slug === slug)!).map(w => <VimeoCard key={w.slug} item={w} autoplay />)}</div>
       </div></section>
 
       <section className="section reels-section"><div className="wrap">

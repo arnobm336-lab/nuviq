@@ -71,7 +71,7 @@ export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClass
   };
 
   const slider = (
-    <div ref={sliderRef} className={`video-volume ${sliderVisible ? "show" : ""} ${control === "both" ? "hero-volume" : badgeClassName}`}>
+    <div ref={sliderRef} className={`video-volume ${sliderVisible ? "show" : ""} ${control === "both" ? (badgeClassName ? badgeClassName + "-volume" : "hero-volume") : badgeClassName}`}>
       <span aria-hidden="true">{volume === 0 ? "🔇" : volume < 50 ? "🔉" : "🔊"}</span>
       <input type="range" min={0} max={100} value={volume} aria-label="Video volume"
         onChange={e => changeVolume(Number(e.target.value))} />
@@ -80,7 +80,7 @@ export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClass
   const soundBadge = (
     <button type="button" className={`video-first-badge ${badgeClassName}`} onClick={toggleSound}
       aria-pressed={soundOn} aria-label={soundOn ? "Turn sound off" : "Turn sound on"}>
-      <span className="badge-mic" aria-hidden="true">🎙️</span><span className="badge-text">{soundOn ? `🔊 ${label}sound on` : `🔇 ${label}sound off`}</span>
+      <span className="badge-mic" aria-hidden="true">{soundOn ? "🔊" : "🔇"}</span><span className="badge-text">{soundOn ? `🔊 ${label}sound on` : `🔇 ${label}sound off`}</span>
     </button>
   );
   const badge = control === "volume" ? slider : control === "both" ? <>{soundBadge}{slider}</> : soundBadge;
