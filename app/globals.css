@@ -6577,3 +6577,22 @@ img, video {
     grid-template-columns: 1fr
   }
 }
+
+/* Spotlight volume slider sits where the sound badge was (top-left) */
+.video-volume.spotlight-sound-badge {
+  top: 40px;
+  left: 8px;
+  right: auto
+}
+
+@media (max-width: 680px) {
+  .video-volume.spotlight-sound-badge {
+    top: 10px;
+    left: 10px;
+    padding: 5px 9px
+  }
+
+  .video-volume.spotlight-sound-badge input[type="range"] {
+    width: 58px
+  }
+}
