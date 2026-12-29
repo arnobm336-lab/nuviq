@@ -6596,3 +6596,31 @@ img, video {
     width: 58px
   }
 }
+
+/* Suggested videos: all 16:9 frames; reels get blurred side fill */
+.sim-media.sim-reel {
+  aspect-ratio: 16/9;
+  max-height: none;
+  background: #111
+}
+
+.sim-media .sim-blur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(22px) brightness(.75);
+  transform: scale(1.25)
+}
+
+.sim-media.sim-reel .sim-main {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain
+}
+
+.sim-card:hover .sim-media .sim-blur {
+  transform: scale(1.25)
+}
