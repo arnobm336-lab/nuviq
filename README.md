@@ -46,3 +46,5 @@ Any Node host works too: `npm run build && npm start`.
 ## Tech
 Next.js 15 · React 19 · GSAP + ScrollTrigger · Lenis smooth scroll · Three.js ·
 Vimeo Player embeds · Cinzel + Manrope (Google Fonts via next/font)
+
+<!-- deploy trigger 2026-12-29 -->
