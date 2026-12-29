@@ -6423,6 +6423,7 @@ img, video {
 
   /* Poster strip images sized for mobile */
   .poster-set img {
+    width: 240px;
     height: 150px
   }
 }
