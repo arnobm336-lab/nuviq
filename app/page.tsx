@@ -108,7 +108,7 @@ export default function Home() {
       </div></div>
       <section className="section"><div className="wrap">
         <div className="section-head">
-          <div><p className="eyebrow" data-reveal>Popular works</p><h2 data-reveal>Popular films</h2></div>
+          <div><p className="eyebrow" data-reveal>Popular works</p><h2 data-reveal>Most viewed films</h2></div>
           <p data-reveal><Link href="/work" style={{ color: "var(--gold)", fontWeight: 700 }}>See all work ↗</Link></p>
         </div>
         <div className="work-grid">{["film-06", "film-04", "film-05", "film-03"].map(slug => films.find(f => f.slug === slug)!).map(w => <VimeoCard key={w.slug} item={w} autoplay />)}</div>
