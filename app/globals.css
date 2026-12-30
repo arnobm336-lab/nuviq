@@ -7197,3 +7197,24 @@ html[data-mode="dark"] .cards .plan-features li {
 html[data-mode="dark"] .cards .addons-title {
   color: #1C1C1C
 }
+
+/* All pricing boxes identical colour/text in each mode */
+.cards .card.featured {
+  background: inherit;
+  color: inherit;
+  border-color: inherit;
+  transform: none
+}
+
+html[data-mode="light"] .cards .card,
+html[data-mode="light"] .cards .card.featured,
+:root .cards .card {
+  background: linear-gradient(180deg, #242424 0%, #1C1C1C 100%) !important;
+  color: #F3EEE5 !important
+}
+
+html[data-mode="dark"] .cards .card,
+html[data-mode="dark"] .cards .card.featured {
+  background: linear-gradient(180deg, #F3EEE5 0%, #fffdf8 55%, #ffffff 100%) !important;
+  color: #1C1C1C !important
+}

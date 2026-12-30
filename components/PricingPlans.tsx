@@ -11,7 +11,7 @@ const COMBO = [
 
 const PHOTO = [
   { name: "2 Images", price: "BDT 500", desc: "Two studio-grade product images, ready for ads and listings." },
-  { name: "5 Images", price: "BDT 1,000", desc: "Five angles and scenes for a complete product story.", chip: "Most popular" },
+  { name: "5 Images", price: "BDT 1,000", desc: "Five angles and scenes for a complete product story." },
   { name: "10 Images", price: "BDT 2,000", desc: "A full campaign set — hero, lifestyle and detail shots.", chip: "Most popular" },
 ];
 
@@ -102,7 +102,7 @@ export default function PricingPlans() {
         <>
         <div className="cards">
           {COMBO.map(plan => (
-            <article key={plan.price} className={`card ${plan.cta === "btn-gold" ? "featured" : ""}`}>
+            <article key={plan.price} className="card">
               {plan.chip && <span className="chip">{plan.chip}</span>}
               <div className="big-price"><Price bdt={Number(plan.price.replace(/[^0-9]/g, ""))} /></div><p className="per">/month</p>
               <Link href="/contact" className={`btn ${plan.cta}`} style={{ marginTop: 24 }}>Start with a call ↗</Link>
@@ -122,7 +122,7 @@ export default function PricingPlans() {
           {studio === "photo" ? (
             <div className="cards">
               {PHOTO.map(p => (
-                <article key={p.name} className={`card ${p.chip ? "featured" : ""}`}>
+                <article key={p.name} className="card">
                   {p.chip && <span className="chip">{p.chip}</span>}
                   <h3>{p.name}</h3>
                   <div className="big-price"><Price bdt={Number(p.price.replace(/[^0-9]/g, ""))} /></div>
