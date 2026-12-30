@@ -4,13 +4,13 @@ import { useState } from "react";
 
 const COMBO = [
   { price: "BDT 32,000", cta: "btn-ghost", features: ["4 videos per month", "8 statics per month", "2 revision rounds", "3 day turnaround", "Monthly strategy call"] },
-  { price: "BDT 60,000", cta: "btn-gold", features: ["8 videos per month", "16 statics per month", "2 revision rounds", "First cut in 5 days", "Two calls a month"] },
+  { price: "BDT 60,000", cta: "btn-gold", chip: "Most popular", features: ["8 videos per month", "16 statics per month", "2 revision rounds", "First cut in 5 days", "Two calls a month"] },
   { price: "BDT 110,000", cta: "btn-ghost", features: ["16 videos per month", "30 statics per month", "3 revision rounds", "3 day turnaround", "Weekly call"] },
 ];
 
 const PHOTO = [
   { name: "2 Images", price: "BDT 500", desc: "Two studio-grade product images, ready for ads and listings." },
-  { name: "5 Images", price: "BDT 1,000", desc: "Five angles and scenes for a complete product story." },
+  { name: "5 Images", price: "BDT 1,000", desc: "Five angles and scenes for a complete product story.", chip: "Most popular" },
   { name: "10 Images", price: "BDT 2,000", desc: "A full campaign set — hero, lifestyle and detail shots." },
 ];
 
@@ -54,6 +54,7 @@ const ADDONS = [
 export default function PricingPlans() {
   const [mode, setMode] = useState<"single" | "combo">("single");
   const [studio, setStudio] = useState<"photo" | "video">("video");
+  const [video, setVideo] = useState<keyof typeof VIDEO>("commercial");
   return (
     <>
       <div className="pricing-toggle" role="tablist" aria-label="Pricing type">
@@ -66,8 +67,9 @@ export default function PricingPlans() {
         <div className="cards">
           {COMBO.map(plan => (
             <article key={plan.price} className={`card ${plan.cta === "btn-gold" ? "featured" : ""}`}>
+              {plan.chip && <span className="chip">{plan.chip}</span>}
               <div className="big-price">{plan.price}</div><p className="per">/month</p>
-              <Link href="/contact" className="btn btn-order" style={{ marginTop: 24 }}>Order now ↗</Link>
+              <Link href="/contact" className={`btn ${plan.cta}`} style={{ marginTop: 24 }}>Start with a call ↗</Link>
               <ul className="plan-features">{plan.features.map(f => <li key={f}>✓ {f}</li>)}</ul>
             </article>
           ))}
@@ -84,7 +86,8 @@ export default function PricingPlans() {
           {studio === "photo" ? (
             <div className="cards">
               {PHOTO.map(p => (
-                <article key={p.name} className="card">
+                <article key={p.name} className={`card ${p.chip ? "featured" : ""}`}>
+                  {p.chip && <span className="chip">{p.chip}</span>}
                   <h3>{p.name}</h3>
                   <div className="big-price">{p.price}</div>
                   <p className="per">{p.desc}</p>
@@ -94,22 +97,26 @@ export default function PricingPlans() {
             </div>
           ) : (
             <>
-              <div className="cards video-boxes">
-                {Object.values(VIDEO).map(v => (
-                  <article key={v.label} className="card">
-                    <h3>{v.label}</h3>
-                    <p className="per">{v.desc}</p>
-                    {v.tiers.map(t => (
-                      <div key={t.name} className="tier-row"><span>{t.name}</span><b>{t.price}</b></div>
-                    ))}
-                    <Link href="/contact" className="btn btn-order" style={{ marginTop: 24 }}>Order now ↗</Link>
-                  </article>
+              <div className="pricing-pills">
+                {(Object.keys(VIDEO) as (keyof typeof VIDEO)[]).map(k => (
+                  <button key={k} type="button" className={video === k ? "active" : ""} onClick={() => setVideo(k)}>{VIDEO[k].label}</button>
                 ))}
               </div>
-              <div className="addons-box">
-                <h3>Production Add-ons</h3>
-                {ADDONS.map(([name, price]) => (
-                  <div key={name} className="addon-row"><span>{name}</span><b>{price}</b></div>
+              <p className="pricing-desc">{VIDEO[video].desc}</p>
+              <div className="cards">
+                {VIDEO[video].tiers.map((t, i) => (
+                  <article key={t.name} className={`card ${i === 1 ? "featured" : ""}`}>
+                    {i === 1 && VIDEO[video].tiers.length > 1 && <span className="chip">Most popular</span>}
+                    <h3>{VIDEO[video].label}</h3>
+                    <p className="per">{t.name}</p>
+                    <div className="big-price">{t.price}</div>
+                    <ul className="card-addons">
+                      <li>Complex product accuracy — BDT 3,000</li>
+                      <li>Additional revision — BDT 1,000</li>
+                      <li>Fast delivery — 20% of production total</li>
+                    </ul>
+                    <Link href="/contact" className="btn btn-order" style={{ marginTop: 24 }}>Order now ↗</Link>
+                  </article>
                 ))}
               </div>
               <p className="included-note">✓ Advanced script &amp; storyboard and character consistency development are already included in every production.</p>
