@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { parseVideo, previewEmbed } from "@/lib/video";
 import Link from "next/link";
 
@@ -16,15 +16,23 @@ export const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-"
 
 export function VimeoCard({ item, large, autoplay }: { item: WorkItem; large?: boolean; autoplay?: boolean }) {
   const [hover, setHover] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const cardRef = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    const el = cardRef.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const src = parseVideo(item.videoUrl) ?? parseVideo(item.vimeoId);
   return (
     <>
-      <Link href={`/work/${item.slug ?? slugify(item.title)}`} className={`work-card ${large ? "work-large" : ""}`}
+      <Link ref={cardRef} href={`/work/${item.slug ?? slugify(item.title)}`} className={`work-card ${large ? "work-large" : ""}`}
         onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} data-reveal>
         <div className="work-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={item.poster} alt={item.title} loading="lazy" />
-          {(autoplay || hover) && src && (src.kind === "file" ? (
+          {((autoplay && visible) || hover) && src && (src.kind === "file" ? (
             <video src={src.url} autoPlay muted loop playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()} />
           ) : (
             <iframe title={`${item.title} preview`} src={previewEmbed(src) ?? undefined}

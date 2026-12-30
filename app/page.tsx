@@ -3,6 +3,7 @@ import Image from "next/image";
 import ThreeSpotlight from "@/components/ThreeSpotlight";
 import { VimeoCard } from "@/components/Vimeo";
 import { Price } from "@/components/Currency";
+import VisibleVideo from "@/components/VisibleVideo";
 import { Showreel } from "@/components/Showreel";
 import Faq from "@/components/Faq";
 import { services, work, processSteps, showreel, slideImages, reels, films } from "@/lib/data";
@@ -127,8 +128,7 @@ export default function Home() {
             return (
               <div key={w.title} className="phone-wrap" data-reveal>
                 <Link href={`/work/${w.slug}?ratio=9:16`} className={`phone-frame ${ph.cls}`} aria-label={`${w.title} on ${ph.name}`}>
-                  <video src={w.videoUrl} poster={w.poster} autoPlay muted loop playsInline preload="metadata"
-                    controlsList="nodownload" disablePictureInPicture draggable={false} />
+                  <VisibleVideo src={w.videoUrl} poster={w.poster} />
                   <span className="phone-notch" aria-hidden="true" />
                   <span className="phone-cam" aria-hidden="true" />
                 </Link>
