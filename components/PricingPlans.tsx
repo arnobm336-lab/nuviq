@@ -102,10 +102,10 @@ export default function PricingPlans() {
         <>
         <div className="cards">
           {COMBO.map(plan => (
-            <article key={plan.price} className="card">
+            <article key={plan.price} className={`card ${plan.cta === "btn-gold" ? "featured" : ""}`}>
               {plan.chip && <span className="chip">{plan.chip}</span>}
               <div className="big-price"><Price bdt={Number(plan.price.replace(/[^0-9]/g, ""))} /></div><p className="per">/month</p>
-              <Link href="/contact" className={`btn ${plan.cta}`} style={{ marginTop: 24 }}>Start with a call ↗</Link>
+              <Link href="/contact" className="btn btn-order" style={{ marginTop: 24 }}>Order now ↗</Link>
               <ul className="plan-features">{plan.features.map(f => <li key={f}>✓ {f}</li>)}</ul>
             </article>
           ))}
@@ -122,7 +122,7 @@ export default function PricingPlans() {
           {studio === "photo" ? (
             <div className="cards">
               {PHOTO.map(p => (
-                <article key={p.name} className="card">
+                <article key={p.name} className={`card ${p.chip ? "featured" : ""}`}>
                   {p.chip && <span className="chip">{p.chip}</span>}
                   <h3>{p.name}</h3>
                   <div className="big-price"><Price bdt={Number(p.price.replace(/[^0-9]/g, ""))} /></div>
