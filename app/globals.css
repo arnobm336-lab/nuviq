@@ -7096,3 +7096,9 @@ html[data-mode="dark"] .pricing-pills button.active {
 .cards .chip {
   color: #fff
 }
+
+.chip,
+.cards .chip,
+.card .chip {
+  color: #ffffff !important
+}
