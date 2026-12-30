@@ -6858,3 +6858,91 @@ img, video {
     transition: width .7s cubic-bezier(.22, 1, .36, 1), height .7s cubic-bezier(.22, 1, .36, 1)
   }
 }
+
+/* Pricing toggle + pills + addons */
+.pricing-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto 44px;
+  padding: 6px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface, rgba(255,255,255,.03))
+}
+
+.pricing-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 700 .95rem var(--sans);
+  padding: 12px 28px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .35s, color .35s
+}
+
+.pricing-toggle button.active {
+  background: var(--gold);
+  color: #171410
+}
+
+.pricing-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 34px
+}
+
+.pricing-pills button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font: 700 .9rem var(--sans);
+  padding: 11px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .3s, color .3s, background .3s
+}
+
+.pricing-pills button.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,175,55,.08)
+}
+
+.pricing-desc {
+  text-align: center;
+  color: var(--muted);
+  margin: -14px 0 34px
+}
+
+.addons-box {
+  max-width: 720px;
+  margin: 44px auto 0;
+  padding: 30px 34px;
+  border: 1px solid var(--line);
+  border-radius: 22px
+}
+
+.addons-box h3 {
+  margin: 0 0 18px
+}
+
+.addon-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 600
+}
+
+.addon-row b {
+  color: var(--gold);
+  white-space: nowrap
+}

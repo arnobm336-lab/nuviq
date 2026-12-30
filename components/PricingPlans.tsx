@@ -1,0 +1,125 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+
+const COMBO = [
+  { price: "BDT 32,000", cta: "btn-ghost", features: ["4 videos per month", "8 statics per month", "2 revision rounds", "3 day turnaround", "Monthly strategy call"] },
+  { price: "BDT 60,000", cta: "btn-gold", chip: "Most popular", features: ["8 videos per month", "16 statics per month", "2 revision rounds", "First cut in 5 days", "Two calls a month"] },
+  { price: "BDT 110,000", cta: "btn-ghost", features: ["16 videos per month", "30 statics per month", "3 revision rounds", "3 day turnaround", "Weekly call"] },
+];
+
+const PHOTO = [
+  { name: "1 Image", price: "BDT 500", desc: "One studio-grade product image, ready for ads and listings." },
+  { name: "5 Images", price: "BDT 1,000", desc: "Five angles and scenes for a complete product story.", chip: "Best value" },
+  { name: "10 Images", price: "BDT 2,000", desc: "A full campaign set — hero, lifestyle and detail shots." },
+];
+
+const VIDEO: Record<string, { label: string; desc: string; tiers: { name: string; price: string }[] }> = {
+  commercial: {
+    label: "AI Commercial",
+    desc: "Cinematic product commercials for social and digital campaigns.",
+    tiers: [
+      { name: "15–30 seconds", price: "BDT 8,000" },
+      { name: "30–45 seconds", price: "BDT 12,000" },
+      { name: "45–60 seconds", price: "BDT 16,000" },
+    ],
+  },
+  ovc: {
+    label: "AI OVC",
+    desc: "Online video commercials built to stop the scroll and sell.",
+    tiers: [{ name: "OVC Film", price: "BDT 10,000" }],
+  },
+  tvc: {
+    label: "AI TVC",
+    desc: "Broadcast-ready television commercials with premium finishing.",
+    tiers: [
+      { name: "15–30 seconds", price: "BDT 15,000" },
+      { name: "30–45 seconds", price: "BDT 22,500" },
+      { name: "45–60 seconds", price: "BDT 30,000" },
+    ],
+  },
+  popup: {
+    label: "Pop-up Commercial",
+    desc: "Eye-catching pop-up style commercials for feeds and stories.",
+    tiers: [{ name: "Pop-up Film", price: "Price on request" }],
+  },
+};
+
+const ADDONS = [
+  ["Complex product accuracy", "BDT 3,000"],
+  ["Additional revision round", "BDT 1,000"],
+  ["Fast delivery", "20% of the production total"],
+];
+
+export default function PricingPlans() {
+  const [mode, setMode] = useState<"single" | "combo">("combo");
+  const [studio, setStudio] = useState<"photo" | "video">("photo");
+  const [video, setVideo] = useState<keyof typeof VIDEO>("commercial");
+  return (
+    <>
+      <div className="pricing-toggle" role="tablist" aria-label="Pricing type">
+        <button type="button" role="tab" aria-selected={mode === "single"} className={mode === "single" ? "active" : ""} onClick={() => setMode("single")}>Individual Plan</button>
+        <button type="button" role="tab" aria-selected={mode === "combo"} className={mode === "combo" ? "active" : ""} onClick={() => setMode("combo")}>Combo Package</button>
+      </div>
+
+      {mode === "combo" ? (
+        <div className="cards">
+          {COMBO.map(plan => (
+            <article key={plan.price} className={`card ${plan.cta === "btn-gold" ? "featured" : ""}`}>
+              {plan.chip && <span className="chip">{plan.chip}</span>}
+              <div className="big-price">{plan.price}</div><p className="per">/month</p>
+              <Link href="/contact" className={`btn ${plan.cta}`} style={{ marginTop: 24 }}>Start with a call ↗</Link>
+              <ul className="plan-features">{plan.features.map(f => <li key={f}>✓ {f}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="pricing-pills">
+            <button type="button" className={studio === "photo" ? "active" : ""} onClick={() => setStudio("photo")}>AI Product Photography Studio</button>
+            <button type="button" className={studio === "video" ? "active" : ""} onClick={() => setStudio("video")}>AI Videography Studio</button>
+          </div>
+
+          {studio === "photo" ? (
+            <div className="cards">
+              {PHOTO.map(p => (
+                <article key={p.name} className={`card ${p.chip ? "featured" : ""}`}>
+                  {p.chip && <span className="chip">{p.chip}</span>}
+                  <h3>{p.name}</h3>
+                  <div className="big-price">{p.price}</div>
+                  <p className="per">{p.desc}</p>
+                  <Link href="/contact" className={`btn ${p.chip ? "btn-gold" : "btn-ghost"}`} style={{ marginTop: 24 }}>Order now ↗</Link>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <>
+              <div className="pricing-pills">
+                {(Object.keys(VIDEO) as (keyof typeof VIDEO)[]).map(k => (
+                  <button key={k} type="button" className={video === k ? "active" : ""} onClick={() => setVideo(k)}>{VIDEO[k].label}</button>
+                ))}
+              </div>
+              <p className="pricing-desc">{VIDEO[video].desc}</p>
+              <div className="cards">
+                {VIDEO[video].tiers.map((t, i) => (
+                  <article key={t.name} className={`card ${i === 1 ? "featured" : ""}`}>
+                    <h3>{VIDEO[video].label}</h3>
+                    <p className="per">{t.name}</p>
+                    <div className="big-price">{t.price}</div>
+                    <Link href="/contact" className={`btn ${i === 1 ? "btn-gold" : "btn-ghost"}`} style={{ marginTop: 24 }}>Order now ↗</Link>
+                  </article>
+                ))}
+              </div>
+              <div className="addons-box">
+                <h3>Production Add-ons</h3>
+                {ADDONS.map(([name, price]) => (
+                  <div key={name} className="addon-row"><span>{name}</span><b>{price}</b></div>
+                ))}
+              </div>
+            </>
+          )}
+        </>
+      )}
+    </>
+  );
+}
