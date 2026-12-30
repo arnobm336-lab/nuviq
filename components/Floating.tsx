@@ -15,10 +15,10 @@ const PRICE_FLOW: Record<string, { text: string; options: string[] }> = {
   individual: { text: "For the Individual Plan, which studio do you need — AI Videography Studio or AI Product Photography Studio?", options: ["AI Videography Studio", "AI Product Photography Studio"] },
   photo: { text: "AI Product Photography Studio pricing:\n• 2 Images — BDT 500\n• 5 Images — BDT 1,000\n• 10 Images — BDT 2,000", options: ["AI Videography Studio", "Combo Package"] },
   video: { text: "AI Videography Studio — which format do you need?", options: ["AI Commercial", "AI OVC", "AI TVC", "Pop-up Commercial"] },
-  commercial: { text: "AI Commercial pricing:\n• 30 seconds — BDT 8,000\n• 45 seconds — BDT 12,000\n• 60 seconds — BDT 16,000\nAdd-ons: complex product accuracy +BDT 3,000, additional revision +BDT 1,000, fast delivery +20%.", options: ["AI OVC", "AI TVC", "Pop-up Commercial", "Combo Package"] },
-  ovc: { text: "AI OVC pricing:\n• OVC Film — BDT 10,000\nAdd-ons: complex product accuracy +BDT 3,000, additional revision +BDT 1,000, fast delivery +20%.", options: ["AI Commercial", "AI TVC", "Pop-up Commercial", "Combo Package"] },
-  tvc: { text: "AI TVC pricing:\n• 30 seconds — BDT 15,000\n• 45 seconds — BDT 22,500\n• 60 seconds — BDT 30,000\nAdd-ons: complex product accuracy +BDT 3,000, additional revision +BDT 1,000, fast delivery +20%.", options: ["AI Commercial", "AI OVC", "Pop-up Commercial", "Combo Package"] },
-  popup: { text: "Pop-up Commercial pricing:\n• Start from BDT 5,000\nAdd-ons: complex product accuracy +BDT 3,000, additional revision +BDT 1,000, fast delivery +20%.", options: ["AI Commercial", "AI OVC", "AI TVC", "Combo Package"] },
+  commercial: { text: "AI Commercial pricing:\n• 15–30 seconds — BDT 8,000\n• 31–45 seconds — BDT 12,000\n• 45–60 seconds — BDT 16,000\nAdd-ons: complex product accuracy +BDT 3,000, additional revision +BDT 1,000, fast delivery +20%.", options: ["AI OVC", "AI TVC", "Pop-up Commercial", "Combo Package"] },
+  ovc: { text: "AI OVC pricing:\n• 15–30 seconds — BDT 10,000\n• 31–45 seconds — BDT 15,000\n• 46–60 seconds — BDT 20,000\nAdd-ons: complex product accuracy +BDT 3,000, additional revision +BDT 1,000, fast delivery +20%.", options: ["AI Commercial", "AI TVC", "Pop-up Commercial", "Combo Package"] },
+  tvc: { text: "AI TVC pricing:\n• 15–30 seconds — BDT 15,000\n• 31–45 seconds — BDT 22,500\n• 45–60 seconds — BDT 30,000\nAdd-ons: complex product accuracy +BDT 3,000, additional revision +BDT 1,000, fast delivery +20%.", options: ["AI Commercial", "AI OVC", "Pop-up Commercial", "Combo Package"] },
+  popup: { text: "Pop-up Commercial pricing:\n• Start from BDT 5,000\nAdd-ons: additional revision +BDT 1,000, fast delivery +25%.", options: ["AI Commercial", "AI OVC", "AI TVC", "Combo Package"] },
 };
 const FLOW_KEYS: Record<string, string> = {
   "combo package": "combo", "individual plan": "individual",

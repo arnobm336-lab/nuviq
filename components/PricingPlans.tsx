@@ -12,7 +12,7 @@ const COMBO = [
 const PHOTO = [
   { name: "2 Images", price: "BDT 500", desc: "Two studio-grade product images, ready for ads and listings." },
   { name: "5 Images", price: "BDT 1,000", desc: "Five angles and scenes for a complete product story.", chip: "Most popular" },
-  { name: "10 Images", price: "BDT 2,000", desc: "A full campaign set — hero, lifestyle and detail shots." },
+  { name: "10 Images", price: "BDT 2,000", desc: "A full campaign set — hero, lifestyle and detail shots.", chip: "Most popular" },
 ];
 
 const VIDEO: Record<string, { label: string; desc: string; tiers: { name: string; price: string }[] }> = {
@@ -20,23 +20,27 @@ const VIDEO: Record<string, { label: string; desc: string; tiers: { name: string
     label: "AI Commercial",
     desc: "Cinematic product commercials for social and digital campaigns.",
     tiers: [
-      { name: "30 seconds", price: "BDT 8,000" },
-      { name: "45 seconds", price: "BDT 12,000" },
-      { name: "60 seconds", price: "BDT 16,000" },
+      { name: "15–30 seconds", price: "BDT 8,000" },
+      { name: "31–45 seconds", price: "BDT 12,000" },
+      { name: "45–60 seconds", price: "BDT 16,000" },
     ],
   },
   ovc: {
     label: "AI OVC",
     desc: "Online video commercials built to stop the scroll and sell.",
-    tiers: [{ name: "OVC Film", price: "BDT 10,000" }],
+    tiers: [
+      { name: "15–30 seconds", price: "BDT 10,000" },
+      { name: "31–45 seconds", price: "BDT 15,000" },
+      { name: "46–60 seconds", price: "BDT 20,000" },
+    ],
   },
   tvc: {
     label: "AI TVC",
     desc: "Broadcast-ready television commercials with premium finishing.",
     tiers: [
-      { name: "30 seconds", price: "BDT 15,000" },
-      { name: "45 seconds", price: "BDT 22,500" },
-      { name: "60 seconds", price: "BDT 30,000" },
+      { name: "15–30 seconds", price: "BDT 15,000" },
+      { name: "31–45 seconds", price: "BDT 22,500" },
+      { name: "45–60 seconds", price: "BDT 30,000" },
     ],
   },
   popup: {
@@ -60,8 +64,9 @@ function TierCard({ label, tier }: { label: string; tier: { name: string; price:
   const toggle = (k: string) => setSel(prev => prev.includes(k) ? prev.filter(x => x !== k) : [...prev, k]);
   const extra = (sel.includes("accuracy") ? 3000 : 0) + (sel.includes("revision") ? 1000 : 0);
   const subtotal = base + extra;
-  const total = sel.includes("fast") ? Math.round(subtotal * 1.2) : subtotal;
-  const names: Record<string, string> = { accuracy: "Complex product accuracy (+BDT 3,000)", revision: "Additional revision (+BDT 1,000)", fast: "Fast delivery (+20%)" };
+  const fastRate = label === "Pop-up Commercial" ? 1.25 : 1.2;
+  const total = sel.includes("fast") ? Math.round(subtotal * fastRate) : subtotal;
+  const names: Record<string, string> = { accuracy: "Complex product accuracy (+BDT 3,000)", revision: "Additional revision (+BDT 1,000)", fast: label === "Pop-up Commercial" ? "Fast delivery (+25%)" : "Fast delivery (+20%)" };
   const href = base ? `/contact?plan=${encodeURIComponent(`${label} ${tier.name}`)}&price=${total}${sel.length ? `&addons=${encodeURIComponent(sel.map(k => names[k]).join(", "))}` : ""}` : "/contact";
   return (
     <article className="card">
@@ -70,7 +75,7 @@ function TierCard({ label, tier }: { label: string; tier: { name: string; price:
       <div className="big-price">{base ? format(total) : tier.price}</div>
       <div className="card-addons">
         <p className="addons-title">Production Add-ons</p>
-        {Object.entries(names).map(([k, n]) => (
+        {Object.entries(names).filter(([k]) => !(label === "Pop-up Commercial" && k === "accuracy")).map(([k, n]) => (
           <label key={k} className="addon-check">
             <input type="checkbox" checked={sel.includes(k)} onChange={() => toggle(k)} />
             <span>{n}</span>
