@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { Price } from "@/components/Currency";
-import { services } from "@/lib/data";
 import PricingPlans from "@/components/PricingPlans";
 
 const faqs: [string, string][] = [
@@ -20,19 +18,6 @@ export default function PricingPage() {
       </div></section>
       <section className="section" style={{ paddingTop: 20 }}><div className="wrap">
         <PricingPlans />
-
-        <div className="section-head" style={{ marginTop: 100 }}>
-          <div><p className="eyebrow" data-reveal>Rate card</p><h2 data-reveal>Starting prices</h2></div>
-        </div>
-        <div className="service-list">
-          {services.map(s => (
-            <div key={s.slug} className="service-row" data-reveal>
-              <span className="num">✦</span>
-              <div className="service-main"><h3>{s.name}</h3><p className="service-delivery">Delivery time: {s.days}</p></div>
-              <div className="service-price"><b><Price bdt={s.priceBDT} /></b><span>{s.unit}</span></div>
-            </div>
-          ))}
-        </div>
 
       </div></section>
     </>

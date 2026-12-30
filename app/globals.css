@@ -6946,3 +6946,12 @@ img, video {
   color: var(--gold);
   white-space: nowrap
 }
+
+.included-note {
+  text-align: center;
+  color: var(--gold);
+  font-weight: 700;
+  margin: 36px auto 0;
+  max-width: 760px;
+  line-height: 1.6
+}

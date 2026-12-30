@@ -63,6 +63,7 @@ export default function PricingPlans() {
       </div>
 
       {mode === "combo" ? (
+        <>
         <div className="cards">
           {COMBO.map(plan => (
             <article key={plan.price} className={`card ${plan.cta === "btn-gold" ? "featured" : ""}`}>
@@ -73,6 +74,8 @@ export default function PricingPlans() {
             </article>
           ))}
         </div>
+        <p className="included-note">✓ Advanced script &amp; storyboard and character consistency development are already included in every package.</p>
+        </>
       ) : (
         <>
           <div className="pricing-pills">
@@ -110,6 +113,7 @@ export default function PricingPlans() {
                   </article>
                 ))}
               </div>
+              <p className="included-note">✓ Advanced script &amp; storyboard and character consistency development are already included in every production.</p>
               <div className="addons-box">
                 <h3>Production Add-ons</h3>
                 {ADDONS.map(([name, price]) => (
