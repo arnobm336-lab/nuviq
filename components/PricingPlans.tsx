@@ -53,7 +53,7 @@ const ADDONS = [
 
 export default function PricingPlans() {
   const [mode, setMode] = useState<"single" | "combo">("combo");
-  const [studio, setStudio] = useState<"photo" | "video">("photo");
+  const [studio, setStudio] = useState<"photo" | "video">("video");
   const [video, setVideo] = useState<keyof typeof VIDEO>("commercial");
   return (
     <>
@@ -79,8 +79,8 @@ export default function PricingPlans() {
       ) : (
         <>
           <div className="pricing-pills">
-            <button type="button" className={studio === "photo" ? "active" : ""} onClick={() => setStudio("photo")}>AI Product Photography Studio</button>
             <button type="button" className={studio === "video" ? "active" : ""} onClick={() => setStudio("video")}>AI Videography Studio</button>
+            <button type="button" className={studio === "photo" ? "active" : ""} onClick={() => setStudio("photo")}>AI Product Photography Studio</button>
           </div>
 
           {studio === "photo" ? (
