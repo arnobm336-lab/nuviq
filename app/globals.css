@@ -7088,3 +7088,11 @@ html[data-mode="dark"] .pricing-pills button.active {
   padding: 8px 18px;
   box-shadow: 0 8px 20px rgba(212,175,55,.35)
 }
+
+.cards .big-price {
+  font-weight: 700
+}
+
+.cards .chip {
+  color: #fff
+}
