@@ -7102,3 +7102,46 @@ html[data-mode="dark"] .pricing-pills button.active {
 .card .chip {
   color: #ffffff !important
 }
+
+/* Add-on checkboxes */
+.addons-title {
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 8px;
+  text-align: left
+}
+
+.addon-check {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 0;
+  cursor: pointer;
+  text-align: left
+}
+
+.addon-check input {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border: 2px solid #a98f5f;
+  border-radius: 6px;
+  background: var(--panel);
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: background .25s
+}
+
+.addon-check input:checked {
+  background: linear-gradient(135deg, #E9D8A6, #D4AF37)
+}
+
+.addon-check input:checked::after {
+  content: "✓";
+  color: #1C1C1C;
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 1
+}

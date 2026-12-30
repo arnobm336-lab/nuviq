@@ -51,6 +51,35 @@ const ADDONS = [
   ["Fast delivery", "20% of the production total"],
 ];
 
+
+function TierCard({ label, tier }: { label: string; tier: { name: string; price: string } }) {
+  const base = Number(tier.price.replace(/[^0-9]/g, "")) || 0;
+  const [sel, setSel] = useState<string[]>([]);
+  const toggle = (k: string) => setSel(prev => prev.includes(k) ? prev.filter(x => x !== k) : [...prev, k]);
+  const extra = (sel.includes("accuracy") ? 3000 : 0) + (sel.includes("revision") ? 1000 : 0);
+  const subtotal = base + extra;
+  const total = sel.includes("fast") ? Math.round(subtotal * 1.2) : subtotal;
+  const names: Record<string, string> = { accuracy: "Complex product accuracy (+BDT 3,000)", revision: "Additional revision (+BDT 1,000)", fast: "Fast delivery (+20%)" };
+  const href = base ? `/contact?plan=${encodeURIComponent(`${label} ${tier.name}`)}&price=${total}${sel.length ? `&addons=${encodeURIComponent(sel.map(k => names[k]).join(", "))}` : ""}` : "/contact";
+  return (
+    <article className="card">
+      <h3>{label}</h3>
+      <p className="per">{tier.name}</p>
+      <div className="big-price">{base ? `BDT ${total.toLocaleString("en-IN")}` : tier.price}</div>
+      <div className="card-addons">
+        <p className="addons-title">Production Add-ons</p>
+        {Object.entries(names).map(([k, n]) => (
+          <label key={k} className="addon-check">
+            <input type="checkbox" checked={sel.includes(k)} onChange={() => toggle(k)} />
+            <span>{n}</span>
+          </label>
+        ))}
+      </div>
+      <Link href={href} className="btn btn-order" style={{ marginTop: 24 }}>Order now ↗</Link>
+    </article>
+  );
+}
+
 export default function PricingPlans() {
   const [mode, setMode] = useState<"single" | "combo">("single");
   const [studio, setStudio] = useState<"photo" | "video">("video");
@@ -104,19 +133,8 @@ export default function PricingPlans() {
               </div>
               <p className="pricing-desc">{VIDEO[video].desc}</p>
               <div className="cards">
-                {VIDEO[video].tiers.map((t, i) => (
-                  <article key={t.name} className={`card ${i === 1 ? "featured" : ""}`}>
-                    {i === 1 && VIDEO[video].tiers.length > 1 && <span className="chip">Most popular</span>}
-                    <h3>{VIDEO[video].label}</h3>
-                    <p className="per">{t.name}</p>
-                    <div className="big-price">{t.price}</div>
-                    <ul className="card-addons">
-                      <li>Complex product accuracy — BDT 3,000</li>
-                      <li>Additional revision — BDT 1,000</li>
-                      <li>Fast delivery — 20% of production total</li>
-                    </ul>
-                    <Link href="/contact" className="btn btn-order" style={{ marginTop: 24 }}>Order now ↗</Link>
-                  </article>
+                {VIDEO[video].tiers.map(t => (
+                  <TierCard key={t.name} label={VIDEO[video].label} tier={t} />
                 ))}
               </div>
               <p className="included-note">✓ Advanced script &amp; storyboard and character consistency development are already included in every production.</p>
