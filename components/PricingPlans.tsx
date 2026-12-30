@@ -9,7 +9,7 @@ const COMBO = [
 ];
 
 const PHOTO = [
-  { name: "1 Image", price: "BDT 500", desc: "One studio-grade product image, ready for ads and listings." },
+  { name: "2 Images", price: "BDT 500", desc: "Two studio-grade product images, ready for ads and listings." },
   { name: "5 Images", price: "BDT 1,000", desc: "Five angles and scenes for a complete product story.", chip: "Most popular" },
   { name: "10 Images", price: "BDT 2,000", desc: "A full campaign set — hero, lifestyle and detail shots." },
 ];
