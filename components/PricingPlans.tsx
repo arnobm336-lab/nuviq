@@ -10,7 +10,7 @@ const COMBO = [
 
 const PHOTO = [
   { name: "1 Image", price: "BDT 500", desc: "One studio-grade product image, ready for ads and listings." },
-  { name: "5 Images", price: "BDT 1,000", desc: "Five angles and scenes for a complete product story.", chip: "Best value" },
+  { name: "5 Images", price: "BDT 1,000", desc: "Five angles and scenes for a complete product story.", chip: "Most popular" },
   { name: "10 Images", price: "BDT 2,000", desc: "A full campaign set — hero, lifestyle and detail shots." },
 ];
 
@@ -52,7 +52,7 @@ const ADDONS = [
 ];
 
 export default function PricingPlans() {
-  const [mode, setMode] = useState<"single" | "combo">("combo");
+  const [mode, setMode] = useState<"single" | "combo">("single");
   const [studio, setStudio] = useState<"photo" | "video">("video");
   const [video, setVideo] = useState<keyof typeof VIDEO>("commercial");
   return (
@@ -91,7 +91,7 @@ export default function PricingPlans() {
                   <h3>{p.name}</h3>
                   <div className="big-price">{p.price}</div>
                   <p className="per">{p.desc}</p>
-                  <Link href="/contact" className={`btn ${p.chip ? "btn-gold" : "btn-ghost"}`} style={{ marginTop: 24 }}>Order now ↗</Link>
+                  <Link href="/contact" className="btn btn-order" style={{ marginTop: 24 }}>Order now ↗</Link>
                 </article>
               ))}
             </div>
@@ -106,20 +106,20 @@ export default function PricingPlans() {
               <div className="cards">
                 {VIDEO[video].tiers.map((t, i) => (
                   <article key={t.name} className={`card ${i === 1 ? "featured" : ""}`}>
+                    {i === 1 && VIDEO[video].tiers.length > 1 && <span className="chip">Most popular</span>}
                     <h3>{VIDEO[video].label}</h3>
                     <p className="per">{t.name}</p>
                     <div className="big-price">{t.price}</div>
-                    <Link href="/contact" className={`btn ${i === 1 ? "btn-gold" : "btn-ghost"}`} style={{ marginTop: 24 }}>Order now ↗</Link>
+                    <ul className="card-addons">
+                      <li>Complex product accuracy — BDT 3,000</li>
+                      <li>Additional revision — BDT 1,000</li>
+                      <li>Fast delivery — 20% of production total</li>
+                    </ul>
+                    <Link href="/contact" className="btn btn-order" style={{ marginTop: 24 }}>Order now ↗</Link>
                   </article>
                 ))}
               </div>
               <p className="included-note">✓ Advanced script &amp; storyboard and character consistency development are already included in every production.</p>
-              <div className="addons-box">
-                <h3>Production Add-ons</h3>
-                {ADDONS.map(([name, price]) => (
-                  <div key={name} className="addon-row"><span>{name}</span><b>{price}</b></div>
-                ))}
-              </div>
             </>
           )}
         </>
