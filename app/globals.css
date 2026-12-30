@@ -7197,3 +7197,57 @@ html[data-mode="dark"] .cards .plan-features li {
 html[data-mode="dark"] .cards .addons-title {
   color: #1C1C1C
 }
+
+/* Pricing boxes exact colours from reference screenshots */
+html[data-mode="dark"] .cards .card {
+  background: linear-gradient(180deg, #F3EEE5 0%, #fffdf8 55%, #ffffff 100%) !important;
+  color: #1C1C1C !important
+}
+
+html[data-mode="dark"] .cards .card h3 {
+  color: #1C1C1C !important
+}
+
+html[data-mode="dark"] .cards .big-price {
+  color: #D6C6A8 !important
+}
+
+html[data-mode="dark"] .cards .card .per,
+html[data-mode="dark"] .cards .card-addons,
+html[data-mode="dark"] .cards .plan-features li {
+  color: #7d7263 !important
+}
+
+html[data-mode="dark"] .cards .addons-title {
+  color: #1C1C1C !important
+}
+
+html[data-mode="light"] .cards .card,
+:root .cards .card {
+  background: linear-gradient(180deg, #242424 0%, #1C1C1C 100%) !important;
+  color: #F3EEE5 !important
+}
+
+html[data-mode="light"] .cards .card h3,
+:root .cards .card h3 {
+  color: #F3EEE5 !important
+}
+
+html[data-mode="light"] .cards .big-price,
+:root .cards .big-price {
+  color: #D6C6A8 !important
+}
+
+html[data-mode="light"] .cards .card .per,
+:root .cards .card .per,
+html[data-mode="light"] .cards .card-addons,
+:root .cards .card-addons,
+html[data-mode="light"] .cards .plan-features li,
+:root .cards .plan-features li {
+  color: #A69B8A !important
+}
+
+html[data-mode="light"] .cards .addons-title,
+:root .cards .addons-title {
+  color: #F3EEE5 !important
+}
