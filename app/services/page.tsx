@@ -14,6 +14,13 @@ const SERVICE_IMAGES: Record<string, string> = {
   "product-photoshoot": "/images/after-product.webp",
   "motion-logo": "/images/service-motion.webp",
   "content-partner": "/images/concept-showreel.webp",
+  "logo-design": "/images/service-logo-design.webp",
+  "banner-design": "/images/service-banner-design.webp",
+  "product-design": "/images/service-product-design.webp",
+  "packaging-design": "/images/service-packaging-design.webp",
+  "service-creative-banner": "/images/service-creative-banner.webp",
+  "popup-design": "/images/service-popup-design.webp",
+  "motion-video": "/images/service-motion-video.webp",
 };
 
 export default function ServicesPage() {
