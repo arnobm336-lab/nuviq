@@ -148,9 +148,9 @@ export default function Home() {
             <thead>
               <tr>
                 <th className="matrix-corner">Per month</th>
-                <th><span className="matrix-plan">Essential</span><span className="matrix-price">BDT 32,000</span></th>
-                <th className="matrix-featured"><span className="matrix-badge">Most Popular</span><span className="matrix-plan">Studio Pro</span><span className="matrix-price">BDT 60,000</span></th>
-                <th><span className="matrix-plan">Scale</span><span className="matrix-price">BDT 110,000</span></th>
+                <th><span className="matrix-plan">Essential</span><span className="matrix-price"><Price bdt={32000} /></span></th>
+                <th className="matrix-featured"><span className="matrix-badge">Most Popular</span><span className="matrix-plan">Studio Pro</span><span className="matrix-price"><Price bdt={60000} /></span></th>
+                <th><span className="matrix-plan">Scale</span><span className="matrix-price"><Price bdt={110000} /></span></th>
               </tr>
             </thead>
             <tbody>
@@ -179,13 +179,13 @@ export default function Home() {
         </div>
         <div className="mobile-svc-pricing mobile-plan-cards">
           {[
-            { price: "BDT 32,000", cta: "btn-ghost", features: ["4 videos per month", "8 statics per month", "2 revision rounds", "3 day turnaround", "Monthly strategy call"] },
-            { price: "BDT 60,000", cta: "btn-gold", chip: "Most popular", features: ["8 videos per month", "16 statics per month", "2 revision rounds", "First cut in 5 days", "Two calls a month"] },
-            { price: "BDT 110,000", cta: "btn-ghost", features: ["16 videos per month", "30 statics per month", "3 revision rounds", "3 day turnaround", "Weekly call"] },
+            { price: 32000, cta: "btn-ghost", features: ["4 videos per month", "8 statics per month", "2 revision rounds", "3 day turnaround", "Monthly strategy call"] },
+            { price: 60000, cta: "btn-gold", chip: "Most popular", features: ["8 videos per month", "16 statics per month", "2 revision rounds", "First cut in 5 days", "Two calls a month"] },
+            { price: 110000, cta: "btn-ghost", features: ["16 videos per month", "30 statics per month", "3 revision rounds", "3 day turnaround", "Weekly call"] },
           ].map(plan => (
             <article key={plan.price} className={`card ${plan.cta === "btn-gold" ? "featured" : ""}`}>
               {plan.chip && <span className="chip">{plan.chip}</span>}
-              <div className="big-price">{plan.price}</div><p className="per">/month</p>
+              <div className="big-price"><Price bdt={plan.price} /></div><p className="per">/month</p>
               <Link href="/contact" className={`btn ${plan.cta}`} style={{ marginTop: 24 }}>Start with a call ↗</Link>
               <ul className="plan-features">{plan.features.map(f => <li key={f}>✓ {f}</li>)}</ul>
             </article>

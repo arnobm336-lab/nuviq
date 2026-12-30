@@ -7145,3 +7145,17 @@ html[data-mode="dark"] .pricing-pills button.active {
   font-size: 15px;
   line-height: 1
 }
+
+/* Pricing cards: off-white to white gradient (light mode) */
+html[data-mode="light"] .cards .card,
+:root .cards .card {
+  background: linear-gradient(180deg, #F3EEE5 0%, #fffdf8 55%, #ffffff 100%)
+}
+
+html[data-mode="dark"] .cards .card {
+  background: var(--panel)
+}
+
+.chat-msg {
+  white-space: pre-line
+}

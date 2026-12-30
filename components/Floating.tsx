@@ -4,11 +4,27 @@ import { useEffect, useRef, useState } from "react";
 const WHATSAPP_NUMBER = "+8801619963669";
 const CONTACT_NUMBERS = "+8801619963669, +8801812125414, +8801843377575";
 const ANSWERS: [RegExp, string][] = [
-  [/price|cost|koto|dam|charge/i, "Thank you for your enquiry. Our packages are: Essential $49 per ad, Studio Pro $149 per ad (most popular), and Scale $399 per ad. You may use the currency switcher in the navbar to view prices in BDT."],
   [/time|day|delivery|fast|kobe/i, "Thank you for asking. Most ads are delivered within 2–5 working days, with priority rendering on Studio Pro and Scale packages."],
   [/service|ki|what.*make|offer/i, "We offer AI commercials, UGC ads, product films, vertical reels and motion/logo animation — all produced without a physical shoot."],
   [/hello|hi|assalamu|salam/i, "Hello, and welcome to NUVIQ AI Studio. Please ask me about our prices, services or delivery time."],
 ];
+
+const PRICE_FLOW: Record<string, { text: string; options: string[] }> = {
+  start: { text: "Thank you for asking about our prices. Would you like an Individual Plan or a Combo Package?", options: ["Individual Plan", "Combo Package"] },
+  combo: { text: "Our Combo Packages (monthly):\n• Essential — BDT 32,000/month: 4 videos, 8 statics, 2 revision rounds, 3 day turnaround, monthly strategy call.\n• Studio Pro — BDT 60,000/month: 8 videos, 16 statics, 2 revision rounds, first cut in 5 days, two calls a month.\n• Scale — BDT 110,000/month: 16 videos, 30 statics, 3 revision rounds, 3 day turnaround, weekly call.\nAdvanced script, storyboard and character consistency development are included in every package.", options: ["Individual Plan", "Prices?"] },
+  individual: { text: "For the Individual Plan, which studio do you need — AI Videography Studio or AI Product Photography Studio?", options: ["AI Videography Studio", "AI Product Photography Studio"] },
+  photo: { text: "AI Product Photography Studio pricing:\n• 2 Images — BDT 500\n• 5 Images — BDT 1,000\n• 10 Images — BDT 2,000", options: ["AI Videography Studio", "Combo Package"] },
+  video: { text: "AI Videography Studio — which format do you need?", options: ["AI Commercial", "AI OVC", "AI TVC", "Pop-up Commercial"] },
+  commercial: { text: "AI Commercial pricing:\n• 30 seconds — BDT 8,000\n• 45 seconds — BDT 12,000\n• 60 seconds — BDT 16,000\nAdd-ons: complex product accuracy +BDT 3,000, additional revision +BDT 1,000, fast delivery +20%.", options: ["AI OVC", "AI TVC", "Pop-up Commercial", "Combo Package"] },
+  ovc: { text: "AI OVC pricing:\n• OVC Film — BDT 10,000\nAdd-ons: complex product accuracy +BDT 3,000, additional revision +BDT 1,000, fast delivery +20%.", options: ["AI Commercial", "AI TVC", "Pop-up Commercial", "Combo Package"] },
+  tvc: { text: "AI TVC pricing:\n• 30 seconds — BDT 15,000\n• 45 seconds — BDT 22,500\n• 60 seconds — BDT 30,000\nAdd-ons: complex product accuracy +BDT 3,000, additional revision +BDT 1,000, fast delivery +20%.", options: ["AI Commercial", "AI OVC", "Pop-up Commercial", "Combo Package"] },
+  popup: { text: "Pop-up Commercial pricing:\n• Start from BDT 5,000\nAdd-ons: complex product accuracy +BDT 3,000, additional revision +BDT 1,000, fast delivery +20%.", options: ["AI Commercial", "AI OVC", "AI TVC", "Combo Package"] },
+};
+const FLOW_KEYS: Record<string, string> = {
+  "combo package": "combo", "individual plan": "individual",
+  "ai videography studio": "video", "ai product photography studio": "photo",
+  "ai commercial": "commercial", "ai ovc": "ovc", "ai tvc": "tvc", "pop-up commercial": "popup",
+};
 const FALLBACK = `Thank you for your message. For anything beyond prices, services and delivery time, you are welcome to message us on WhatsApp or call us directly for personal assistance: ${CONTACT_NUMBERS}. Our team will be pleased to help you.`;
 
 export default function Floating() {
@@ -20,6 +36,7 @@ export default function Floating() {
     { from: "bot", text: "Hello, I'm the NUVIQ assistant. I can help with prices, services and delivery time." },
   ]);
   const [input, setInput] = useState("");
+  const [quick, setQuick] = useState<string[]>(["Prices?", "Delivery time?", "Services?"]);
   const boxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -42,9 +59,17 @@ export default function Floating() {
 
   const send = (text: string) => {
     const q = text.trim(); if (!q) return;
-    const hit = ANSWERS.find(([re]) => re.test(q));
-    setMsgs(m => [...m, { from: "user", text: q },
-      { from: "bot", text: hit ? hit[1] : FALLBACK }]);
+    const flowKey = FLOW_KEYS[q.toLowerCase()] || (/price|cost|koto|dam|charge/i.test(q) ? "start" : "");
+    if (flowKey) {
+      const step = PRICE_FLOW[flowKey];
+      setMsgs(m => [...m, { from: "user", text: q }, { from: "bot", text: step.text }]);
+      setQuick(step.options);
+    } else {
+      const hit = ANSWERS.find(([re]) => re.test(q));
+      setMsgs(m => [...m, { from: "user", text: q },
+        { from: "bot", text: hit ? hit[1] : FALLBACK }]);
+      setQuick(["Prices?", "Delivery time?", "Services?"]);
+    }
     setInput("");
   };
 
@@ -67,7 +92,7 @@ export default function Floating() {
               {msgs.map((m, i) => <p key={i} className={`chat-msg ${m.from}`}>{m.text}</p>)}
             </div>
             <div className="chat-quick">
-              {["Prices?", "Delivery time?", "Services?"].map(q =>
+              {quick.map(q =>
                 <button key={q} onClick={() => send(q)}>{q}</button>)}
             </div>
             <a className="chat-whatsapp" href={`https://wa.me/${WHATSAPP_NUMBER.replace("+", "")}`}

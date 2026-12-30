@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { Price, useCurrency } from "@/components/Currency";
 
 const COMBO = [
   { price: "BDT 32,000", cta: "btn-ghost", features: ["4 videos per month", "8 statics per month", "2 revision rounds", "3 day turnaround", "Monthly strategy call"] },
@@ -41,7 +42,7 @@ const VIDEO: Record<string, { label: string; desc: string; tiers: { name: string
   popup: {
     label: "Pop-up Commercial",
     desc: "Eye-catching pop-up style commercials for feeds and stories.",
-    tiers: [{ name: "Pop-up Film", price: "Price on request" }],
+    tiers: [{ name: "Start from", price: "BDT 5,000" }],
   },
 };
 
@@ -53,6 +54,7 @@ const ADDONS = [
 
 
 function TierCard({ label, tier }: { label: string; tier: { name: string; price: string } }) {
+  const { format } = useCurrency();
   const base = Number(tier.price.replace(/[^0-9]/g, "")) || 0;
   const [sel, setSel] = useState<string[]>([]);
   const toggle = (k: string) => setSel(prev => prev.includes(k) ? prev.filter(x => x !== k) : [...prev, k]);
@@ -65,7 +67,7 @@ function TierCard({ label, tier }: { label: string; tier: { name: string; price:
     <article className="card">
       <h3>{label}</h3>
       <p className="per">{tier.name}</p>
-      <div className="big-price">{base ? `BDT ${total.toLocaleString("en-IN")}` : tier.price}</div>
+      <div className="big-price">{base ? format(total) : tier.price}</div>
       <div className="card-addons">
         <p className="addons-title">Production Add-ons</p>
         {Object.entries(names).map(([k, n]) => (
@@ -97,7 +99,7 @@ export default function PricingPlans() {
           {COMBO.map(plan => (
             <article key={plan.price} className={`card ${plan.cta === "btn-gold" ? "featured" : ""}`}>
               {plan.chip && <span className="chip">{plan.chip}</span>}
-              <div className="big-price">{plan.price}</div><p className="per">/month</p>
+              <div className="big-price"><Price bdt={Number(plan.price.replace(/[^0-9]/g, ""))} /></div><p className="per">/month</p>
               <Link href="/contact" className={`btn ${plan.cta}`} style={{ marginTop: 24 }}>Start with a call ↗</Link>
               <ul className="plan-features">{plan.features.map(f => <li key={f}>✓ {f}</li>)}</ul>
             </article>
@@ -118,7 +120,7 @@ export default function PricingPlans() {
                 <article key={p.name} className={`card ${p.chip ? "featured" : ""}`}>
                   {p.chip && <span className="chip">{p.chip}</span>}
                   <h3>{p.name}</h3>
-                  <div className="big-price">{p.price}</div>
+                  <div className="big-price"><Price bdt={Number(p.price.replace(/[^0-9]/g, ""))} /></div>
                   <p className="per">{p.desc}</p>
                   <Link href="/contact" className="btn btn-order" style={{ marginTop: 24 }}>Order now ↗</Link>
                 </article>
