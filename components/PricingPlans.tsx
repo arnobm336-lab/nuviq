@@ -65,7 +65,7 @@ export default function PricingPlans() {
         <>
         <div className="cards">
           {COMBO.map(plan => (
-            <article key={plan.price} className="card">
+            <article key={plan.price} className={`card ${plan.cta === "btn-gold" ? "featured" : ""}`}>
               <div className="big-price">{plan.price}</div><p className="per">/month</p>
               <Link href="/contact" className="btn btn-order" style={{ marginTop: 24 }}>Order now ↗</Link>
               <ul className="plan-features">{plan.features.map(f => <li key={f}>✓ {f}</li>)}</ul>
