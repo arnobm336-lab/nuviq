@@ -4,13 +4,13 @@ import { useState } from "react";
 
 const COMBO = [
   { price: "BDT 32,000", cta: "btn-ghost", features: ["4 videos per month", "8 statics per month", "2 revision rounds", "3 day turnaround", "Monthly strategy call"] },
-  { price: "BDT 60,000", cta: "btn-gold", chip: "Most popular", features: ["8 videos per month", "16 statics per month", "2 revision rounds", "First cut in 5 days", "Two calls a month"] },
+  { price: "BDT 60,000", cta: "btn-gold", features: ["8 videos per month", "16 statics per month", "2 revision rounds", "First cut in 5 days", "Two calls a month"] },
   { price: "BDT 110,000", cta: "btn-ghost", features: ["16 videos per month", "30 statics per month", "3 revision rounds", "3 day turnaround", "Weekly call"] },
 ];
 
 const PHOTO = [
   { name: "2 Images", price: "BDT 500", desc: "Two studio-grade product images, ready for ads and listings." },
-  { name: "5 Images", price: "BDT 1,000", desc: "Five angles and scenes for a complete product story.", chip: "Most popular" },
+  { name: "5 Images", price: "BDT 1,000", desc: "Five angles and scenes for a complete product story." },
   { name: "10 Images", price: "BDT 2,000", desc: "A full campaign set — hero, lifestyle and detail shots." },
 ];
 
@@ -66,7 +66,6 @@ export default function PricingPlans() {
         <div className="cards">
           {COMBO.map(plan => (
             <article key={plan.price} className={`card ${plan.cta === "btn-gold" ? "featured" : ""}`}>
-              {plan.chip && <span className="chip">{plan.chip}</span>}
               <div className="big-price">{plan.price}</div><p className="per">/month</p>
               <Link href="/contact" className={`btn ${plan.cta}`} style={{ marginTop: 24 }}>Start with a call ↗</Link>
               <ul className="plan-features">{plan.features.map(f => <li key={f}>✓ {f}</li>)}</ul>
@@ -86,7 +85,6 @@ export default function PricingPlans() {
             <div className="cards">
               {PHOTO.map(p => (
                 <article key={p.name} className="card">
-                  {p.chip && <span className="chip">{p.chip}</span>}
                   <h3>{p.name}</h3>
                   <div className="big-price">{p.price}</div>
                   <p className="per">{p.desc}</p>
