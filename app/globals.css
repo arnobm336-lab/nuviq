@@ -7102,3 +7102,23 @@ html[data-mode="dark"] .pricing-pills button.active {
 .card .chip {
   color: #ffffff !important
 }
+
+/* Videography category boxes: long boxes, tiers inside */
+.video-boxes {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))
+}
+
+.tier-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.2rem;
+  font-weight: 700
+}
+
+.tier-row b {
+  font-size: 1.35rem;
+  white-space: nowrap
+}

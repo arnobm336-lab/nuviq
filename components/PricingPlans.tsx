@@ -19,9 +19,9 @@ const VIDEO: Record<string, { label: string; desc: string; tiers: { name: string
     label: "AI Commercial",
     desc: "Cinematic product commercials for social and digital campaigns.",
     tiers: [
-      { name: "15–30 seconds", price: "BDT 8,000" },
-      { name: "30–45 seconds", price: "BDT 12,000" },
-      { name: "45–60 seconds", price: "BDT 16,000" },
+      { name: "30 seconds", price: "BDT 8,000" },
+      { name: "45 seconds", price: "BDT 12,000" },
+      { name: "60 seconds", price: "BDT 16,000" },
     ],
   },
   ovc: {
@@ -33,9 +33,9 @@ const VIDEO: Record<string, { label: string; desc: string; tiers: { name: string
     label: "AI TVC",
     desc: "Broadcast-ready television commercials with premium finishing.",
     tiers: [
-      { name: "15–30 seconds", price: "BDT 15,000" },
-      { name: "30–45 seconds", price: "BDT 22,500" },
-      { name: "45–60 seconds", price: "BDT 30,000" },
+      { name: "30 seconds", price: "BDT 15,000" },
+      { name: "45 seconds", price: "BDT 22,500" },
+      { name: "60 seconds", price: "BDT 30,000" },
     ],
   },
   popup: {
@@ -54,7 +54,6 @@ const ADDONS = [
 export default function PricingPlans() {
   const [mode, setMode] = useState<"single" | "combo">("single");
   const [studio, setStudio] = useState<"photo" | "video">("video");
-  const [video, setVideo] = useState<keyof typeof VIDEO>("commercial");
   return (
     <>
       <div className="pricing-toggle" role="tablist" aria-label="Pricing type">
@@ -86,7 +85,7 @@ export default function PricingPlans() {
           {studio === "photo" ? (
             <div className="cards">
               {PHOTO.map(p => (
-                <article key={p.name} className={`card ${p.chip ? "featured" : ""}`}>
+                <article key={p.name} className="card">
                   {p.chip && <span className="chip">{p.chip}</span>}
                   <h3>{p.name}</h3>
                   <div className="big-price">{p.price}</div>
@@ -97,26 +96,22 @@ export default function PricingPlans() {
             </div>
           ) : (
             <>
-              <div className="pricing-pills">
-                {(Object.keys(VIDEO) as (keyof typeof VIDEO)[]).map(k => (
-                  <button key={k} type="button" className={video === k ? "active" : ""} onClick={() => setVideo(k)}>{VIDEO[k].label}</button>
-                ))}
-              </div>
-              <p className="pricing-desc">{VIDEO[video].desc}</p>
-              <div className="cards">
-                {VIDEO[video].tiers.map((t, i) => (
-                  <article key={t.name} className={`card ${i === 1 ? "featured" : ""}`}>
-                    {i === 1 && VIDEO[video].tiers.length > 1 && <span className="chip">Most popular</span>}
-                    <h3>{VIDEO[video].label}</h3>
-                    <p className="per">{t.name}</p>
-                    <div className="big-price">{t.price}</div>
-                    <ul className="card-addons">
-                      <li>Complex product accuracy — BDT 3,000</li>
-                      <li>Additional revision — BDT 1,000</li>
-                      <li>Fast delivery — 20% of production total</li>
-                    </ul>
+              <div className="cards video-boxes">
+                {Object.values(VIDEO).map(v => (
+                  <article key={v.label} className="card">
+                    <h3>{v.label}</h3>
+                    <p className="per">{v.desc}</p>
+                    {v.tiers.map(t => (
+                      <div key={t.name} className="tier-row"><span>{t.name}</span><b>{t.price}</b></div>
+                    ))}
                     <Link href="/contact" className="btn btn-order" style={{ marginTop: 24 }}>Order now ↗</Link>
                   </article>
+                ))}
+              </div>
+              <div className="addons-box">
+                <h3>Production Add-ons</h3>
+                {ADDONS.map(([name, price]) => (
+                  <div key={name} className="addon-row"><span>{name}</span><b>{price}</b></div>
                 ))}
               </div>
               <p className="included-note">✓ Advanced script &amp; storyboard and character consistency development are already included in every production.</p>
