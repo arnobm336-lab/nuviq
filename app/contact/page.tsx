@@ -20,7 +20,7 @@ export default function ContactPage() {
   const [price, setPrice] = useState("");
   const [addons, setAddons] = useState("");
   useEffect(() => { const q = new URLSearchParams(window.location.search); setPlan(q.get("plan") || ""); setPrice(q.get("price") || ""); setAddons(q.get("addons") || ""); }, []);
-  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@nuviq.studio";
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info.nuviqaistudio@gmail.com";
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
