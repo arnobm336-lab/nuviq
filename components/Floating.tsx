@@ -12,8 +12,9 @@ const ANSWERS: [RegExp, string][] = [
 const PRICE_FLOW: Record<string, { text: string; options: string[] }> = {
   start: { text: "Thank you for asking about our prices. Would you like an Individual Plan or a Combo Package?", options: ["Individual Plan", "Combo Package"] },
   combo: { text: "Our Combo Packages (monthly):\n• Essential — BDT 32,000/month: 4 videos, 8 statics, 2 revision rounds, 3 day turnaround, monthly strategy call.\n• Studio Pro — BDT 60,000/month: 8 videos, 16 statics, 2 revision rounds, first cut in 5 days, two calls a month.\n• Scale — BDT 110,000/month: 16 videos, 30 statics, 3 revision rounds, 3 day turnaround, weekly call.\nAdvanced script, storyboard and character consistency development are included in every package.", options: ["Individual Plan", "Prices?"] },
-  individual: { text: "For the Individual Plan, which studio do you need — AI Videography Studio or AI Product Photography Studio?", options: ["AI Videography Studio", "AI Product Photography Studio"] },
+  individual: { text: "For the Individual Plan, which do you need — AI Videography Studio, AI Product Photography Studio or Designs?", options: ["AI Videography Studio", "AI Product Photography Studio", "Designs"] },
   photo: { text: "AI Product Photography Studio pricing:\n• 2 Images — BDT 500\n• 5 Images — BDT 1,000\n• 10 Images — BDT 2,000", options: ["AI Videography Studio", "Combo Package"] },
+  designs: { text: "Designs pricing:\n• Logo Design — BDT 2,000\n• Banner Design — BDT 2,000\n• Packaging Design — start from BDT 6,000", options: ["AI Videography Studio", "AI Product Photography Studio", "Combo Package"] },
   video: { text: "AI Videography Studio — which format do you need?", options: ["AI Commercial", "AI OVC", "AI TVC", "Pop-up Commercial"] },
   commercial: { text: "AI Commercial pricing:\n• 15–30 seconds — BDT 8,000\n• 31–45 seconds — BDT 12,000\n• 45–60 seconds — BDT 16,000\nAdd-ons: complex product accuracy +BDT 3,000, additional revision +BDT 1,000, fast delivery +20%.", options: ["AI OVC", "AI TVC", "Pop-up Commercial", "Combo Package"] },
   ovc: { text: "AI OVC pricing:\n• 15–30 seconds — BDT 10,000\n• 31–45 seconds — BDT 15,000\n• 46–60 seconds — BDT 20,000\nAdd-ons: complex product accuracy +BDT 3,000, additional revision +BDT 1,000, fast delivery +20%.", options: ["AI Commercial", "AI TVC", "Pop-up Commercial", "Combo Package"] },
@@ -23,7 +24,7 @@ const PRICE_FLOW: Record<string, { text: string; options: string[] }> = {
 const FLOW_KEYS: Record<string, string> = {
   "combo package": "combo", "individual plan": "individual",
   "ai videography studio": "video", "ai product photography studio": "photo",
-  "ai commercial": "commercial", "ai ovc": "ovc", "ai tvc": "tvc", "pop-up commercial": "popup",
+  "designs": "designs", "ai commercial": "commercial", "ai ovc": "ovc", "ai tvc": "tvc", "pop-up commercial": "popup",
 };
 const FALLBACK = `Thank you for your message. For anything beyond prices, services and delivery time, you are welcome to message us on WhatsApp or call us directly for personal assistance: ${CONTACT_NUMBERS}. Our team will be pleased to help you.`;
 

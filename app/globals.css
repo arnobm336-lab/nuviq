@@ -7098,22 +7098,22 @@ html[data-mode="dark"] .pricing-pills button.active {
   padding: 48px 40px
 }
 
-.cards .card h3 {
+.pricing-scope .cards .card h3 {
   font-size: 1.75rem
 }
 
-.cards .big-price {
+.pricing-scope .cards .big-price {
   font-size: clamp(2.3rem, 3.8vw, 3.1rem);
   font-weight: 900;
   letter-spacing: .01em
 }
 
-.cards .per {
+.pricing-scope .cards .per {
   font-size: 1.15rem;
   font-weight: 700
 }
 
-.cards .plan-features li {
+.pricing-scope .cards .plan-features li {
   font-size: 1.15rem
 }
 
@@ -7121,7 +7121,7 @@ html[data-mode="dark"] .pricing-pills button.active {
   font-size: 1.02rem
 }
 
-.cards .chip {
+.pricing-scope .cards .chip {
   background: linear-gradient(90deg, #E9D8A6, #D4AF37);
   color: #1C1C1C;
   font-weight: 900;
@@ -7130,16 +7130,16 @@ html[data-mode="dark"] .pricing-pills button.active {
   box-shadow: 0 8px 20px rgba(212, 175, 55, .35)
 }
 
-.cards .big-price {
+.pricing-scope .cards .big-price {
   font-weight: 700
 }
 
-.cards .chip {
+.pricing-scope .cards .chip {
   color: #fff
 }
 
 .chip,
-.cards .chip,
+.pricing-scope .cards .chip,
 .card .chip {
   color: #ffffff !important
 }
@@ -7188,12 +7188,12 @@ html[data-mode="dark"] .pricing-pills button.active {
 }
 
 /* Pricing cards: off-white to white gradient (light mode) */
-html[data-mode="light"] .cards .card,
-:root .cards .card {
+html[data-mode="light"] .pricing-scope .cards .card,
+:root .pricing-scope .cards .card {
   background: linear-gradient(180deg, #F3EEE5 0%, #fffdf8 55%, #ffffff 100%)
 }
 
-html[data-mode="dark"] .cards .card {
+html[data-mode="dark"] .pricing-scope .cards .card {
   background: var(--panel)
 }
 
@@ -7202,135 +7202,135 @@ html[data-mode="dark"] .cards .card {
 }
 
 /* Pricing boxes: light/dark colours swapped */
-html[data-mode="light"] .cards .card,
-:root .cards .card {
+html[data-mode="light"] .pricing-scope .cards .card,
+:root .pricing-scope .cards .card {
   background: linear-gradient(180deg, #242424 0%, #1C1C1C 100%);
   color: #F3EEE5;
   border-color: rgba(214, 198, 168, .35)
 }
 
-html[data-mode="light"] .cards .card .per,
-:root .cards .card .per,
-html[data-mode="light"] .cards .card-addons,
-:root .cards .card-addons,
-html[data-mode="light"] .cards .plan-features li,
-:root .cards .plan-features li {
+html[data-mode="light"] .pricing-scope .cards .card .per,
+:root .pricing-scope .cards .card .per,
+html[data-mode="light"] .pricing-scope .cards .card-addons,
+:root .pricing-scope .cards .card-addons,
+html[data-mode="light"] .pricing-scope .cards .plan-features li,
+:root .pricing-scope .cards .plan-features li {
   color: white
 }
 
-html[data-mode="light"] .cards .addons-title,
-:root .cards .addons-title {
+html[data-mode="light"] .pricing-scope .cards .addons-title,
+:root .pricing-scope .cards .addons-title {
   color: #F3EEE5
 }
 
-html[data-mode="dark"] .cards .card {
+html[data-mode="dark"] .pricing-scope .cards .card {
   background: linear-gradient(180deg, #F3EEE5 0%, #fffdf8 55%, #ffffff 100%);
   color: #1C1C1C;
   border-color: rgba(169, 143, 95, .55)
 }
 
-html[data-mode="dark"] .cards .card .per,
-html[data-mode="dark"] .cards .card-addons,
-html[data-mode="dark"] .cards .plan-features li {
+html[data-mode="dark"] .pricing-scope .cards .card .per,
+html[data-mode="dark"] .pricing-scope .cards .card-addons,
+html[data-mode="dark"] .pricing-scope .cards .plan-features li {
   color: #7d7263
 }
 
-html[data-mode="dark"] .cards .addons-title {
+html[data-mode="dark"] .pricing-scope .cards .addons-title {
   color: #1C1C1C
 }
 
 /* Pricing boxes exact colours from reference screenshots */
-html[data-mode="dark"] .cards .card {
+html[data-mode="dark"] .pricing-scope .cards .card {
   background: linear-gradient(180deg, #F3EEE5 0%, #fffdf8 55%, #ffffff 100%) !important;
   color: #1C1C1C !important
 }
 
-html[data-mode="dark"] .cards .card h3 {
+html[data-mode="dark"] .pricing-scope .cards .card h3 {
   color: #1C1C1C !important
 }
 
-html[data-mode="dark"] .cards .big-price {
+html[data-mode="dark"] .pricing-scope .cards .big-price {
   color: #D4AF37 !important
 }
 
-html[data-mode="dark"] .cards .card .per,
-html[data-mode="dark"] .cards .card-addons,
-html[data-mode="dark"] .cards .plan-features li {
+html[data-mode="dark"] .pricing-scope .cards .card .per,
+html[data-mode="dark"] .pricing-scope .cards .card-addons,
+html[data-mode="dark"] .pricing-scope .cards .plan-features li {
   color: #D4AF37 !important
 }
 
-html[data-mode="dark"] .cards .addons-title {
+html[data-mode="dark"] .pricing-scope .cards .addons-title {
   color: #1C1C1C !important
 }
 
-html[data-mode="light"] .cards .card,
-:root .cards .card {
+html[data-mode="light"] .pricing-scope .cards .card,
+:root .pricing-scope .cards .card {
   background: linear-gradient(180deg, #242424 0%, #1C1C1C 100%) !important;
   color: #F3EEE5 !important
 }
 
-html[data-mode="light"] .cards .card h3,
-:root .cards .card h3 {
+html[data-mode="light"] .pricing-scope .cards .card h3,
+:root .pricing-scope .cards .card h3 {
   color: #F3EEE5 !important
 }
 
-html[data-mode="light"] .cards .big-price,
-:root .cards .big-price {
+html[data-mode="light"] .pricing-scope .cards .big-price,
+:root .pricing-scope .cards .big-price {
   color: #D6C6A8 !important
 }
 
-html[data-mode="light"] .cards .card .per,
-:root .cards .card .per,
-html[data-mode="light"] .cards .card-addons,
-:root .cards .card-addons,
-html[data-mode="light"] .cards .plan-features li,
-:root .cards .plan-features li {
+html[data-mode="light"] .pricing-scope .cards .card .per,
+:root .pricing-scope .cards .card .per,
+html[data-mode="light"] .pricing-scope .cards .card-addons,
+:root .pricing-scope .cards .card-addons,
+html[data-mode="light"] .pricing-scope .cards .plan-features li,
+:root .pricing-scope .cards .plan-features li {
   color: white !important
 }
 
-html[data-mode="light"] .cards .addons-title,
-:root .cards .addons-title {
+html[data-mode="light"] .pricing-scope .cards .addons-title,
+:root .pricing-scope .cards .addons-title {
   color: white !important
 }
 
 /* Add-on text white in light mode (label span included) */
-html[data-mode="light"] .cards .card-addons,
-html[data-mode="light"] .cards .addon-check,
-html[data-mode="light"] .cards .addon-check span,
-:root .cards .card-addons,
-:root .cards .addon-check,
-:root .cards .addon-check span {
+html[data-mode="light"] .pricing-scope .cards .card-addons,
+html[data-mode="light"] .pricing-scope .cards .addon-check,
+html[data-mode="light"] .pricing-scope .cards .addon-check span,
+:root .pricing-scope .cards .card-addons,
+:root .pricing-scope .cards .addon-check,
+:root .pricing-scope .cards .addon-check span {
   color: #ffffff !important
 }
 
 /* Add-on text white in light mode (label span included) */
-html[data-mode="dark"] .cards .card-addons,
-html[data-mode="dark"] .cards .addon-check,
-html[data-mode="dark"] .cards .addon-check span,
-:root .cards .card-addons,
-:root .cards .addon-check,
-:root .cards .addon-check span {
+html[data-mode="dark"] .pricing-scope .cards .card-addons,
+html[data-mode="dark"] .pricing-scope .cards .addon-check,
+html[data-mode="dark"] .pricing-scope .cards .addon-check span,
+:root .pricing-scope .cards .card-addons,
+:root .pricing-scope .cards .addon-check,
+:root .pricing-scope .cards .addon-check span {
   color: #D4AF37 !important
 }
 
-html[data-mode="dark"] .cards .addon-check input:not(:checked) {
+html[data-mode="dark"] .pricing-scope .cards .addon-check input:not(:checked) {
   background: #ffffff
 }
 
 /* Add-on text smaller, single line both modes */
-.cards .card-addons {
+.pricing-scope .cards .card-addons {
   font-size: .97rem
 }
 
-.cards .addon-check span {
+.pricing-scope .cards .addon-check span {
   white-space: nowrap;
   font-size: .97rem
 }
 
 @media (max-width: 680px) {
 
-  .cards .card-addons,
-  .cards .addon-check span {
+  .pricing-scope .cards .card-addons,
+  .pricing-scope .cards .addon-check span {
     font-size: .89rem
   }
 }

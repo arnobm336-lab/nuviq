@@ -92,7 +92,7 @@ export default function PricingPlans() {
   const [studio, setStudio] = useState<"photo" | "video" | "designs">("video");
   const [video, setVideo] = useState<keyof typeof VIDEO>("commercial");
   return (
-    <>
+    <div className="pricing-scope">
       <div className="pricing-toggle" role="tablist" aria-label="Pricing type">
         <button type="button" role="tab" aria-selected={mode === "single"} className={mode === "single" ? "active" : ""} onClick={() => setMode("single")}>Individual Plan</button>
         <button type="button" role="tab" aria-selected={mode === "combo"} className={mode === "combo" ? "active" : ""} onClick={() => setMode("combo")}>Combo Package</button>
@@ -165,6 +165,6 @@ export default function PricingPlans() {
           )}
         </>
       )}
-    </>
+    </div>
   );
 }
