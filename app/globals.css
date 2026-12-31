@@ -7312,3 +7312,7 @@ html[data-mode="dark"] .cards .addon-check span,
 :root .cards .addon-check span {
   color: #D4AF37 !important
 }
+
+html[data-mode="dark"] .cards .addon-check input:not(:checked) {
+  background: #ffffff
+}
