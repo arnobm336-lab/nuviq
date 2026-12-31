@@ -138,58 +138,25 @@ export default function Home() {
         </div>
       </div></section>
 
-      <section className="section" style={{ paddingTop: 0 }}><div className="wrap">
-        <div className="section-head">
-          <div><p className="eyebrow" data-reveal>What we make</p><h2 data-reveal>What we make</h2></div>
-
-        </div>
-        <div className="matrix-wrap" data-reveal>
-          <table className="pricing-matrix">
-            <thead>
-              <tr>
-                <th className="matrix-corner">Per month</th>
-                <th><span className="matrix-plan">Essential</span><span className="matrix-price"><Price bdt={32000} /></span></th>
-                <th className="matrix-featured"><span className="matrix-badge">Most Popular</span><span className="matrix-plan">Studio Pro</span><span className="matrix-price"><Price bdt={60000} /></span></th>
-                <th><span className="matrix-plan">Scale</span><span className="matrix-price"><Price bdt={110000} /></span></th>
-              </tr>
-            </thead>
-            <tbody>
-              {[
-                ["Videos per month", "4 videos", "8 videos", "16 videos"],
-                ["Statics per month", "8 statics", "16 statics", "30 statics"],
-                ["Revision rounds", "2 rounds", "2 rounds", "3 rounds"],
-                ["Turnaround", "3 day turnaround", "First cut in 5 days", "3 day turnaround"],
-                ["Strategy calls", "Monthly strategy call", "Two calls a month", "Weekly call"],
-              ].map(([feature, a, b, c]) => (
-                <tr key={feature}>
-                  <td className="matrix-feature">{feature}</td>
-                  <td>{a}</td>
-                  <td className="matrix-featured">{b}</td>
-                  <td>{c}</td>
-                </tr>
-              ))}
-              <tr className="matrix-cta-row">
-                <td />
-                <td><Link href="/#contact" className="btn btn-ghost">Start with a call ↗</Link></td>
-                <td className="matrix-featured"><Link href="/#contact" className="btn btn-gold">Start with a call ↗</Link></td>
-                <td><Link href="/#contact" className="btn btn-ghost">Start with a call ↗</Link></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div className="mobile-svc-pricing mobile-plan-cards">
+      <section className="section compare-section" style={{ paddingTop: 0 }}><div className="wrap">
+        <p className="eyebrow" data-reveal>What we make</p>
+        <h2 className="compare-title" data-reveal>A full content team,<br /><em>without the shoot.</em></h2>
+        <p className="compare-sub" data-reveal>Every month: commercials, statics and strategy — planned, produced and delivered for your brand.</p>
+        <div className="compare-card" data-reveal>
+          <div className="compare-row compare-head"><span></span><span>Traditional shoot</span><span className="compare-nuviq">Nuviq Ai Studio</span></div>
           {[
-            { price: 32000, cta: "btn-ghost", features: ["4 videos per month", "8 statics per month", "2 revision rounds", "3 day turnaround", "Monthly strategy call"] },
-            { price: 60000, cta: "btn-gold", chip: "Most popular", features: ["8 videos per month", "16 statics per month", "2 revision rounds", "First cut in 5 days", "Two calls a month"] },
-            { price: 110000, cta: "btn-ghost", features: ["16 videos per month", "30 statics per month", "3 revision rounds", "3 day turnaround", "Weekly call"] },
-          ].map(plan => (
-            <article key={plan.price} className={`card ${plan.cta === "btn-gold" ? "featured" : ""}`}>
-              {plan.chip && <span className="chip">{plan.chip}</span>}
-              <div className="big-price"><Price bdt={plan.price} /></div><p className="per">/month</p>
-              <Link href="/contact" className={`btn ${plan.cta}`} style={{ marginTop: 24 }}>Start with a call ↗</Link>
-              <ul className="plan-features">{plan.features.map(f => <li key={f}>✓ {f}</li>)}</ul>
-            </article>
+            ["Getting started", "Studio, crew, models, schedule", "Send your product photos"],
+            ["Delivery", "2–4 weeks", "First cut in days"],
+            ["Revisions", "Reshoot, extra cost", "2 rounds included"],
+            ["Monthly content", "One shoot, few assets", "Videos + statics, every month"],
+            ["Cost", "Shoot budget every time", "One monthly partner plan"],
+          ].map(([a, b, c]) => (
+            <div key={a} className="compare-row"><b>{a}</b><span>{b}</span><span className="compare-nuviq">✓ {c}</span></div>
           ))}
+        </div>
+        <div className="compare-foot" data-reveal>
+          <p>Same product. New story. Every month.</p>
+          <Link href="/contact" className="btn compare-btn">Start with a call</Link>
         </div>
       </div></section>
 

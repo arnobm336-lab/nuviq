@@ -5,7 +5,7 @@ const WHATSAPP_NUMBER = "+8801619963669";
 const CONTACT_NUMBERS = "+8801619963669, +8801812125414, +8801843377575";
 const ANSWERS: [RegExp, string][] = [
   [/time|day|delivery|fast|kobe/i, "Thank you for asking. Most ads are delivered within 2–5 working days, with priority rendering on Studio Pro and Scale packages."],
-  [/service|ki|what.*make|offer/i, "We offer AI commercials, UGC ads, product films, vertical reels and motion/logo animation — all produced without a physical shoot."],
+  [/service|ki|what.*make|offer/i, "We offer AI commercials, OVC, TVC, pop-up commercials, UGC ads, product films, vertical reels, AI product photography, logo design, banner design, product design, packaging design, service creative banners, pop-up design and motion video — all produced without a physical shoot."],
   [/hello|hi|assalamu|salam/i, "Hello, and welcome to NUVIQ AI Studio. Please ask me about our prices, services or delivery time."],
 ];
 

@@ -4,6 +4,10 @@ import Link from "next/link";
 
 export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const [msg, setMsg] = useState("");
+  const [showPw, setShowPw] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [pw, setPw] = useState("");
+  const rules = [ ["At least 8 characters", pw.length >= 8], ["One uppercase letter (A-Z)", /[A-Z]/.test(pw)], ["One lowercase letter (a-z)", /[a-z]/.test(pw)], ["One number (0-9)", /[0-9]/.test(pw)], ["One symbol (!@#$%^&*)", /[^A-Za-z0-9]/.test(pw)] ] as const;
   const isLogin = mode === "login";
   const social = (provider: string) => {
     // OAuth entry points — connect Facebook/Google app credentials in env to go live.
@@ -27,6 +31,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
         <div className="auth-divider"><span>or with email</span></div>
         <form onSubmit={async e => { e.preventDefault(); setMsg("Please wait…");
           const fd = new FormData(e.currentTarget);
+          if (!isLogin) { const p = String(fd.get("password") || ""); if (p !== String(fd.get("confirm") || "")) { setMsg("Passwords do not match."); return; } if (!rules.every(r => r[1])) { setMsg("Please meet all password requirements below."); return; } }
           const r = await fetch(isLogin ? "/api/auth/login" : "/api/auth/signup", { method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name: fd.get("name"), email: fd.get("email"), password: fd.get("password") }) });
           const j = await r.json().catch(() => ({}));
@@ -34,7 +39,17 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
           window.location.href = "/dashboard"; }}>
           {!isLogin && <input required name="name" placeholder="Full name" autoComplete="name" />}
           <input required name="email" type="email" placeholder="Email address" autoComplete="email" />
-          <input required name="password" type="password" placeholder="Password" autoComplete={isLogin ? "current-password" : "new-password"} minLength={8} />
+          <div className="pw-wrap">
+            <input required name="password" type={showPw ? "text" : "password"} placeholder="Password" autoComplete={isLogin ? "current-password" : "new-password"} minLength={8} value={pw} onChange={e => setPw(e.target.value)} />
+            <button type="button" className="pw-eye" aria-label={showPw ? "Hide password" : "Show password"} onClick={() => setShowPw(v => !v)}>{showPw ? "👁" : "🙈"}</button>
+          </div>
+          {!isLogin && <>
+            <div className="pw-wrap">
+              <input required name="confirm" type={showConfirm ? "text" : "password"} placeholder="Confirm password" autoComplete="new-password" minLength={8} />
+              <button type="button" className="pw-eye" aria-label={showConfirm ? "Hide password" : "Show password"} onClick={() => setShowConfirm(v => !v)}>{showConfirm ? "👁" : "🙈"}</button>
+            </div>
+            <ul className="pw-rules">{rules.map(([label, ok]) => <li key={label} className={ok ? "ok" : ""}>{ok ? "✓" : "○"} {label}</li>)}</ul>
+          </>}
           <button className="btn btn-gold auth-submit">{isLogin ? "Login" : "Sign up"} ↗</button>
         </form>
         {msg && <p className="auth-msg">{msg}</p>}

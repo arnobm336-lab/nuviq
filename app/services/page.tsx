@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Price } from "@/components/Currency";
 import { services, work } from "@/lib/data";
+import VisibleVideo from "@/components/VisibleVideo";
 
 const ICONS: Record<string, string> = {
   "ai-commercial-30s": "🎬", "ai-commercial-60s": "🎥", "ai-ugc": "📱",
@@ -23,6 +24,21 @@ const SERVICE_IMAGES: Record<string, string> = {
   "motion-video": "/images/service-motion-video.webp",
 };
 
+const SERVICE_VIDEOS: Record<string, string> = {
+  "ai-commercial-30s": "/videos/service-ai-commercial-30s.webm",
+  "ai-commercial-60s": "/videos/service-ai-commercial-60s.webm",
+  "ai-ugc": "/videos/service-ai-ugc-ads.webm",
+  "product-photoshoot": "/videos/service-ai-product-photoshoot.webm",
+  "motion-logo": "/videos/service-motion-logo-animation.webm",
+  "content-partner": "/videos/service-content-partner.webm",
+  "logo-design": "/videos/service-logo-design.webm",
+  "banner-design": "/videos/service-banner-design-billboard.webm",
+  "product-design": "/videos/service-product-design.webm",
+  "packaging-design": "/videos/service-packaging-design.webm",
+  "service-creative-banner": "/videos/service-service-banner-salon-phone.webm",
+  "popup-design": "/videos/service-pop-up-design-corner-logo.webm",
+  "motion-video": "/videos/service-motion-video-tv-room.webm",
+};
 export default function ServicesPage() {
   return (
     <>
@@ -52,7 +68,7 @@ export default function ServicesPage() {
           {services.map((s, i) => (
             <article key={s.slug} className="svc-tile" data-reveal>
               <div className="svc-tile-media">
-                <img src={SERVICE_IMAGES[s.slug] ?? work[i % work.length].poster} alt={s.name} loading="lazy" />
+                {SERVICE_VIDEOS[s.slug] ? <VisibleVideo src={SERVICE_VIDEOS[s.slug]} poster={SERVICE_IMAGES[s.slug]} /> : <img src={SERVICE_IMAGES[s.slug] ?? work[i % work.length].poster} alt={s.name} loading="lazy" />}
                 <span className="svc-tile-tag">{s.tag}</span>
               </div>
               <div className="svc-tile-body">

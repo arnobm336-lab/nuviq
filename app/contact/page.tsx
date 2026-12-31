@@ -1,12 +1,25 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useCurrency } from "@/components/Currency";
 import { services } from "@/lib/data";
 
+const PLAN_OPTIONS = [
+  "AI Commercial 15–30 seconds — BDT 8,000", "AI Commercial 31–45 seconds — BDT 12,000", "AI Commercial 45–60 seconds — BDT 16,000",
+  "AI OVC 15–30 seconds — BDT 10,000", "AI OVC 31–45 seconds — BDT 15,000", "AI OVC 46–60 seconds — BDT 20,000",
+  "AI TVC 15–30 seconds — BDT 15,000", "AI TVC 31–45 seconds — BDT 22,500", "AI TVC 45–60 seconds — BDT 30,000",
+  "Pop-up Commercial — start from BDT 5,000",
+  "AI Product Photography 2 Images — BDT 500", "AI Product Photography 5 Images — BDT 1,000", "AI Product Photography 10 Images — BDT 2,000",
+  "Logo Design — BDT 2,000", "Banner Design — BDT 2,000", "Packaging Design — start from BDT 6,000",
+  "Essential Combo — BDT 32,000/month", "Studio Pro Combo — BDT 60,000/month", "Scale Combo — BDT 110,000/month",
+];
 export default function ContactPage() {
   const { format, currency } = useCurrency();
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
+  const [plan, setPlan] = useState("");
+  const [price, setPrice] = useState("");
+  const [addons, setAddons] = useState("");
+  useEffect(() => { const q = new URLSearchParams(window.location.search); setPlan(q.get("plan") || ""); setPrice(q.get("price") || ""); setAddons(q.get("addons") || ""); }, []);
   const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@nuviq.studio";
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -48,7 +61,7 @@ export default function ContactPage() {
               <div className="form-grid">
                 <label>Brand / company<input name="brand" placeholder="Brand name" /></label>
                 <label>Service
-                  <select name="service">{services.map(s => <option key={s.slug}>{s.name} — from {format(s.priceBDT)}</option>)}</select>
+                  <select name="service" value={plan ? `${plan} — BDT ${Number(price).toLocaleString("en-IN")}` : undefined} onChange={e => setPlan(e.target.value)}>{plan && <option>{plan} — BDT {Number(price).toLocaleString("en-IN")}</option>}{PLAN_OPTIONS.map(o => <option key={o}>{o}</option>)}{services.map(s => <option key={s.slug}>{s.name} — from {format(s.priceBDT)}</option>)}</select>
                 </label>
               </div>
               <label>Budget range
@@ -60,6 +73,7 @@ export default function ContactPage() {
                   <option>Monthly partner — {format(65000)}/month</option>
                 </select>
               </label>
+              {plan && <label>Selected plan<input name="plan" readOnly value={`${plan}${price ? ` — BDT ${Number(price).toLocaleString("en-IN")}` : ""}${addons ? ` (${addons})` : ""}`} /></label>}
               <label>About the project<textarea name="project" rows={5} placeholder="Product, audience, deadline, links…" /></label>
               <button className="btn btn-gold" type="submit" style={{ justifyContent: "center" }} disabled={sending}>{sending ? "Sending…" : "Send brief ↗"}</button>
             </form>
