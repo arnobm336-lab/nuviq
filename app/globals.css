@@ -7407,3 +7407,9 @@ html[data-mode="dark"] .compare-section .compare-card { background: linear-gradi
 .duration{color:#fff!important;background:rgba(0,0,0,.65)!important;padding:3px 9px;border-radius:999px;font-weight:600}
 /* contact page chips in dark mode */
 html[data-mode="dark"] .card .chip{color:#fff!important;border-color:rgba(255,255,255,.45)!important}
+
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#E9D8A6,#D4AF37);z-index:9999;pointer-events:none}
+.eyebrow,.chip{position:relative;overflow:hidden}
+.eyebrow::after,.chip::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(233,216,166,.45) 50%,transparent 60%);transform:translateX(-120%);animation:shimmer 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes shimmer{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.work-card,.card{transform-style:preserve-3d;will-change:transform}
