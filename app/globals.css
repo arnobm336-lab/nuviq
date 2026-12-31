@@ -7375,3 +7375,17 @@ html[data-mode="light"] .chip,
 :root .chip {
   color: #1C1C1C !important
 }
+
+/* Professional eye + password rules */
+.pw-eye { color: var(--muted); display: grid; place-items: center; padding: 6px; border-radius: 999px; transition: color .2s, background .2s }
+.pw-eye:hover { color: #a98f5f; background: rgba(169,143,95,.12) }
+.pw-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; background: rgba(169,143,95,.08); border: 1px solid rgba(169,143,95,.25); border-radius: 14px; padding: 12px 14px }
+.pw-rules li { display: flex; gap: 6px; align-items: center }
+.pw-rules li.ok { color: #8a6d2f; font-weight: 600 }
+
+/* What we make — richer comparison design, same content */
+.compare-section .compare-card { border: 1px solid rgba(169,143,95,.35); border-radius: 26px; padding: 34px 40px; background: linear-gradient(180deg,#fffdf8,#f7f1e5) }
+.compare-row b { font-family: var(--serif); letter-spacing: .02em }
+.compare-nuviq { font-weight: 600; box-shadow: -18px 0 40px rgba(23,20,16,.18) }
+.compare-head .compare-nuviq { letter-spacing: .14em; text-transform: uppercase; font-size: .82rem }
+html[data-mode="dark"] .compare-section .compare-card { background: linear-gradient(180deg,#262626,#1e1e1e); border-color: rgba(214,198,168,.30) }
