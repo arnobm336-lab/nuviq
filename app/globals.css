@@ -7402,3 +7402,8 @@ html[data-mode="dark"] .compare-section .compare-card { background: linear-gradi
 .skel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:44px}.skel-card{height:210px}
 /* video duration badge: always white on dark pill, both modes */
 .phone-caption span,.duration-badge{color:#fff!important;background:rgba(0,0,0,.62);padding:3px 9px;border-radius:999px;font-size:.78rem;font-weight:600;backdrop-filter:blur(4px)}
+
+/* duration badge on video cards: white text always */
+.duration{color:#fff!important;background:rgba(0,0,0,.65)!important;padding:3px 9px;border-radius:999px;font-weight:600}
+/* contact page chips in dark mode */
+html[data-mode="dark"] .card .chip{color:#fff!important;border-color:rgba(255,255,255,.45)!important}
