@@ -7316,19 +7316,21 @@ html[data-mode="dark"] .cards .addon-check span,
 html[data-mode="dark"] .cards .addon-check input:not(:checked) {
   background: #ffffff
 }
+
 /* Add-on text smaller, single line both modes */
 .cards .card-addons {
-  font-size: .82rem
+  font-size: .97rem
 }
 
 .cards .addon-check span {
   white-space: nowrap;
-  font-size: .82rem
+  font-size: .97rem
 }
 
 @media (max-width: 680px) {
+
   .cards .card-addons,
   .cards .addon-check span {
-    font-size: .74rem
+    font-size: .89rem
   }
 }
