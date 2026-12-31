@@ -7394,3 +7394,11 @@ html[data-mode="dark"] .compare-section .compare-card { background: linear-gradi
 .pw-rules { display: block; background: none; border: 0; border-radius: 0; padding: 2px 0 10px }
 .pw-rules li { white-space: nowrap; margin: 4px 0 }
 .pw-bullet { color: #a98f5f; font-weight: 900 }
+
+/* skeleton loading */
+.skel{border-radius:14px;background:linear-gradient(100deg,rgba(214,198,168,.14) 40%,rgba(214,198,168,.32) 50%,rgba(214,198,168,.14) 60%);background-size:200% 100%;animation:skel 1.4s infinite}
+@keyframes skel{to{background-position:-200% 0}}
+.skel-eyebrow{width:150px;height:16px}.skel-title{width:min(640px,85%);height:54px;margin-top:22px}.skel-title.short{width:min(420px,60%)}
+.skel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:44px}.skel-card{height:210px}
+/* video duration badge: always white on dark pill, both modes */
+.phone-caption span,.duration-badge{color:#fff!important;background:rgba(0,0,0,.62);padding:3px 9px;border-radius:999px;font-size:.78rem;font-weight:600;backdrop-filter:blur(4px)}
