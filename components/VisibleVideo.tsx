@@ -8,12 +8,12 @@ export default function VisibleVideo({ src, poster }: { src: string; poster?: st
     const v = ref.current; if (!v) return;
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
-    }, { threshold: 0.35 });
+    }, { threshold: 0.1 });
     io.observe(v);
     return () => io.disconnect();
   }, []);
   return (
-    <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata"
+    <video ref={ref} src={src} poster={poster} muted loop playsInline preload="auto" autoPlay
       controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()} />
   );
 }
