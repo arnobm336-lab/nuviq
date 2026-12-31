@@ -89,7 +89,7 @@ function TierCard({ label, tier }: { label: string; tier: { name: string; price:
 
 export default function PricingPlans() {
   const [mode, setMode] = useState<"single" | "combo">("single");
-  const [studio, setStudio] = useState<"photo" | "video">("video");
+  const [studio, setStudio] = useState<"photo" | "video" | "designs">("video");
   const [video, setVideo] = useState<keyof typeof VIDEO>("commercial");
   return (
     <>
@@ -117,9 +117,25 @@ export default function PricingPlans() {
           <div className="pricing-pills">
             <button type="button" className={studio === "video" ? "active" : ""} onClick={() => setStudio("video")}>AI Videography Studio</button>
             <button type="button" className={studio === "photo" ? "active" : ""} onClick={() => setStudio("photo")}>AI Product Photography Studio</button>
+            <button type="button" className={studio === "designs" ? "active" : ""} onClick={() => setStudio("designs")}>Designs</button>
           </div>
 
-          {studio === "photo" ? (
+          {studio === "designs" ? (
+            <div className="cards">
+              {[
+                { name: "Logo Design", price: 2000, desc: "A distinctive, memorable logo crafted around your brand story." },
+                { name: "Banner Design", price: 2000, desc: "Scroll-stopping banners for Facebook, Instagram and web." },
+                { name: "Packaging Design", price: 6000, desc: "Start from — complete packaging design that stands out on the shelf." },
+              ].map(d => (
+                <article key={d.name} className="card">
+                  <h3>{d.name}</h3>
+                  <div className="big-price"><Price bdt={d.price} /></div>
+                  <p className="per">{d.desc}</p>
+                  <Link href={`/contact?plan=${encodeURIComponent(d.name)}&price=${d.price}`} className="btn btn-order" style={{ marginTop: 24 }}>Order now ↗</Link>
+                </article>
+              ))}
+            </div>
+          ) : studio === "photo" ? (
             <div className="cards">
               {PHOTO.map(p => (
                 <article key={p.name} className={`card ${p.chip ? "featured" : ""}`}>
