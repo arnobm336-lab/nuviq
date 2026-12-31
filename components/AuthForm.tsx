@@ -36,6 +36,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
             body: JSON.stringify({ name: fd.get("name"), email: fd.get("email"), password: fd.get("password") }) });
           const j = await r.json().catch(() => ({}));
           if (!r.ok) { setMsg(j.error || "Something went wrong. Please try again."); return; }
+          if (!isLogin) { setMsg(j.emailSent ? "Account created. Please check your email and click the verification link." : `Account created. Email service is not connected yet — verify here: /verify-email?token=${j.verifyToken}`); return; }
           window.location.href = "/dashboard"; }}>
           {!isLogin && <input required name="name" placeholder="Full name" autoComplete="name" />}
           <input required name="email" type="email" placeholder="Email address" autoComplete="email" />
