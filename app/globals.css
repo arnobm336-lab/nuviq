@@ -7410,3 +7410,10 @@ html[data-mode="dark"] .card .chip{color:#fff!important;border-color:rgba(255,25
 
 .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#E9D8A6,#D4AF37);z-index:9999;pointer-events:none}
 .work-card,.card{transform-style:preserve-3d;will-change:transform}
+
+.footer-socials{display:flex;gap:12px;margin-top:20px}
+.footer-socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(214,198,168,.45);color:var(--gold);background:rgba(214,198,168,.06);transition:all .25s ease}
+.footer-socials a svg{width:19px;height:19px}
+.footer-socials a:hover{background:linear-gradient(90deg,#E9D8A6,#D4AF37);color:#1C1C1C;border-color:transparent;transform:translateY(-3px)}
+html[data-mode="light"] .footer-socials a{border-color:rgba(169,143,95,.55);color:#A98F5F;background:rgba(169,143,95,.08)}
+html[data-mode="light"] .footer-socials a:hover{background:linear-gradient(90deg,#E9D8A6,#D4AF37);color:#1C1C1C}

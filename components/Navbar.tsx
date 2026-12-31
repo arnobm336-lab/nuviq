@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { RATES, useCurrency, CurrencyCode } from "./Currency";
 import { DASHBOARD_ROUTES } from "@/lib/dashboard-routes";
 
-const LINKS = [["Work", "/work"], ["Services", "/services"], ["Pricing", "/pricing"], ["Studio", "/studio"], ["Concepts", "/concepts"]];
+const LINKS = [["Work", "/work"], ["Services", "/services"], ["Pricing", "/pricing"], ["Studio", "/studio"]];
 
 export default function Navbar() {
   const pathname = usePathname();
