@@ -7250,13 +7250,13 @@ html[data-mode="dark"] .cards .card h3 {
 }
 
 html[data-mode="dark"] .cards .big-price {
-  color: #D6C6A8 !important
+  color: #D4AF37 !important
 }
 
 html[data-mode="dark"] .cards .card .per,
 html[data-mode="dark"] .cards .card-addons,
 html[data-mode="dark"] .cards .plan-features li {
-  color: #7d7263 !important
+  color: #D4AF37 !important
 }
 
 html[data-mode="dark"] .cards .addons-title {
@@ -7292,6 +7292,7 @@ html[data-mode="light"] .cards .addons-title,
 :root .cards .addons-title {
   color: white !important
 }
+
 /* Add-on text white in light mode (label span included) */
 html[data-mode="light"] .cards .card-addons,
 html[data-mode="light"] .cards .addon-check,
@@ -7300,4 +7301,14 @@ html[data-mode="light"] .cards .addon-check span,
 :root .cards .addon-check,
 :root .cards .addon-check span {
   color: #ffffff !important
+}
+
+/* Add-on text white in light mode (label span included) */
+html[data-mode="dark"] .cards .card-addons,
+html[data-mode="dark"] .cards .addon-check,
+html[data-mode="dark"] .cards .addon-check span,
+:root .cards .card-addons,
+:root .cards .addon-check,
+:root .cards .addon-check span {
+  color: #D4AF37 !important
 }
