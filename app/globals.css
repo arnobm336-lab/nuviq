@@ -3194,7 +3194,8 @@ html[data-mode="light"] .trusted-logo:hover {
   z-index: 0;
   opacity: 0;
   transform-origin: left center;
-  transition: opacity .45s ease; /* position is tracked per-frame in Navbar.tsx */
+  transition: opacity .45s ease;
+  /* position is tracked per-frame in Navbar.tsx */
   background: linear-gradient(90deg, rgba(255, 238, 196, .55), rgba(232, 200, 140, .28) 45%, rgba(214, 198, 168, .12) 80%, transparent);
   clip-path: polygon(0 46%, 100% 0, 100% 100%, 0 54%);
   filter: blur(6px)
@@ -6140,9 +6141,11 @@ html {
   accent-color: #D4AF37;
   cursor: pointer
 }
+
 /* Safran founder photo: red fills the round frame, no black showing */
 .founders-layout .team-card:first-child .team-photo {
-  background: transparent /* same as Salwa & Arnob photos */
+  background: transparent
+    /* same as Salwa & Arnob photos */
 }
 
 /* Hero video: whole 16:9 frame visible, no top/bottom crop */
@@ -6262,7 +6265,8 @@ html {
 }
 
 /* Media download protection: no drag / long-press save on images & videos */
-img, video {
+img,
+video {
   -webkit-user-drag: none;
   user-select: none;
   -webkit-touch-callout: none
@@ -6284,7 +6288,9 @@ img, video {
 }
 
 @media (max-width: 900px) {
-  .reels-grid { grid-template-columns: repeat(2, 1fr) }
+  .reels-grid {
+    grid-template-columns: repeat(2, 1fr)
+  }
 }
 
 /* Vimeo-style like/comment/share counts under player */
@@ -6322,6 +6328,7 @@ img, video {
 
 /* ===== Mobile responsive fixes (desktop unchanged) ===== */
 @media (max-width: 980px) {
+
   /* Smooth mobile menu: fade/slide instead of clip-path circle + heavy blur */
   .mobile-menu {
     clip-path: none;
@@ -6346,17 +6353,39 @@ img, video {
     transition: opacity .45s ease, transform .45s cubic-bezier(.22, 1, .36, 1)
   }
 
-  .mobile-menu.open a:nth-child(1) { transition-delay: .05s }
-  .mobile-menu.open a:nth-child(2) { transition-delay: .1s }
-  .mobile-menu.open a:nth-child(3) { transition-delay: .15s }
-  .mobile-menu.open a:nth-child(4) { transition-delay: .2s }
-  .mobile-menu.open a:nth-child(5) { transition-delay: .25s }
-  .mobile-menu.open a:nth-child(6) { transition-delay: .3s }
-  .mobile-menu.open a:nth-child(7) { transition-delay: .35s }
+  .mobile-menu.open a:nth-child(1) {
+    transition-delay: .05s
+  }
+
+  .mobile-menu.open a:nth-child(2) {
+    transition-delay: .1s
+  }
+
+  .mobile-menu.open a:nth-child(3) {
+    transition-delay: .15s
+  }
+
+  .mobile-menu.open a:nth-child(4) {
+    transition-delay: .2s
+  }
+
+  .mobile-menu.open a:nth-child(5) {
+    transition-delay: .25s
+  }
+
+  .mobile-menu.open a:nth-child(6) {
+    transition-delay: .3s
+  }
+
+  .mobile-menu.open a:nth-child(7) {
+    transition-delay: .35s
+  }
 }
 
 @media (max-width: 680px) {
-  html, body {
+
+  html,
+  body {
     overflow-x: hidden
   }
 
@@ -6417,7 +6446,9 @@ img, video {
   }
 
   /* Headings never overflow */
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     overflow-wrap: break-word
   }
 
@@ -6434,7 +6465,9 @@ img, video {
 }
 
 @media (max-width: 680px) {
-  html, body {
+
+  html,
+  body {
     overflow-x: clip
   }
 
@@ -6482,8 +6515,10 @@ img, video {
 }
 
 @media (max-width: 680px) {
+
   /* Navbar capsule: logo left, currency + hamburger right, nothing squeezed */
-  .nav-inner, .nav.nav-scrolled .nav-inner {
+  .nav-inner,
+  .nav.nav-scrolled .nav-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -6497,7 +6532,8 @@ img, video {
     margin-right: auto
   }
 
-  .nav-logo img, .nav-scrolled .nav-logo img {
+  .nav-logo img,
+  .nav-scrolled .nav-logo img {
     width: 84px;
     height: 46px
   }
@@ -6670,6 +6706,7 @@ img, video {
 }
 
 @media (max-width: 680px) {
+
   /* Landing pricing on mobile = services pricing list */
   .matrix-wrap {
     display: none
@@ -6722,6 +6759,7 @@ img, video {
 }
 
 @media (max-width: 680px) {
+
   /* Nav capsule: logo left corner w/ slight gap, actions toward middle, hamburger inside border */
   .nav.nav-scrolled {
     left: 8px;
@@ -6762,6 +6800,7 @@ img, video {
 }
 
 @media (max-width: 680px) {
+
   /* Capsule navbar full width like normal navbar on phone */
   .nav.nav-scrolled {
     left: 0;
@@ -6795,6 +6834,7 @@ img, video {
 }
 
 @media (max-width: 680px) {
+
   /* Capsule: px-1, big round capsule shape */
   .nav.nav-scrolled {
     top: 8px;
@@ -6831,6 +6871,7 @@ img, video {
 }
 
 @media (max-width: 680px) {
+
   /* Smooth normal <-> capsule navbar transition on phone */
   .nav {
     top: 0;
@@ -6870,7 +6911,7 @@ img, video {
   max-width: 100%;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--surface, rgba(255,255,255,.03))
+  background: var(--surface, rgba(255, 255, 255, .03))
 }
 
 .pricing-toggle button {
@@ -6911,7 +6952,7 @@ img, video {
 .pricing-pills button.active {
   border-color: var(--gold);
   color: var(--gold);
-  background: rgba(212,175,55,.08)
+  background: rgba(212, 175, 55, .08)
 }
 
 .pricing-desc {
@@ -6958,10 +6999,10 @@ img, video {
 
 /* Pricing pills: stronger presence, especially light mode */
 .pricing-pills button {
-  border: 1.5px solid rgba(169,143,95,.55);
+  border: 1.5px solid rgba(169, 143, 95, .55);
   background: var(--panel);
   color: var(--ink);
-  box-shadow: 0 6px 18px rgba(28,28,28,.10)
+  box-shadow: 0 6px 18px rgba(28, 28, 28, .10)
 }
 
 .pricing-pills button:hover {
@@ -6973,12 +7014,12 @@ img, video {
   background: #1C1C1C;
   border-color: #1C1C1C;
   color: #E9D8A6;
-  box-shadow: 0 10px 24px rgba(28,28,28,.28)
+  box-shadow: 0 10px 24px rgba(28, 28, 28, .28)
 }
 
 html[data-mode="dark"] .pricing-pills button {
-  border-color: rgba(214,198,168,.45);
-  box-shadow: 0 6px 18px rgba(0,0,0,.35)
+  border-color: rgba(214, 198, 168, .45);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35)
 }
 
 html[data-mode="dark"] .pricing-pills button.active {
@@ -7086,7 +7127,7 @@ html[data-mode="dark"] .pricing-pills button.active {
   font-weight: 900;
   font-size: .85rem;
   padding: 8px 18px;
-  box-shadow: 0 8px 20px rgba(212,175,55,.35)
+  box-shadow: 0 8px 20px rgba(212, 175, 55, .35)
 }
 
 .cards .big-price {
@@ -7165,7 +7206,7 @@ html[data-mode="light"] .cards .card,
 :root .cards .card {
   background: linear-gradient(180deg, #242424 0%, #1C1C1C 100%);
   color: #F3EEE5;
-  border-color: rgba(214,198,168,.35)
+  border-color: rgba(214, 198, 168, .35)
 }
 
 html[data-mode="light"] .cards .card .per,
@@ -7174,7 +7215,7 @@ html[data-mode="light"] .cards .card-addons,
 :root .cards .card-addons,
 html[data-mode="light"] .cards .plan-features li,
 :root .cards .plan-features li {
-  color: #A69B8A
+  color: white
 }
 
 html[data-mode="light"] .cards .addons-title,
@@ -7185,7 +7226,7 @@ html[data-mode="light"] .cards .addons-title,
 html[data-mode="dark"] .cards .card {
   background: linear-gradient(180deg, #F3EEE5 0%, #fffdf8 55%, #ffffff 100%);
   color: #1C1C1C;
-  border-color: rgba(169,143,95,.55)
+  border-color: rgba(169, 143, 95, .55)
 }
 
 html[data-mode="dark"] .cards .card .per,
@@ -7244,10 +7285,10 @@ html[data-mode="light"] .cards .card-addons,
 :root .cards .card-addons,
 html[data-mode="light"] .cards .plan-features li,
 :root .cards .plan-features li {
-  color: #A69B8A !important
+  color: white !important
 }
 
 html[data-mode="light"] .cards .addons-title,
 :root .cards .addons-title {
-  color: #F3EEE5 !important
+  color: white !important
 }
