@@ -48,3 +48,5 @@ Next.js 15 · React 19 · GSAP + ScrollTrigger · Lenis smooth scroll · Three.j
 Vimeo Player embeds · Cinzel + Manrope (Google Fonts via next/font)
 
 <!-- deploy trigger 2026-12-29 -->
+
+<!-- auto-deploy test 2026-12-31 -->
