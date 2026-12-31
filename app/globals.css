@@ -7389,3 +7389,8 @@ html[data-mode="light"] .chip,
 .compare-nuviq { font-weight: 600; box-shadow: -18px 0 40px rgba(23,20,16,.18) }
 .compare-head .compare-nuviq { letter-spacing: .14em; text-transform: uppercase; font-size: .82rem }
 html[data-mode="dark"] .compare-section .compare-card { background: linear-gradient(180deg,#262626,#1e1e1e); border-color: rgba(214,198,168,.30) }
+
+/* Password rules: no box, one per line, bullet points */
+.pw-rules { display: block; background: none; border: 0; border-radius: 0; padding: 2px 0 10px }
+.pw-rules li { white-space: nowrap; margin: 4px 0 }
+.pw-bullet { color: #a98f5f; font-weight: 900 }

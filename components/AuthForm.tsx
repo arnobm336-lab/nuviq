@@ -48,7 +48,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
               <input required name="confirm" type={showConfirm ? "text" : "password"} placeholder="Confirm password" autoComplete="new-password" minLength={8} />
               <button type="button" className="pw-eye" aria-label={showConfirm ? "Hide password" : "Show password"} onClick={() => setShowConfirm(v => !v)}>{showConfirm ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3"/></svg> : <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9.9 4.6A10.8 10.8 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M6.6 6.6C3.2 8.7 1 12 1 12s4 8 11 8c1.5 0 2.9-.3 4.1-.9"/><path d="m2 2 20 20"/><path d="M9.9 9.9a3 3 0 1 0 4.2 4.2"/></svg>}</button>
             </div>
-            <ul className="pw-rules">{rules.map(([label, ok]) => <li key={label} className={ok ? "ok" : ""}>{ok ? "✓" : "○"} {label}</li>)}</ul>
+            <ul className="pw-rules">{rules.map(([label, ok]) => <li key={label} className={ok ? "ok" : ""}><span className="pw-bullet">•</span> {label}</li>)}</ul>
           </>}
           <button className="btn btn-gold auth-submit">{isLogin ? "Login" : "Sign up"} ↗</button>
         </form>
