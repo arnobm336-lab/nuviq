@@ -7292,3 +7292,12 @@ html[data-mode="light"] .cards .addons-title,
 :root .cards .addons-title {
   color: white !important
 }
+/* Add-on text white in light mode (label span included) */
+html[data-mode="light"] .cards .card-addons,
+html[data-mode="light"] .cards .addon-check,
+html[data-mode="light"] .cards .addon-check span,
+:root .cards .card-addons,
+:root .cards .addon-check,
+:root .cards .addon-check span {
+  color: #ffffff !important
+}
