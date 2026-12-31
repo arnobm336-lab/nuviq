@@ -4,7 +4,7 @@ import { findOrCreateGoogleUser, createSession } from "@/lib/auth";
 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ provider: string }> }) {
     const { provider } = await params;
-    if (provider !== "google") return NextResponse.redirect(new URL("/login?error=provider", req.url));
+    if (provider !== "google") return NextResponse.redirect(new URL("/login?error=provider", process.env.NEXT_PUBLIC_SITE_URL || req.url));
 
     const url = new URL(req.url);
     const code = url.searchParams.get("code");
@@ -14,7 +14,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ prov
     jar.delete("oauth_state");
 
     if (!code || !state || !savedState || state !== savedState) {
-        return NextResponse.redirect(new URL("/login?error=state", req.url));
+        return NextResponse.redirect(new URL("/login?error=state", process.env.NEXT_PUBLIC_SITE_URL || req.url));
     }
 
     try {
@@ -25,11 +25,11 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ prov
                 code,
                 client_id: process.env.GOOGLE_CLIENT_ID!,
                 client_secret: process.env.GOOGLE_CLIENT_SECRET!,
-                redirect_uri: `${url.origin}/api/auth/google/callback`,
+                redirect_uri: `${process.env.NEXT_PUBLIC_SITE_URL || url.origin}/api/auth/google/callback`,
                 grant_type: "authorization_code",
             }),
         });
-        if (!tokenRes.ok) return NextResponse.redirect(new URL("/login?error=token", req.url));
+        if (!tokenRes.ok) return NextResponse.redirect(new URL("/login?error=token", process.env.NEXT_PUBLIC_SITE_URL || req.url));
         const { access_token } = await tokenRes.json();
 
         const infoRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
@@ -37,7 +37,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ prov
         });
         const profile = await infoRes.json();
         if (!profile.email || profile.email_verified !== true) {
-            return NextResponse.redirect(new URL("/login?error=email", req.url));
+            return NextResponse.redirect(new URL("/login?error=email", process.env.NEXT_PUBLIC_SITE_URL || req.url));
         }
 
         const user = await findOrCreateGoogleUser({
@@ -47,8 +47,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ prov
         });
         await createSession(user.id);
     } catch {
-        return NextResponse.redirect(new URL("/login?error=oauth", req.url));
+        return NextResponse.redirect(new URL("/login?error=oauth", process.env.NEXT_PUBLIC_SITE_URL || req.url));
     }
 
-    return NextResponse.redirect(new URL("/dashboard", req.url));
+    return NextResponse.redirect(new URL("/dashboard", process.env.NEXT_PUBLIC_SITE_URL || req.url));
 }

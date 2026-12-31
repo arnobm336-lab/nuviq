@@ -11,7 +11,7 @@ const cookieOpts = {
 
 export async function GET(req: Request, { params }: { params: Promise<{ provider: string }> }) {
   const { provider } = await params;
-  const origin = new URL(req.url).origin;
+  const origin = process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin;
   const state = randomBytes(16).toString("hex");
   let target: URL | null = null;
   let verifier: string | undefined;
