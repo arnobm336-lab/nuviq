@@ -116,8 +116,8 @@ export default function PricingPlans() {
         <>
           <div className="pricing-pills">
             <button type="button" className={studio === "video" ? "active" : ""} onClick={() => setStudio("video")}>AI Videography Studio</button>
-            <button type="button" className={studio === "photo" ? "active" : ""} onClick={() => setStudio("photo")}>AI Product Photography Studio</button>
             <button type="button" className={studio === "designs" ? "active" : ""} onClick={() => setStudio("designs")}>Designs</button>
+            <button type="button" className={studio === "photo" ? "active" : ""} onClick={() => setStudio("photo")}>AI Product Photography Studio</button>
           </div>
 
           {studio === "designs" ? (
