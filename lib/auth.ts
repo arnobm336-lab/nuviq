@@ -10,13 +10,36 @@ export const hashPassword = (pw: string) => { const salt = crypto.randomBytes(16
 export const verifyPassword = (pw: string, stored: string) => { const [, salt, h] = stored.split("$"); if (!salt || !h) return false; const c = crypto.scryptSync(pw, salt, 64); return crypto.timingSafeEqual(c, Buffer.from(h, "hex")) };
 const sha = (s: string) => crypto.createHash("sha256").update(s).digest("hex");
 export const publicUser = (u: User) => ({ id: u.id, name: u.name, email: u.email, role: u.role, emailVerified: u.emailVerified, avatarUrl: u.avatarUrl });
+// Stateless signed session cookie: survives server restarts / auto-deploys
+// (the in-memory store alone logged everyone out on every restart).
+const sessionSecret = () => process.env.AUTH_SECRET || process.env.GOOGLE_CLIENT_SECRET || process.env.RESEND_API_KEY || "nuviq-dev-secret";
+const sign = (data: string) => crypto.createHmac("sha256", sessionSecret()).update(data).digest("base64url");
 export async function createSession(userId: string) {
-  const token = crypto.randomBytes(32).toString("hex");
-  store.sessions.set(sha(token), { userId, exp: Date.now() + 7 * 864e5 });
-  (await cookies()).set("nuviq_session", token, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 7 * 86400 });
+  const user = [...store.users.values()].find(u => u.id === userId);
+  const payload = Buffer.from(JSON.stringify({
+    id: userId, name: user?.name || "", email: user?.email || "",
+    role: user?.role || "USER", avatarUrl: user?.avatarUrl || null,
+    exp: Date.now() + 30 * 864e5,
+  })).toString("base64url");
+  const token = `${payload}.${sign(payload)}`;
+  store.sessions.set(sha(token), { userId, exp: Date.now() + 30 * 864e5 });
+  (await cookies()).set("nuviq_session", token, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 30 * 86400 });
 }
 export async function currentUser(): Promise<User | null> {
   const t = (await cookies()).get("nuviq_session")?.value; if (!t) return null;
+  const [payload, sig] = t.split(".");
+  if (payload && sig && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(sign(payload)))) {
+    try {
+      const d = JSON.parse(Buffer.from(payload, "base64url").toString());
+      if (!d.exp || d.exp < Date.now()) return null;
+      let user = [...store.users.values()].find(u => u.id === d.id);
+      if (!user) { // server restarted: rebuild the user from the signed cookie
+        user = { id: d.id, name: d.name, email: d.email, passwordHash: "", role: d.role === "ADMIN" ? "ADMIN" : "USER", emailVerified: true, avatarUrl: d.avatarUrl || null, createdAt: Date.now() };
+        store.users.set(user.id, user);
+      }
+      return user;
+    } catch { return null; }
+  }
   const s = store.sessions.get(sha(t)); if (!s || s.exp < Date.now()) return null;
   return [...store.users.values()].find(u => u.id === s.userId) || null;
 }

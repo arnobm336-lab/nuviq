@@ -44,20 +44,10 @@ export default function ServicesPage() {
     <>
       <section className="svc-hero"><div className="wrap">
         <p className="eyebrow" data-reveal>Services</p>
-        <div className="before-after" data-reveal>
-          <div className="ba-side ba-before">
-            <span className="ba-label">Before</span>
-            <img src="/images/before-product.webp" alt="Same perfume bottle before NUVIQ — plain product shot" loading="lazy" />
-            <h1>SAME PRODUCT.<br /><em>NEW STORY.</em></h1>
-            <p className="ba-sub">We transform ordinary product shots into cinematic stories that sell.</p>
-          </div>
-          <div className="ba-side ba-after">
-            <span className="ba-label">After</span>
-            <img src="/images/after-product.webp" alt="Same perfume bottle after NUVIQ — cinematic golden ad" loading="lazy" />
-            <Link href="/contact" className="btn btn-gold ba-cta">Book a call ↗</Link>
-          </div>
-          <span className="ba-handle" aria-hidden="true">↔</span>
+        <div className="svc-hero-img" data-reveal>
+          <img src="/images/services-hero.webp" alt="Same product, new story — before and after NUVIQ" draggable={false} />
         </div>
+        <div style={{ textAlign: "right", marginTop: 16 }}><Link href="/contact" className="btn btn-gold">Book a call ↗</Link></div>
         <p className="svc-hero-sub" data-reveal style={{ marginTop: 26 }}>Everything an ad needs. No shoot.</p>
       </div></section>
 

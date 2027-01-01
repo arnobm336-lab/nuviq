@@ -7442,3 +7442,6 @@ html[data-mode="dark"] .work-card .work-meta .chip{color:#fff!important;border-c
 .work-search:not(.open){justify-content:center}
 .work-search:not(.open) input{flex:0 0 0;width:0;padding:0}
 .work-search-btn svg{display:block;margin:0 auto}
+
+.svc-hero-img{border-radius:22px;overflow:hidden;border:1px solid rgba(214,198,168,.35);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.svc-hero-img img{display:block;width:100%;height:auto}
