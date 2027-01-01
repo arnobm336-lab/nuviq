@@ -13,7 +13,7 @@ export default function VisibleVideo({ src, poster }: { src: string; poster?: st
     return () => io.disconnect();
   }, []);
   return (
-    <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata"
+    <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none"
       controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()} />
   );
 }
