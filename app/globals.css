@@ -7437,3 +7437,8 @@ html[data-mode="light"] .work-search{border-color:rgba(169,143,95,.55);backgroun
 html[data-mode="light"] .work-search-btn{color:#A98F5F}
 /* Dark mode only: category badge under 16:9 videos, white text */
 html[data-mode="dark"] .work-card .work-meta .chip{color:#fff!important;border-color:rgba(255,255,255,.45)!important}
+
+/* Closed search: icon dead-centre of the circle */
+.work-search:not(.open){justify-content:center}
+.work-search:not(.open) input{flex:0 0 0;width:0;padding:0}
+.work-search-btn svg{display:block;margin:0 auto}
