@@ -47,7 +47,6 @@ export default function ServicesPage() {
         <div className="svc-hero-img" data-reveal>
           <img src="/images/services-hero.webp" alt="Same product, new story — before and after NUVIQ" draggable={false} />
         </div>
-        <div style={{ textAlign: "right", marginTop: 16 }}><Link href="/contact" className="btn btn-gold">Book a call ↗</Link></div>
         <p className="svc-hero-sub" data-reveal style={{ marginTop: 26 }}>Everything an ad needs. No shoot.</p>
       </div></section>
 
