@@ -7422,3 +7422,18 @@ html[data-mode="light"] .footer-socials a:hover{background:linear-gradient(90deg
 @media (min-width:1200px){
   .nav .nav-links{transform:translateX(-25px)}
 }
+
+/* Work page expanding search */
+.work-search{display:inline-flex;align-items:center;gap:0;margin-top:26px;height:48px;width:48px;border-radius:999px;border:1px solid rgba(214,198,168,.5);background:rgba(214,198,168,.07);overflow:hidden;transition:width .55s cubic-bezier(.65,0,.2,1),background .3s ease,border-color .3s ease}
+.work-search.open{width:min(420px,88vw)}
+.work-search-btn{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--gold)}
+.work-search-btn svg{width:20px;height:20px}
+.work-search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:.95rem;opacity:0;transform:translateX(-8px);transition:opacity .4s ease .12s,transform .4s ease .12s}
+.work-search.open input{opacity:1;transform:none}
+.work-search input::placeholder{color:var(--muted)}
+.work-search-clear{flex:0 0 40px;background:none;border:0;cursor:pointer;color:var(--muted);font-size:1.3rem;line-height:1}
+.work-search-empty{color:var(--muted);margin-top:26px;font-size:1rem}
+html[data-mode="light"] .work-search{border-color:rgba(169,143,95,.55);background:rgba(169,143,95,.08)}
+html[data-mode="light"] .work-search-btn{color:#A98F5F}
+/* Dark mode only: category badge under 16:9 videos, white text */
+html[data-mode="dark"] .work-card .work-meta .chip{color:#fff!important;border-color:rgba(255,255,255,.45)!important}

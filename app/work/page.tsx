@@ -1,23 +1,38 @@
 "use client";
 import Link from "next/link";
+import { useState } from "react";
 import { VimeoCard } from "@/components/Vimeo";
 import { films, reels } from "@/lib/data";
 export default function WorkPage() {
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const query = q.trim().toLowerCase();
+  const match = (...fields: (string | undefined)[]) => !query || fields.some(f => f?.toLowerCase().includes(query));
+  const shownFilms = films.filter(w => match(w.title, w.client, w.category, w.service));
+  const shownReels = reels.filter(w => match(w.title, w.playerTitle, w.playerBrand));
   return (
     <>
       <section className="page-hero"><div className="wrap">
         <p className="eyebrow" data-reveal>Our work</p>
         <h1 data-reveal style={{ marginTop: 18 }}>Made with AI.<br />Finished by humans.</h1>
+        <div className={`work-search ${open ? "open" : ""}`} data-reveal>
+          <button type="button" className="work-search-btn" aria-label="Search work" onClick={() => setOpen(o => !o)}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" /></svg>
+          </button>
+          <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search by product or brand name…" aria-label="Search by product or brand name" />
+          {open && q && <button type="button" className="work-search-clear" aria-label="Clear search" onClick={() => setQ("")}>×</button>}
+        </div>
 
       </div></section>
       <section className="section" style={{ paddingTop: 20 }}><div className="wrap">
-        <div className="work-grid">{films.map(w => <VimeoCard key={w.slug} item={w} />)}</div>
+        <div className="work-grid">{shownFilms.map(w => <VimeoCard key={w.slug} item={w} />)}</div>
+        {query && shownFilms.length === 0 && shownReels.length === 0 && <p className="work-search-empty">No work found for “{q}”. Try a product or brand name.</p>}
 
         <section className="section work-reels" style={{ paddingTop: 110, marginTop: 40 }}><div className="wrap">
           <p className="eyebrow" data-reveal>Vertical Reels</p>
           <h2 data-reveal style={{ margin: "16px 0 30px" }}>Ads for the <em>feed.</em></h2>
           <div className="reels-row reels-grid">
-            {reels.map(w => (
+            {shownReels.map(w => (
               <figure key={w.slug} className="phone-wrap" data-reveal>
                 <Link href={`/work/${w.slug}?ratio=9:16`} className="phone-frame phone-generic" aria-label={w.title}>
                   <img src={w.poster} alt={w.title} loading="lazy" draggable={false} />
