@@ -7417,8 +7417,3 @@ html[data-mode="dark"] .card .chip{color:#fff!important;border-color:rgba(255,25
 .footer-socials a:hover{background:linear-gradient(90deg,#E9D8A6,#D4AF37);color:#1C1C1C;border-color:transparent;transform:translateY(-3px)}
 html[data-mode="light"] .footer-socials a{border-color:rgba(169,143,95,.55);color:#A98F5F;background:rgba(169,143,95,.08)}
 html[data-mode="light"] .footer-socials a:hover{background:linear-gradient(90deg,#E9D8A6,#D4AF37);color:#1C1C1C}
-
-/* Big screens only: nav links at true bar centre */
-@media (min-width:1200px){
-  .nav .nav-links{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-}
