@@ -13,6 +13,7 @@ import { Price } from "@/components/Currency";
 import VisibleVideo from "@/components/VisibleVideo";
 import { Showreel } from "@/components/Showreel";
 import Faq from "@/components/Faq";
+import Testimonials from "@/components/Testimonials";
 import { services, work, processSteps, showreel, slideImages, reels, films } from "@/lib/data";
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -187,6 +188,7 @@ export default function Home() {
         </div>
       </div></section>
 
+      <Testimonials />
       <Faq />
 
       <section className="cta"><div className="wrap">
