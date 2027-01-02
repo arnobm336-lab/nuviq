@@ -7,7 +7,7 @@ export const features = {
   studioLight: flag(process.env.NEXT_PUBLIC_FEATURE_STUDIO_LIGHT),
   beforeAfter: process.env.NEXT_PUBLIC_FEATURE_BEFORE_AFTER !== "false", // on by Arnob 2027-01-02
   promptStrip: flag(process.env.NEXT_PUBLIC_FEATURE_PROMPT_STRIP),
-  bentoServices: flag(process.env.NEXT_PUBLIC_FEATURE_BENTO_SERVICES),
+  bentoServices: process.env.NEXT_PUBLIC_FEATURE_BENTO_SERVICES !== "false", // on by Arnob 2027-01-02
   pinnedProcess: flag(process.env.NEXT_PUBLIC_FEATURE_PINNED_PROCESS),
   quoteCalculator: flag(process.env.NEXT_PUBLIC_FEATURE_QUOTE_CALCULATOR),
   reelsCarousel: flag(process.env.NEXT_PUBLIC_FEATURE_REELS_CAROUSEL),

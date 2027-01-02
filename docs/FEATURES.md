@@ -10,7 +10,7 @@ Full-rollback point: commit `c61a374` (state before this foundation; tag `pre-up
 | Studio light | `studioLight` | feat/studio-light | — | flag off |
 | Before/After | `beforeAfter` | main | `components/features/before-after/`, `lib/beforeAfter.ts`, mount in `app/page.tsx` | flag off |
 | Prompt-to-film strip | `promptStrip` | feat/prompt-strip | — | flag off |
-| Bento services | `bentoServices` | feat/bento-services | — | flag off |
+| Bento services | `bentoServices` | main | `components/features/bento-services/`, mount in `app/page.tsx` | flag off |
 | Pinned process | `pinnedProcess` | feat/pinned-process | — | flag off |
 | Quote calculator | `quoteCalculator` | feat/quote-calculator | — | flag off |
 | Reels carousel | `reelsCarousel` | feat/reels-carousel | — | flag off |
