@@ -72,7 +72,7 @@ export default function ServicesPage() {
                 <span className="svc-icon">{ICONS[s.slug] ?? "✦"}</span>
                 <h3>{s.name}</h3>
                 <p className="svc-price">from <Price bdt={s.priceBDT} /> · {s.unit}</p>
-                <Link href="/contact" className="svc-link">Get a quote ↗</Link>
+                <Link href="/contact" className="svc-link">Book a date ↗</Link>
               </div>
             </article>
           ))}

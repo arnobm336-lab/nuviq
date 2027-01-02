@@ -13,7 +13,6 @@ import { Price } from "@/components/Currency";
 import VisibleVideo from "@/components/VisibleVideo";
 import { Showreel } from "@/components/Showreel";
 import Faq from "@/components/Faq";
-import Testimonials from "@/components/Testimonials";
 import ViewfinderHero from "@/components/features/viewfinder-hero/ViewfinderHero";
 import BeforeAfter from "@/components/features/before-after/BeforeAfter";
 import BentoServices from "@/components/features/bento-services/BentoServices";
@@ -206,7 +205,6 @@ export default function Home() {
       </div></section>
       )}
 
-      <Testimonials />
       <Faq />
 
       <section className="cta"><div className="wrap">

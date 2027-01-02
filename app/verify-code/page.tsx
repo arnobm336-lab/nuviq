@@ -32,7 +32,7 @@ export default function VerifyCodePage() {
           <input value={code} onChange={e => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" placeholder="• • • • • •" aria-label="Verification code"
             style={{ width: "100%", textAlign: "center", fontSize: "1.8rem", letterSpacing: ".45em", padding: "16px 10px", borderRadius: 14, border: "1px solid rgba(214,198,168,.55)", background: "rgba(214,198,168,.07)", color: "inherit", outline: "none", margin: "10px 0 18px" }} />
           <button type="submit" className="btn btn-gold" disabled={busy || code.length !== 6} style={{ width: "100%" }}>{busy ? "Please wait…" : "Verify & continue"}</button>
-        </form>
+        <p style={{ textAlign: "center", color: "var(--muted)", marginTop: 14 }}>You have 1 minute to enter the code before it expires.</p></form>
         {msg && <p className="auth-msg">{msg}</p>}
         <p className="auth-sub" style={{ marginTop: 22 }}>
           Didn&apos;t receive the code?{" "}
