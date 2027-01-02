@@ -155,14 +155,13 @@ export default function Home() {
           ))}
         </div>
         <div className="compare-mobile" data-reveal>
-          <div className="compare-mcol compare-mcol-trad">
-            <h3>Traditional shoot</h3>
-            {["Studio, crew, models, schedule", "2–4 weeks", "Reshoot, extra cost", "One shoot, few assets", "Shoot budget every time"].map(t => <p key={t}>{t}</p>)}
-          </div>
-          <div className="compare-mcol compare-mcol-nuviq">
-            <h3>Nuviq Ai Studio</h3>
-            {["✓ Send your product photos", "✓ First cut in days", "✓ 2 rounds included", "✓ Videos + statics, every month", "✓ One monthly partner plan"].map(t => <p key={t}>{t}</p>)}
-          </div>
+          <h3 className="compare-mcell compare-mhead compare-mcell-trad">Traditional shoot</h3>
+          <h3 className="compare-mcell compare-mhead compare-mcell-nuviq">Nuviq Ai Studio</h3>
+          <p className="compare-mcell compare-mcell-trad">Studio, crew, models, schedule</p><p className="compare-mcell compare-mcell-nuviq">✓ Send your product photos</p>
+          <p className="compare-mcell compare-mcell-trad">2–4 weeks</p><p className="compare-mcell compare-mcell-nuviq">✓ First cut in days</p>
+          <p className="compare-mcell compare-mcell-trad">Reshoot, extra cost</p><p className="compare-mcell compare-mcell-nuviq">✓ 2 rounds included</p>
+          <p className="compare-mcell compare-mcell-trad">One shoot, few assets</p><p className="compare-mcell compare-mcell-nuviq">✓ Videos + statics, every month</p>
+          <p className="compare-mcell compare-mcell-trad">Shoot budget every time</p><p className="compare-mcell compare-mcell-nuviq">✓ One monthly partner plan</p>
         </div>
         <div className="compare-foot" data-reveal>
           <p>Same product. New story. Every month.</p>

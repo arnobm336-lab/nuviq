@@ -7530,3 +7530,16 @@ html[data-mode="dark"] .work-card .work-meta .chip{color:#fff!important;border-c
   html[data-mode="light"] .compare-mcol-nuviq h3,
   html[data-mode="light"] .compare-mcol-nuviq p{color:#fff!important}
 }
+
+/* Mobile compare rows aligned at same level */
+@media (max-width:680px){
+  .compare-mobile{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .compare-mcell{margin:0;padding:14px 16px;font-size:.92rem;line-height:1.45;display:flex;align-items:center}
+  .compare-mhead{justify-content:center;text-align:center;font-size:1rem;padding-top:20px}
+  .compare-mcell-trad{background:#fffdf8;color:#1C1C1C;border-bottom:1px solid rgba(28,28,28,.08)}
+  .compare-mhead.compare-mcell-trad{color:#7d7263}
+  html[data-mode="dark"] .compare-mcell-trad{background:#242424;color:#F3EEE5;border-bottom-color:rgba(243,238,229,.10)}
+  html[data-mode="dark"] .compare-mhead.compare-mcell-trad{color:#A69B8A}
+  .compare-mcell-nuviq{background:#171410;color:#fff;border-bottom:1px solid rgba(243,238,229,.12)}
+  .compare-mobile .compare-mcell:nth-last-child(-n+2){border-bottom:0}
+}
