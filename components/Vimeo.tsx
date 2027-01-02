@@ -28,7 +28,8 @@ export function VimeoCard({ item, large, autoplay }: { item: WorkItem; large?: b
   return (
     <>
       <Link ref={cardRef} href={`/work/${item.slug ?? slugify(item.title)}`} className={`work-card ${large ? "work-large" : ""}`}
-        onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} data-reveal>
+        onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} data-reveal
+        onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--px", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--py", `${e.clientY - r.top}px`); }}>
         <div className="work-media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={item.poster} alt={item.title} loading="lazy" />
@@ -38,7 +39,7 @@ export function VimeoCard({ item, large, autoplay }: { item: WorkItem; large?: b
             <iframe title={`${item.title} preview`} src={previewEmbed(src) ?? undefined}
               allow="autoplay; fullscreen" loading="lazy" />
           ))}
-          <span className="play-badge">▶</span>
+          <span className="play-badge">▶</span><span className="play-bubble" aria-hidden="true">▶ Play</span>
           <span className="duration">{item.duration}</span>
         </div>
         <div className="work-meta">

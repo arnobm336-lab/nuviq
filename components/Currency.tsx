@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, ReactNode } from "react";
 
 export type CurrencyCode = "BDT" | "USD" | "EUR" | "GBP" | "JPY" | "CAD" | "AUD" | "NZD" | "CHF" | "AED" | "INR";
 // Indicative rates from BDT — update in one place, or wire to a live FX API.
@@ -37,6 +37,21 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
 }
 export const useCurrency = () => useContext(Ctx);
 export function Price({ bdt, className }: { bdt: number; className?: string }) {
-  const { format, currency } = useCurrency();
-  return <span key={currency} className={`price-flip ${className || ""}`}>{format(bdt)}</span>;
+  const { currency } = useCurrency();
+  const target = (() => { const v = bdt * RATES[currency].rate;
+    return currency === "BDT" || currency === "INR" || currency === "JPY" ? Math.round(v / 100) * 100 : Math.round(v / 5) * 5; })();
+  const [shown, setShown] = useState(target);
+  const prev = useRef(target);
+  useEffect(() => {
+    const from = prev.current; prev.current = target;
+    if (from === target || matchMedia("(prefers-reduced-motion: reduce)").matches) { setShown(target); return; }
+    const start = performance.now(); let raf = 0;
+    const tick = (t: number) => { const k = Math.min(1, (t - start) / 600);
+      const e = 1 - Math.pow(1 - k, 3);
+      setShown(Math.round(from + (target - from) * e));
+      if (k < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+  return <span className={`price-flip price-roll ${className || ""}`}>{RATES[currency].symbol}{shown.toLocaleString("en-US")}</span>;
 }

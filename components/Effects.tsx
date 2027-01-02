@@ -7,6 +7,15 @@ import { usePathname } from "next/navigation";
 
 export default function Effects() {
   const pathname = usePathname();
+  const firstRef = { current: true };
+  useEffect(() => {
+    if (firstRef.current) { firstRef.current = false; return; }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const wipe = document.createElement("div");
+    wipe.className = "page-wipe"; document.body.appendChild(wipe);
+    requestAnimationFrame(() => wipe.classList.add("go"));
+    setTimeout(() => wipe.remove(), 700);
+  }, [pathname]);
   useEffect(() => {
     const lenis = new Lenis({
       lerp: 0.12,            // responsive glide, close to native
@@ -15,7 +24,9 @@ export default function Effects() {
       touchMultiplier: 1.4,
       syncTouch: false,      // native touch scrolling on phones
     });
-    lenis.on("scroll", ScrollTrigger.update);
+    lenis.on("scroll", (e: { velocity?: number }) => { ScrollTrigger.update();
+      const v = Math.min(3, 1 + Math.abs(e.velocity || 0) / 12);
+      document.documentElement.style.setProperty("--marquee-speed", String(v)); });
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);   // one clock for Lenis + GSAP = no jitter
     gsap.ticker.lagSmoothing(0);

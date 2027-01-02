@@ -136,7 +136,7 @@ export default function Home() {
             return (
               <div key={w.title} className="phone-wrap" data-reveal>
                 <Link href={`/work/${w.slug}?ratio=9:16`} className={`phone-frame ${ph.cls}`} aria-label={`${w.title} on ${ph.name}`}>
-                  <VisibleVideo src={w.videoUrl} poster={w.poster} />
+                  <VisibleVideo src={w.videoUrl} poster={w.poster} centerOnly={i === 1} />
                   <span className="phone-notch" aria-hidden="true" />
                   <span className="phone-cam" aria-hidden="true" />
                 </Link>
@@ -158,8 +158,8 @@ export default function Home() {
             ["Revisions", "Reshoot, extra cost", "2 rounds included"],
             ["Monthly content", "One shoot, few assets", "Videos + statics, every month"],
             ["Cost", "Shoot budget every time", "One monthly partner plan"],
-          ].map(([a, b, c]) => (
-            <div key={a} className="compare-row"><b>{a}</b><span>{b}</span><span className="compare-nuviq">✓ {c}</span></div>
+          ].map(([a, b, c], ri) => (
+            <div key={a} className="compare-row" data-reveal data-delay={String(ri * 0.06)}><b>{a}</b><span>{b}</span><span className="compare-nuviq">✓ {c}</span></div>
           ))}
         </div>
         <div className="compare-mobile" data-reveal>

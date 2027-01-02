@@ -3,13 +3,13 @@ import { useEffect, useRef } from "react";
 import { mp4Fallback } from "@/lib/video";
 
 /** Plays only while on screen; pauses when scrolled away. */
-export default function VisibleVideo({ src, poster }: { src: string; poster?: string }) {
+export default function VisibleVideo({ src, poster, centerOnly }: { src: string; poster?: string; centerOnly?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current; if (!v) return;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
-    }, { threshold: 0.1 });
+      if (e.isIntersecting && (!centerOnly || e.intersectionRatio > 0.6)) v.play().catch(() => {}); else v.pause();
+    }, { threshold: [0.1, 0.6] });
     io.observe(v);
     return () => io.disconnect();
   }, []);
