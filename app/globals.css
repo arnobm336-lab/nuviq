@@ -7632,3 +7632,8 @@ html[data-mode="light"] .t-card{box-shadow:0 18px 44px rgba(28,28,28,.08)}
 /* New-feature utilities (opt-in features only) */
 :root{--nq-mono:var(--font-mono),ui-monospace,monospace}
 .nq-mono{font-family:var(--nq-mono)}
+
+/* Studio-light card spotlight (data-spot opt-in) */
+[data-spot]{position:relative}
+[data-spot]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .6s var(--ease,cubic-bezier(.22,1,.36,1));background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(214,198,168,.16),transparent 65%)}
+[data-spot]:hover::after{opacity:1}

@@ -6,6 +6,8 @@ import Preloader from "@/components/Preloader";
 import LogoMark from "@/components/LogoMark";
 import Effects from "@/components/Effects";
 import Floating from "@/components/FloatingLazy";
+import StudioLight from "@/components/features/studio-light/StudioLight";
+import { features } from "@/config/features";
 import Magnetic from "@/components/Magnetic";
 import MediaGuard from "@/components/MediaGuard";
 import { CurrencyProvider } from "@/components/Currency";
@@ -71,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div className="footer-base"><span>© {new Date().getFullYear()} NUVIQ AI Studio. All rights reserved.</span><span><Link href="/privacy">Privacy Policy</Link> · <Link href="/terms">Terms &amp; Conditions</Link></span><span>Dhaka · Working worldwide</span></div>
             </div>
           </footer>
+        {features.studioLight && <StudioLight />}
         <Floating />
         </CurrencyProvider>
       </body>

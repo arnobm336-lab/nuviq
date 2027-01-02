@@ -7,7 +7,7 @@ Full-rollback point: commit `c61a374` (state before this foundation; tag `pre-up
 |---|---|---|---|---|
 | Foundation | — | main | `config/features.ts`, `lib/hooks.ts`, `docs/FEATURES.md`, `app/layout.tsx`, `app/globals.css` | git revert |
 | Viewfinder hero | `viewfinderHero` | main | `components/features/viewfinder-hero/`, mount in `app/page.tsx` | flag off |
-| Studio light | `studioLight` | feat/studio-light | — | flag off |
+| Studio light | `studioLight` | main | `components/features/studio-light/`, mount in `app/layout.tsx` | flag off |
 | Before/After | `beforeAfter` | main | `components/features/before-after/`, `lib/beforeAfter.ts`, mount in `app/page.tsx` | flag off |
 | Prompt-to-film strip | `promptStrip` | feat/prompt-strip | — | flag off |
 | Bento services | `bentoServices` | main | `components/features/bento-services/`, mount in `app/page.tsx` | flag off |

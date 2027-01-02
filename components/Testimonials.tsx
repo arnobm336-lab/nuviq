@@ -19,7 +19,7 @@ export default function Testimonials() {
       <h2 id="testimonials-heading" data-reveal style={{ margin: "16px 0 40px" }}>Brands that stopped <em>booking shoots.</em></h2>
       <div className="t-grid" ref={trackRef} onScroll={onScroll} tabIndex={0} aria-label="Client testimonials">
         {testimonials.map((t, i) => (
-          <figure key={t.id} className={`t-card ${i === 1 ? "t-featured" : ""}`} data-reveal data-delay={String(i * 0.06)}
+          <figure key={t.id} data-spot className={`t-card ${i === 1 ? "t-featured" : ""}`} data-reveal data-delay={String(i * 0.06)}
             onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect();
               e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
               e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`); }}>

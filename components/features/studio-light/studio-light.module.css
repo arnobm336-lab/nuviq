@@ -1,0 +1,4 @@
+.light{position:fixed;top:0;left:0;width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:3;
+  background:radial-gradient(circle,rgba(214,198,168,.55),transparent 65%);
+  opacity:.18;transition:opacity .6s var(--ease,cubic-bezier(.22,1,.36,1));will-change:transform}
+:global(html[data-mode="light"]) .light{opacity:.10}
