@@ -79,3 +79,21 @@ export async function findOrCreateGoogleUser(p: { email: string; name?: string; 
   if (!user.avatarUrl && p.picture) user.avatarUrl = p.picture;
   return user;
 }
+// --- Email verification code (stateless signed pending cookie) ---
+export const RESEND_COOLDOWNS = [60, 70, 90, 120, 180, 300]; // seconds, max 6 resends
+export type Pending = { name: string; email: string; passwordHash: string; codeHash: string; exp: number; resends: number; nextAt: number };
+export const newCode = () => String(crypto.randomInt(100000, 1000000));
+export const codeHash = (email: string, code: string) => sha(`${email}:${code}:${sessionSecret()}`);
+export async function setPending(p: Pending) {
+  const payload = Buffer.from(JSON.stringify(p)).toString("base64url");
+  (await cookies()).set("nuviq_pending", `${payload}.${sign(payload)}`, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 3600 });
+}
+export async function getPending(): Promise<Pending | null> {
+  const t = (await cookies()).get("nuviq_pending")?.value; if (!t) return null;
+  const [payload, sig] = t.split(".");
+  if (!payload || !sig || sig.length !== sign(payload).length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(sign(payload)))) return null;
+  try { return JSON.parse(Buffer.from(payload, "base64url").toString()); } catch { return null; }
+}
+export async function clearPending() {
+  (await cookies()).set("nuviq_pending", "", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 0 });
+}
