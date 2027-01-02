@@ -114,6 +114,13 @@ export default function PricingPlans() {
         </>
       ) : (
         <>
+          <label className="pricing-select">
+            <select value={studio} onChange={e => setStudio(e.target.value as typeof studio)} aria-label="Choose studio">
+              <option value="video">AI Videography Studio</option>
+              <option value="designs">Designs</option>
+              <option value="photo">AI Product Photography Studio</option>
+            </select>
+          </label>
           <div className="pricing-pills">
             <button type="button" className={studio === "video" ? "active" : ""} onClick={() => setStudio("video")}>AI Videography Studio</button>
             <button type="button" className={studio === "designs" ? "active" : ""} onClick={() => setStudio("designs")}>Designs</button>
@@ -149,6 +156,11 @@ export default function PricingPlans() {
             </div>
           ) : (
             <>
+              <label className="pricing-select">
+                <select value={video} onChange={e => setVideo(e.target.value as keyof typeof VIDEO)} aria-label="Choose video type">
+                  {(Object.keys(VIDEO) as (keyof typeof VIDEO)[]).map(k => <option key={k} value={k}>{VIDEO[k].label}</option>)}
+                </select>
+              </label>
               <div className="pricing-pills">
                 {(Object.keys(VIDEO) as (keyof typeof VIDEO)[]).map(k => (
                   <button key={k} type="button" className={video === k ? "active" : ""} onClick={() => setVideo(k)}>{VIDEO[k].label}</button>

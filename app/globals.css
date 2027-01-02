@@ -7470,3 +7470,24 @@ html[data-mode="dark"] .work-card .work-meta .chip{color:#fff!important;border-c
   .process h3{text-align:center;margin-top:10px}
   .process-arrow{left:50%!important;right:auto!important;top:auto!important;bottom:6px;transform:translateX(-50%) rotate(90deg)!important}
 }
+
+/* Pricing dropdowns: mobile + medium screens only (big screen keeps pills) */
+.pricing-select{display:none}
+@media (max-width:1024px){
+  .pricing-scope .pricing-pills{display:none}
+  .pricing-select{display:block;position:relative;max-width:460px;margin:18px auto 6px}
+  .pricing-select select{width:100%;appearance:none;-webkit-appearance:none;background:linear-gradient(180deg,rgba(214,198,168,.14),rgba(214,198,168,.05));color:var(--text);border:1px solid rgba(214,198,168,.55);border-radius:999px;padding:15px 52px 15px 24px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;outline:none;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+  .pricing-select select:focus{border-color:#D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.25)}
+  .pricing-select::after{content:"▾";position:absolute;right:22px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1.15rem;pointer-events:none}
+  .pricing-select option{background:#242424;color:#F3EEE5;font-weight:600}
+  html[data-mode="light"] .pricing-select select{border-color:rgba(169,143,95,.6);background:linear-gradient(180deg,rgba(169,143,95,.16),rgba(169,143,95,.06))}
+  html[data-mode="light"] .pricing-select::after{color:#A98F5F}
+  html[data-mode="light"] .pricing-select option{background:#FFFDF8;color:#1C1C1C}
+  .pricing-scope .cards{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}
+}
+/* Mobile only: compare box headings centred; add-on text slightly smaller */
+@media (max-width:680px){
+  .compare-mbox h3{text-align:center}
+  .pricing-scope .addon-check{font-size:.72rem}
+  .pricing-scope .addon-check span{font-size:.72rem;white-space:normal}
+}
