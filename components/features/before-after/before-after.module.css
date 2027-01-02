@@ -1,0 +1,13 @@
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab{min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:border-color .6s var(--ease,cubic-bezier(.22,1,.36,1)),color .6s var(--ease,cubic-bezier(.22,1,.36,1))}
+.tabOn{border-color:var(--gold);color:var(--gold)}
+.tab:focus-visible,.frame:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.frame{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);touch-action:pan-y;cursor:ew-resize;user-select:none;background:var(--panel)}
+.img{object-fit:cover}
+.beforeWrap{position:absolute;inset:0}
+.chip{position:absolute;top:16px;z-index:3;background:rgba(10,10,10,.68);color:#F3EEE5;border:1px solid rgba(214,198,168,.6);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:.05em;pointer-events:none}
+.chipL{left:16px}.chipR{right:16px}
+.handle{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);transform:translateX(-1px);z-index:4;pointer-events:none}
+.handle i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(10,10,10,.75);color:#F3EEE5;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px}
+@media (max-width:900px){.frame{aspect-ratio:1/1}}
+@media (max-width:639px){.frame{aspect-ratio:4/5}}

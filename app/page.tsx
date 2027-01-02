@@ -15,6 +15,7 @@ import { Showreel } from "@/components/Showreel";
 import Faq from "@/components/Faq";
 import Testimonials from "@/components/Testimonials";
 import ViewfinderHero from "@/components/features/viewfinder-hero/ViewfinderHero";
+import BeforeAfter from "@/components/features/before-after/BeforeAfter";
 import { features } from "@/config/features";
 import { services, work, processSteps, showreel, slideImages, reels, films } from "@/lib/data";
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -126,6 +127,8 @@ export default function Home() {
         </div>
         <div className="work-grid">{["film-06", "film-04", "film-07", "spotlight-film"].map(slug => films.find(f => f.slug === slug)!).map(w => <VimeoCard key={w.slug} item={w} autoplay />)}</div>
       </div></section>
+
+      {features.beforeAfter && <BeforeAfter />}
 
       <section className="section reels-section"><div className="wrap">
         <div className="section-head"><div><p className="eyebrow" data-reveal>Social first</p><h2 data-reveal>Ads for<br />the feed.</h2></div></div>

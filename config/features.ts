@@ -5,7 +5,7 @@ const flag = (env: string | undefined) => env === "true";
 export const features = {
   viewfinderHero: process.env.NEXT_PUBLIC_FEATURE_VIEWFINDER_HERO !== "false", // on by Arnob 2027-01-02
   studioLight: flag(process.env.NEXT_PUBLIC_FEATURE_STUDIO_LIGHT),
-  beforeAfter: flag(process.env.NEXT_PUBLIC_FEATURE_BEFORE_AFTER),
+  beforeAfter: process.env.NEXT_PUBLIC_FEATURE_BEFORE_AFTER !== "false", // on by Arnob 2027-01-02
   promptStrip: flag(process.env.NEXT_PUBLIC_FEATURE_PROMPT_STRIP),
   bentoServices: flag(process.env.NEXT_PUBLIC_FEATURE_BENTO_SERVICES),
   pinnedProcess: flag(process.env.NEXT_PUBLIC_FEATURE_PINNED_PROCESS),
