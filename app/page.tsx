@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "AI Ad Agency in Bangladesh for Commercials & Product Films",
+  description: "NUVIQ AI Studio is an AI advertising agency in Bangladesh making commercials, product films, UGC ads and reels for brands — human-directed, delivered in days, without a shoot.",
+  alternates: { canonical: "https://nuviqaistudio.com/" },
+};
 import Link from "next/link";
 import Image from "next/image";
 import ThreeSpotlight from "@/components/ThreeSpotlight";
@@ -24,8 +30,8 @@ export default function Home() {
         <div className="hero-inner">
           <p className="eyebrow" data-reveal>NUVIQ AI Studio — AI Advertising Agency</p>
           <h1 style={{ marginTop: 22 }}>
-            <span className="hero-line"><span>Ads that look</span></span>
-            <span className="hero-line"><span>like a <em>shoot.</em></span></span>
+            <span className="hero-line"><span>AI ads that look</span></span> {" "}
+            <span className="hero-line"><span>like a <em>shoot.</em></span></span> {" "}
             <span className="hero-line"><span>Without one.</span></span>
           </h1>
           <div className="hero-sub">

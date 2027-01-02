@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "AI Commercials, Product Films & UGC Ads",
+  description: "AI commercials, TVCs, OVCs, pop-up ads, UGC, product photography, logo, banner and packaging design — every service an ad needs, without a shoot.",
+  alternates: { canonical: "https://nuviqaistudio.com/services" },
+};
 import Link from "next/link";
 import { Price } from "@/components/Currency";
 import { services, work } from "@/lib/data";
@@ -47,7 +53,8 @@ export default function ServicesPage() {
         <div className="svc-hero-img" data-reveal>
           <img src="/images/services-hero.webp" alt="Same product, new story — before and after NUVIQ" draggable={false} />
         </div>
-        <p className="svc-hero-sub" data-reveal style={{ marginTop: 26 }}>Everything an ad needs. No shoot.</p>
+        <h1 data-reveal style={{ marginTop: 26 }}>AI advertising services</h1>
+        <p className="svc-hero-sub" data-reveal>Everything an ad needs. No shoot.</p>
       </div></section>
 
       <section className="section" style={{ paddingTop: 30 }}><div className="wrap">

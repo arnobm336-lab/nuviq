@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Terms & Conditions",
+  description: "Terms for working with NUVIQ AI Studio: services, pricing, revisions, delivery and ownership.",
+  alternates: { canonical: "https://nuviqaistudio.com/terms" },
+};
 export default function TermsPage() {
   const sections: [string, string][] = [
     ["1. Services", "NUVIQ AI Studio produces AI commercials, OVC, TVC, pop-up commercials, UGC ads, product photography, logo, banner, packaging and motion design. Every production begins after the brief, price and delivery timeline are confirmed in writing."],

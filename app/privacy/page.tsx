@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "How NUVIQ AI Studio collects and uses your information.",
+  alternates: { canonical: "https://nuviqaistudio.com/privacy" },
+};
 export default function PrivacyPage() {
   return (<section className="page-hero"><div className="wrap">
     <p className="eyebrow">Privacy Policy</p>

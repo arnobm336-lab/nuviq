@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "AI Commercial Pricing",
+  description: "Transparent pricing for AI commercials, TVCs, OVCs, product photography and design. Individual plans and monthly combo packages, in your currency.",
+  alternates: { canonical: "https://nuviqaistudio.com/pricing" },
+};
 import Link from "next/link";
 import PricingPlans from "@/components/PricingPlans";
 

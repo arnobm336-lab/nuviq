@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "About the Studio",
+  description: "Meet the founders of NUVIQ AI Studio — human taste, AI speed. An AI advertising studio working with brands in Bangladesh and worldwide.",
+  alternates: { canonical: "https://nuviqaistudio.com/studio" },
+};
 import Link from "next/link";
 import { processSteps } from "@/lib/data";
 

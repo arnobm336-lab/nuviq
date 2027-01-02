@@ -1,3 +1,9 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Design Concepts",
+  description: "Design concept directions for NUVIQ AI Studio.",
+  alternates: { canonical: "https://nuviqaistudio.com/concepts" },
+};
 import Link from "next/link";
 
 const concepts = [
