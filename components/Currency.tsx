@@ -26,6 +26,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const saved = localStorage.getItem("nuviq-currency") as CurrencyCode | null;
     if (saved && RATES[saved]) setCurrencyState(saved);
+    else if (Intl.DateTimeFormat().resolvedOptions().timeZone !== "Asia/Dhaka") setCurrencyState("USD");
   }, []);
   const setCurrency = (c: CurrencyCode) => { setCurrencyState(c); localStorage.setItem("nuviq-currency", c); };
   const format = (bdt: number) => {

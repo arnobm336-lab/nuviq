@@ -41,7 +41,13 @@ export default function WorkCasePage({ params }: { params: Promise<{ slug: strin
 
   return (
     <section className="case-section"><div className="wrap">
-      <Link href="/work" className="case-back">← All work</Link>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org", "@type": "VideoObject",
+          name: (cur as {playerTitle?:string}).playerTitle ?? cur.title, description: `${(cur as {playerTitle?:string}).playerTitle ?? cur.title} — AI ad by NUVIQ AI Studio for ${(cur as {playerBrand?:string}).playerBrand ?? cur.client}.`,
+          thumbnailUrl: `https://nuviqaistudio.com${cur.poster}`, uploadDate: "2027-01-02",
+          contentUrl: (cur as {videoUrl?:string}).videoUrl,
+        }) }} />
+        <Link href="/work" className="case-back">← All work</Link>
       <div className="case-page case-page-standalone">
         <div className="case-main">
           <p className="case-brand">NUVIQ <span>AI STUDIO</span></p>

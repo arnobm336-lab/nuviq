@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Preloader from "@/components/Preloader";
 import LogoMark from "@/components/LogoMark";
 import Effects from "@/components/Effects";
-import Floating from "@/components/Floating";
+import Floating from "@/components/FloatingLazy";
 import Magnetic from "@/components/Magnetic";
 import MediaGuard from "@/components/MediaGuard";
 import { CurrencyProvider } from "@/components/Currency";
