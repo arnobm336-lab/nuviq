@@ -7505,3 +7505,21 @@ html[data-mode="dark"] .work-card .work-meta .chip{color:#fff!important;border-c
 @media (max-width:680px){
   .compare-mbox-nuviq h3{color:#fff!important;display:block;text-align:center}
 }
+
+/* Mobile compare redesign: one box, two columns */
+@media (max-width:680px){
+  .compare-mobile{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(28,28,28,.10)}
+  .compare-mcol{padding:22px 16px}
+  .compare-mcol h3{margin:0 0 10px;font-size:1rem;text-align:center}
+  .compare-mcol p{padding:13px 0;margin:0;font-size:.92rem;line-height:1.45}
+  .compare-mcol p:last-child{border-bottom:0!important}
+  .compare-mcol-trad{background:#fffdf8;color:#1C1C1C}
+  .compare-mcol-trad h3{color:#7d7263}
+  .compare-mcol-trad p{border-bottom:1px solid rgba(28,28,28,.08)}
+  html[data-mode="dark"] .compare-mcol-trad{background:#242424;color:#F3EEE5}
+  html[data-mode="dark"] .compare-mcol-trad h3{color:#A69B8A}
+  html[data-mode="dark"] .compare-mcol-trad p{border-bottom-color:rgba(243,238,229,.10)}
+  .compare-mcol-nuviq{background:#171410;color:#F3EEE5}
+  .compare-mcol-nuviq h3{color:#fff!important}
+  .compare-mcol-nuviq p{border-bottom:1px solid rgba(243,238,229,.12)}
+}

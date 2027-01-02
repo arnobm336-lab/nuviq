@@ -155,17 +155,13 @@ export default function Home() {
           ))}
         </div>
         <div className="compare-mobile" data-reveal>
-          <div className="compare-mbox compare-mbox-trad">
+          <div className="compare-mcol compare-mcol-trad">
             <h3>Traditional shoot</h3>
-            {[["Getting started", "Studio, crew, models, schedule"], ["Delivery", "2–4 weeks"], ["Revisions", "Reshoot, extra cost"], ["Monthly content", "One shoot, few assets"], ["Cost", "Shoot budget every time"]].map(([a, b]) => (
-              <div key={a} className="compare-mrow"><b>{a}</b><span>{b}</span></div>
-            ))}
+            {["Studio, crew, models, schedule", "2–4 weeks", "Reshoot, extra cost", "One shoot, few assets", "Shoot budget every time"].map(t => <p key={t}>{t}</p>)}
           </div>
-          <div className="compare-mbox compare-mbox-nuviq">
+          <div className="compare-mcol compare-mcol-nuviq">
             <h3>Nuviq Ai Studio</h3>
-            {[["Getting started", "✓ Send your product photos"], ["Delivery", "✓ First cut in days"], ["Revisions", "✓ 2 rounds included"], ["Monthly content", "✓ Videos + statics, every month"], ["Cost", "✓ One monthly partner plan"]].map(([a, b]) => (
-              <div key={a} className="compare-mrow"><b>{a}</b><span>{b}</span></div>
-            ))}
+            {["✓ Send your product photos", "✓ First cut in days", "✓ 2 rounds included", "✓ Videos + statics, every month", "✓ One monthly partner plan"].map(t => <p key={t}>{t}</p>)}
           </div>
         </div>
         <div className="compare-foot" data-reveal>
