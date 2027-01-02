@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 
 export default function Effects() {
   const pathname = usePathname();
-  const firstRef = { current: true };
+  const firstRef = useRef(true);
   useEffect(() => {
     if (firstRef.current) { firstRef.current = false; return; }
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
