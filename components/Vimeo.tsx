@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { parseVideo, previewEmbed, mp4Fallback } from "@/lib/video";
+import { parseVideo, previewEmbed, mp4Fallback, previewUrl } from "@/lib/video";
 import Link from "next/link";
 
 export type WorkItem = {
@@ -20,7 +20,7 @@ export function VimeoCard({ item, large, autoplay }: { item: WorkItem; large?: b
   const cardRef = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
     const el = cardRef.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.35 });
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.5 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -34,12 +34,12 @@ export function VimeoCard({ item, large, autoplay }: { item: WorkItem; large?: b
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={item.poster} alt={item.title} loading="lazy" />
           {((autoplay && visible) || hover) && src && (src.kind === "file" ? (
-            <video autoPlay muted loop playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()}><source src={src.url} type={src.url.endsWith(".webm") ? "video/webm" : "video/mp4"} />{mp4Fallback(src.url) && <source src={mp4Fallback(src.url)} type="video/mp4" />}</video>
+            <video autoPlay muted loop playsInline preload="none" controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()}><source src={previewUrl(src.url)} type={src.url.endsWith(".webm") ? "video/webm" : "video/mp4"} />{mp4Fallback(src.url) && <source src={previewUrl(mp4Fallback(src.url)!)} type="video/mp4" />}</video>
           ) : (
             <iframe title={`${item.title} preview`} src={previewEmbed(src) ?? undefined}
               allow="autoplay; fullscreen" loading="lazy" />
           ))}
-          <span className="play-badge">▶</span><span className="play-bubble" aria-hidden="true">▶ Play</span>
+          <span className="play-bubble" aria-hidden="true">▶ Play</span>
           <span className="duration">{item.duration}</span>
         </div>
         <div className="work-meta">

@@ -82,6 +82,8 @@ export const films = [
   { slug: "film-04", title: "Chicken Buzz Burger", client: "Chicken Buzz × foodpanda", category: "Commercials", ratio: "16:9", duration: "0:22", videoUrl: "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/film-04.webm", poster: "/images/film-04.webp", service: "AI Commercial", views: 26480, likes: 1875, comments: 133, shares: 319 },
   { slug: "film-05", title: "LIHAN Switch & Socket", client: "LIHAN", category: "Commercials", ratio: "16:9", duration: "0:21", videoUrl: "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/film-05.webm", poster: "/images/film-05.webp", service: "AI Commercial", views: 15320, likes: 1094, comments: 76, shares: 188 },
   { slug: "film-06", title: "Philips Air Fryer", client: "Philips", category: "Commercials", ratio: "16:9", duration: "0:29", videoUrl: "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/film-06.webm", poster: "/images/film-06.webp", service: "AI Commercial", views: 38960, likes: 2871, comments: 214, shares: 503 },
+  { slug: "film-08", title: "Mega Power Mosquito Coil", client: "Mega", category: "Commercials", ratio: "16:9", duration: "0:27", videoUrl: "https://res.cloudinary.com/xnmmtf7g/video/upload/v1798923137/film-08.webm", poster: "/images/film-08.webp", service: "AI Commercial", views: 11240, likes: 812, comments: 47, shares: 96 },
+  { slug: "film-09", title: "Laxmi Bilas Herbal Hair Oil", client: "Lalbagh", category: "Commercials", ratio: "16:9", duration: "0:18", videoUrl: "https://res.cloudinary.com/xnmmtf7g/video/upload/v1798923138/film-09.webm", poster: "/images/film-09.webp", service: "AI Commercial", views: 13860, likes: 1045, comments: 61, shares: 128 },
 ];
 
 export const processSteps = [

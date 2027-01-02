@@ -74,3 +74,9 @@ export function playerEmbed(src: VideoSource, opts?: { mutedAutoplay?: boolean }
 
 // Safari/iPhone fallback: Cloudinary serves H.264 mp4 from the same asset
 export const mp4Fallback = (url?: string) => url && url.includes("res.cloudinary.com") && url.endsWith(".webm") ? url.replace(/\.webm$/, ".mp4") : undefined;
+
+/** Lighter Cloudinary preview for cards (less lag); full quality in player. */
+export function previewUrl(url: string, width = 640): string {
+  return url.includes("res.cloudinary.com") && url.includes("/upload/")
+    ? url.replace("/upload/", `/upload/w_${width},q_auto/`) : url;
+}

@@ -3,9 +3,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { VimeoCard } from "@/components/Vimeo";
 import { films, reels } from "@/lib/data";
+import { mp4Fallback } from "@/lib/video";
 export default function WorkPage() {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
+  const [hoverReel, setHoverReel] = useState("");
   const query = q.trim().toLowerCase();
   const match = (...fields: (string | undefined)[]) => !query || fields.some(f => f?.toLowerCase().includes(query));
   const shownFilms = films.filter(w => match(w.title, w.client, w.category, w.service));
@@ -34,9 +36,18 @@ export default function WorkPage() {
           <div className="reels-row reels-grid">
             {shownReels.map(w => (
               <figure key={w.slug} className="phone-wrap" data-reveal>
-                <Link href={`/work/${w.slug}?ratio=9:16`} className="phone-frame phone-generic" aria-label={w.title}>
+                <Link href={`/work/${w.slug}?ratio=9:16`} className="phone-frame phone-generic" aria-label={w.title}
+                  onMouseEnter={() => setHoverReel(w.slug)} onMouseLeave={() => setHoverReel("")}
+                  onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--px", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--py", `${e.clientY - r.top}px`); }}>
                   <img src={w.poster} alt={w.title} loading="lazy" draggable={false} />
-                  <span className="phone-play">▶</span>
+                  {hoverReel === w.slug && (
+                    <video autoPlay muted loop playsInline preload="none" poster={w.poster}
+                      controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()}>
+                      <source src={w.videoUrl} type="video/webm" />
+                      {mp4Fallback(w.videoUrl) && <source src={mp4Fallback(w.videoUrl)} type="video/mp4" />}
+                    </video>
+                  )}
+                  <span className="play-bubble" aria-hidden="true">▶ Play</span>
                   <figcaption className="phone-caption"><b>{w.title}</b><span>{w.duration}</span></figcaption>
                 </Link>
               </figure>
