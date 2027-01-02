@@ -7628,3 +7628,7 @@ html[data-mode="light"] .t-card{box-shadow:0 18px 44px rgba(28,28,28,.08)}
   .t-dots span.on{background:var(--gold)}
 }
 @media (prefers-reduced-motion:reduce){.t-card,.t-card::before{transition:none}.t-stars span{animation:none}}
+
+/* New-feature utilities (opt-in features only) */
+:root{--nq-mono:var(--font-mono),ui-monospace,monospace}
+.nq-mono{font-family:var(--nq-mono)}

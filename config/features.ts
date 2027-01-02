@@ -1,0 +1,17 @@
+// Opt-in design features. Every flag defaults to false; setting a flag to
+// false restores the page exactly as before. Override per-flag with
+// NEXT_PUBLIC_FEATURE_<UPPER_SNAKE_NAME>=true (e.g. NEXT_PUBLIC_FEATURE_VIEWFINDER_HERO=true).
+const flag = (env: string | undefined) => env === "true";
+export const features = {
+  viewfinderHero: flag(process.env.NEXT_PUBLIC_FEATURE_VIEWFINDER_HERO),
+  studioLight: flag(process.env.NEXT_PUBLIC_FEATURE_STUDIO_LIGHT),
+  beforeAfter: flag(process.env.NEXT_PUBLIC_FEATURE_BEFORE_AFTER),
+  promptStrip: flag(process.env.NEXT_PUBLIC_FEATURE_PROMPT_STRIP),
+  bentoServices: flag(process.env.NEXT_PUBLIC_FEATURE_BENTO_SERVICES),
+  pinnedProcess: flag(process.env.NEXT_PUBLIC_FEATURE_PINNED_PROCESS),
+  quoteCalculator: flag(process.env.NEXT_PUBLIC_FEATURE_QUOTE_CALCULATOR),
+  reelsCarousel: flag(process.env.NEXT_PUBLIC_FEATURE_REELS_CAROUSEL),
+  caseStack: flag(process.env.NEXT_PUBLIC_FEATURE_CASE_STACK),
+  filmGrain: flag(process.env.NEXT_PUBLIC_FEATURE_FILM_GRAIN),
+} as const;
+export type FeatureName = keyof typeof features;

@@ -1,0 +1,27 @@
+# Opt-in design features
+
+Foundation commit: flags in `config/features.ts` (all default **false**), shared hooks in `lib/hooks.ts`, mono font utility `.nq-mono`. No visible UI change.
+Full-rollback point: commit `c61a374` (state before this foundation; tag `pre-upgrade` to be created on GitHub by the repo owner — Muse's connector cannot create tags/branches).
+
+| Feature | Flag | Branch | Files | Revert |
+|---|---|---|---|---|
+| Foundation | — | main | `config/features.ts`, `lib/hooks.ts`, `docs/FEATURES.md`, `app/layout.tsx`, `app/globals.css` | git revert |
+| Viewfinder hero | `viewfinderHero` | feat/viewfinder-hero | — | flag off |
+| Studio light | `studioLight` | feat/studio-light | — | flag off |
+| Before/After | `beforeAfter` | feat/before-after | — | flag off |
+| Prompt-to-film strip | `promptStrip` | feat/prompt-strip | — | flag off |
+| Bento services | `bentoServices` | feat/bento-services | — | flag off |
+| Pinned process | `pinnedProcess` | feat/pinned-process | — | flag off |
+| Quote calculator | `quoteCalculator` | feat/quote-calculator | — | flag off |
+| Reels carousel | `reelsCarousel` | feat/reels-carousel | — | flag off |
+| Case-study stack | `caseStack` | feat/case-stack | — | flag off |
+| Film grain | `filmGrain` | feat/film-grain | — | flag off |
+
+## Revert levels
+1. Set the flag to `false` (or remove the `NEXT_PUBLIC_FEATURE_*` env var) — page restored exactly.
+2. `git revert <commit>` for that feature's single commit.
+3. Delete the `feat/<feature-name>` branch before merging.
+4. `git reset --hard pre-upgrade` (commit `c61a374`), or promote the previous deployment.
+
+## Placement map (landing page order after all features)
+Hero (viewfinder overlay) > brand logos > spotlight film > Most viewed films > Before/After > Prompt-to-film strip > Reels carousel > Bento services > Case-study stack > Comparison table > Pinned process > Quote calculator > Testimonials > FAQ > final CTA.
