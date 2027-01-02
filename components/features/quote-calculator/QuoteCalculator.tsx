@@ -89,12 +89,12 @@ export default function QuoteCalculator() {
           <p className={styles.total}><Price bdt={total} /></p>
           <p className={styles.sumMeta}>{qty} × {label}</p>
           <p className={styles.disclaimer}>Estimate only. Fixed quote within 24 hours.</p>
-          <Link href={href} className="btn btn-gold">Get this quote ↗</Link>
+          <Link href={href} className={`${styles.orderBtn}`}>Order now ↗</Link>
         </aside>
       </div>
       <div className={styles.mobileBar} aria-live="polite">
         <span><Price bdt={total} /></span>
-        <Link href={href} className="btn btn-gold">Get this quote</Link>
+        <Link href={href} className={`${styles.orderBtn}`}>Order now</Link>
       </div>
     </section>
   );

@@ -11,7 +11,7 @@ export const features = {
   pinnedProcess: process.env.NEXT_PUBLIC_FEATURE_PINNED_PROCESS !== "false", // on by Arnob 2027-01-02
   quoteCalculator: process.env.NEXT_PUBLIC_FEATURE_QUOTE_CALCULATOR !== "false", // on by Arnob 2027-01-02
   reelsCarousel: process.env.NEXT_PUBLIC_FEATURE_REELS_CAROUSEL !== "false", // on by Arnob 2027-01-02
-  caseStack: process.env.NEXT_PUBLIC_FEATURE_CASE_STACK !== "false", // on by Arnob 2027-01-02
+  caseStack: flag(process.env.NEXT_PUBLIC_FEATURE_CASE_STACK), // removed by Arnob 2027-01-02
   filmGrain: process.env.NEXT_PUBLIC_FEATURE_FILM_GRAIN !== "false", // on by Arnob 2027-01-02
 } as const;
 export type FeatureName = keyof typeof features;

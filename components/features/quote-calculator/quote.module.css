@@ -22,3 +22,12 @@ html[data-mode="light"] .summary{box-shadow:0 18px 44px rgba(28,28,28,.08)}
   .mobileBar{display:flex;position:sticky;bottom:12px;z-index:20;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;padding:12px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--gold);color:var(--gold);font-weight:800}
 }
 @media (prefers-reduced-motion:reduce){.pill{transition:none}}
+
+/* Light mode pills: white bg, black text; hover/selected black bg, gold text (Arnob reference) */
+:global(html[data-mode="light"]) .pill{background:#FFFDF8;color:#1C1C1C;border-color:#D8CDB6}
+:global(html[data-mode="light"]) .pill:hover,
+:global(html[data-mode="light"]) .pillOn{background:#1C1C1C;color:#E9D8A6;border-color:#1C1C1C}
+.orderBtn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:14px 34px;border-radius:999px;
+  background:linear-gradient(90deg,#E9D8A6,#D4AF37);color:#1C1C1C;font-weight:800;font-size:16px;text-decoration:none}
+.orderBtn:hover{filter:brightness(1.05)}
+.orderBtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
