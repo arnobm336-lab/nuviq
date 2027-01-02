@@ -17,6 +17,10 @@ import Testimonials from "@/components/Testimonials";
 import ViewfinderHero from "@/components/features/viewfinder-hero/ViewfinderHero";
 import BeforeAfter from "@/components/features/before-after/BeforeAfter";
 import BentoServices from "@/components/features/bento-services/BentoServices";
+import PromptStrip from "@/components/features/prompt-strip/PromptStrip";
+import PinnedProcess from "@/components/features/pinned-process/PinnedProcess";
+import ReelsCarousel from "@/components/features/reels-carousel/ReelsCarousel";
+import CaseStack from "@/components/features/case-stack/CaseStack";
 import { features } from "@/config/features";
 import { services, work, processSteps, showreel, slideImages, reels, films } from "@/lib/data";
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -130,7 +134,9 @@ export default function Home() {
       </div></section>
 
       {features.beforeAfter && <BeforeAfter />}
+      {features.promptStrip && <PromptStrip />}
 
+      {features.reelsCarousel ? <ReelsCarousel /> : (
       <section className="section reels-section"><div className="wrap">
         <div className="section-head"><div><p className="eyebrow" data-reveal>Social first</p><h2 data-reveal>Ads for<br />the feed.</h2></div></div>
         <div className="reels-row">
@@ -153,7 +159,8 @@ export default function Home() {
           })}
         </div>
       </div></section>
-
+      )}
+      {features.caseStack && <CaseStack />}
       {features.bentoServices && <BentoServices />}
 
       <section className="section compare-section" style={{ paddingTop: 0 }}><div className="wrap">
@@ -187,6 +194,7 @@ export default function Home() {
         </div>
       </div></section>
 
+{features.pinnedProcess ? <PinnedProcess /> : (
       <section className="section" style={{ paddingTop: 0 }}><div className="wrap">
         <div className="section-head">
           <div><p className="eyebrow" data-reveal>How it works</p><h2 data-reveal>The Workflow</h2></div>
@@ -196,6 +204,7 @@ export default function Home() {
           {processSteps.map(([n, t], i) => <div key={n} data-reveal><b>{n}</b><h3>{t}</h3>{i < processSteps.length - 1 && <span className="process-arrow" aria-hidden="true">→</span>}</div>)}
         </div>
       </div></section>
+      )}
 
       <Testimonials />
       <Faq />

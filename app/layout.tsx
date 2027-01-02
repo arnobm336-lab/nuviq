@@ -7,6 +7,7 @@ import LogoMark from "@/components/LogoMark";
 import Effects from "@/components/Effects";
 import Floating from "@/components/FloatingLazy";
 import StudioLight from "@/components/features/studio-light/StudioLight";
+import FilmGrain from "@/components/features/film-grain/FilmGrain";
 import { features } from "@/config/features";
 import Magnetic from "@/components/Magnetic";
 import MediaGuard from "@/components/MediaGuard";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </footer>
         {features.studioLight && <StudioLight />}
+        {features.filmGrain && <FilmGrain />}
         <Floating />
         </CurrencyProvider>
       </body>

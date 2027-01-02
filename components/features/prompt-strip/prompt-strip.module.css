@@ -1,0 +1,22 @@
+.bar{border:1px solid var(--line);border-radius:999px;padding:18px 28px;background:var(--panel);color:var(--ink);font-size:15px;min-height:58px;display:flex;align-items:center;backdrop-filter:blur(8px)}
+.cursor{display:inline-block;width:2px;height:1.1em;background:var(--gold);margin-left:3px;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px;padding:16px 0;position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:10px;background-image:radial-gradient(circle,var(--muted) 3px,transparent 3.5px);background-size:26px 10px;opacity:.55}
+.strip::before{top:0}.strip::after{bottom:0}
+.frame{position:relative;margin:0;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid var(--line);opacity:0;transform:translateY(26px);transition:opacity .6s var(--ease,cubic-bezier(.22,1,.36,1)),transform .6s var(--ease,cubic-bezier(.22,1,.36,1))}
+.stripIn .frame{opacity:1;transform:none}
+.img{object-fit:cover}
+.delivered{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:rgba(10,10,10,.72);color:#F3EEE5;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center}
+.duration{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;border-radius:6px;padding:3px 8px;font-size:12px}
+.dots{display:none}
+@media (max-width:900px){
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .frame{flex:0 0 72%;scroll-snap-align:start}
+  .dots{display:flex;gap:8px;justify-content:center;margin-top:14px}
+  .dots span{width:8px;height:8px;border-radius:50%;background:var(--line)}
+  .dotOn{background:var(--gold)!important}
+}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}.frame{opacity:1;transform:none;transition:none}}

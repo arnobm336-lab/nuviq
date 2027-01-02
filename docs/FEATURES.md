@@ -9,13 +9,13 @@ Full-rollback point: commit `c61a374` (state before this foundation; tag `pre-up
 | Viewfinder hero | `viewfinderHero` | main | `components/features/viewfinder-hero/`, mount in `app/page.tsx` | flag off |
 | Studio light | `studioLight` | main | `components/features/studio-light/`, mount in `app/layout.tsx` | flag off |
 | Before/After | `beforeAfter` | main | `components/features/before-after/`, `lib/beforeAfter.ts`, mount in `app/page.tsx` | flag off |
-| Prompt-to-film strip | `promptStrip` | feat/prompt-strip | — | flag off |
+| Prompt-to-film strip | `promptStrip` | main | `components/features/prompt-strip/`, `lib/promptStrip.ts` | flag off |
 | Bento services | `bentoServices` | main | `components/features/bento-services/`, mount in `app/page.tsx` | flag off |
-| Pinned process | `pinnedProcess` | feat/pinned-process | — | flag off |
+| Pinned process | `pinnedProcess` | main | `components/features/pinned-process/` | flag off (old section returns) |
 | Quote calculator | `quoteCalculator` | main | `components/features/quote-calculator/`, `lib/pricing.ts`, mount in `app/page.tsx` | flag off |
-| Reels carousel | `reelsCarousel` | feat/reels-carousel | — | flag off |
-| Case-study stack | `caseStack` | feat/case-stack | — | flag off |
-| Film grain | `filmGrain` | feat/film-grain | — | flag off |
+| Reels carousel | `reelsCarousel` | main | `components/features/reels-carousel/` | flag off (old section returns) |
+| Case-study stack | `caseStack` | main | `components/features/case-stack/` | flag off |
+| Film grain | `filmGrain` | main | `components/features/film-grain/`, mount in `app/layout.tsx` | flag off |
 
 ## Revert levels
 1. Set the flag to `false` (or remove the `NEXT_PUBLIC_FEATURE_*` env var) — page restored exactly.
