@@ -7501,3 +7501,7 @@ html[data-mode="dark"] .work-card .work-meta .chip{color:#fff!important;border-c
 }
 
 .auth-msg{text-align:center}
+
+@media (max-width:680px){
+  .compare-mbox-nuviq h3{color:#fff!important;display:block;text-align:center}
+}
