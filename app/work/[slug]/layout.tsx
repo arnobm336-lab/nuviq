@@ -8,7 +8,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = reel ? `${(reel as any).playerTitle ?? reel.title} AI Ad Reel` : film ? `${film.title} AI Commercial` : "AI Ad";
   const brand = reel ? ((reel as any).playerBrand ?? "NUVIQ Original") : film?.client ?? "NUVIQ";
   return {
-    title,
+    title: `${title} — NUVIQ AI Studio`,
     description: `Watch the ${title} for ${brand}, made by NUVIQ AI Studio without a shoot.`,
     alternates: { canonical: `https://nuviqaistudio.com/work/${slug}` },
   };
