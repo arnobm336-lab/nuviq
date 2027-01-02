@@ -7491,3 +7491,11 @@ html[data-mode="dark"] .work-card .work-meta .chip{color:#fff!important;border-c
   .pricing-scope .addon-check{font-size:.72rem}
   .pricing-scope .addon-check span{font-size:.72rem;white-space:normal}
 }
+
+/* Small/mobile only: hide video-type description, smaller add-on text */
+@media (max-width:680px){
+  .pricing-scope .pricing-desc{display:none}
+  .pricing-scope .cards .addon-check,
+  .pricing-scope .cards .addon-check span{font-size:.68rem!important;letter-spacing:0}
+  .pricing-scope .cards .addon-check{gap:8px}
+}
