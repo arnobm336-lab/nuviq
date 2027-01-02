@@ -8,7 +8,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = posts.find(p => p.slug === slug);
   if (!post) return {};
   return {
-    title: `${post.title} — NUVIQ AI Studio`,
+    title: post.title,
     description: post.description,
     alternates: { canonical: `https://nuviqaistudio.com/blog/${post.slug}` },
     openGraph: { type: "article", title: post.title, description: post.description, publishedTime: post.date },
