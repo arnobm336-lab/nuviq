@@ -7,6 +7,8 @@ export const metadata: Metadata = {
 };
 import Link from "next/link";
 import PricingPlans from "@/components/PricingPlans";
+import QuoteCalculator from "@/components/features/quote-calculator/QuoteCalculator";
+import { features } from "@/config/features";
 
 const faqs: [string, string][] = [
   ["How much does an AI ad cost?", "It depends on format. Use the currency selector in the navbar — BDT, USD, EUR, GBP and INR all update instantly. Every price here is a starting point; you get a fixed quote in writing within 24 hours of your brief."],
@@ -24,6 +26,7 @@ export default function PricingPage() {
         <p data-reveal>Switch currency in the navbar — every price follows.</p>
       </div></section>
       <section className="section" style={{ paddingTop: 20 }}><div className="wrap">
+        {features.quoteCalculator && <QuoteCalculator />}
         <PricingPlans />
 
       </div></section>

@@ -1,18 +1,22 @@
-// Built from existing site pricing (AI Commercial BDT 8,000/12,000/16,000 tiers,
-// Pop-up from BDT 5,000, combo Essential 32,000 / Studio Pro 60,000 / Scale 110,000).
-// TODO-CONFIRM: multipliers below are placeholders — confirm final prices with Arnob.
-export const QUOTE_TYPES = [
-  { id: "commercial", label: "Commercial", baseBDT: 8000 },
-  { id: "ugc", label: "UGC ad", baseBDT: 5000 },        // TODO-CONFIRM
-  { id: "product-film", label: "Product film", baseBDT: 10000 }, // TODO-CONFIRM
-  { id: "reel-pack", label: "Reel pack", baseBDT: 15000 },       // TODO-CONFIRM
-] as const;
-export const QUOTE_LENGTHS = [
-  { id: "15s", label: "15s", multiplier: 1 },
-  { id: "30s", label: "30s", multiplier: 1.5 },  // TODO-CONFIRM (matches 8,000 -> 12,000 tier)
-  { id: "60s", label: "60s", multiplier: 2 },    // TODO-CONFIRM (matches 8,000 -> 16,000 tier)
-] as const;
-export const QUOTE_SPEEDS = [
-  { id: "standard", label: "Standard", multiplier: 1 },
-  { id: "priority", label: "Priority", multiplier: 1.2 }, // TODO-CONFIRM (fast delivery +20% add-on)
-] as const;
+// Exact prices from the pricing page (components/PricingPlans.tsx). Keep in sync.
+export type QuoteOption = { id: string; label: string; priceBDT: number };
+export const VIDEO_TYPES: { id: string; label: string; tiers: QuoteOption[]; popup?: boolean }[] = [
+  { id: "commercial", label: "AI Commercial", tiers: [
+    { id: "15-30s", label: "15–30s", priceBDT: 8000 }, { id: "31-45s", label: "31–45s", priceBDT: 12000 }, { id: "45-60s", label: "45–60s", priceBDT: 16000 }] },
+  { id: "ovc", label: "AI OVC", tiers: [
+    { id: "15-30s", label: "15–30s", priceBDT: 10000 }, { id: "31-45s", label: "31–45s", priceBDT: 15000 }, { id: "46-60s", label: "46–60s", priceBDT: 20000 }] },
+  { id: "tvc", label: "AI TVC", tiers: [
+    { id: "15-30s", label: "15–30s", priceBDT: 15000 }, { id: "31-45s", label: "31–45s", priceBDT: 22500 }, { id: "45-60s", label: "45–60s", priceBDT: 30000 }] },
+  { id: "popup", label: "Pop-up Commercial", popup: true, tiers: [
+    { id: "popup", label: "Start from", priceBDT: 5000 }] },
+];
+export const PHOTO_OPTIONS: QuoteOption[] = [
+  { id: "2", label: "2 Images", priceBDT: 500 }, { id: "5", label: "5 Images", priceBDT: 1000 }, { id: "10", label: "10 Images", priceBDT: 2000 },
+];
+export const DESIGN_OPTIONS: QuoteOption[] = [
+  { id: "logo", label: "Logo Design", priceBDT: 2000 }, { id: "banner", label: "Banner Design", priceBDT: 2000 }, { id: "packaging", label: "Packaging Design", priceBDT: 6000 },
+];
+export const COMBO_OPTIONS: QuoteOption[] = [
+  { id: "essential", label: "Essential", priceBDT: 32000 }, { id: "studio-pro", label: "Studio Pro", priceBDT: 60000 }, { id: "scale", label: "Scale", priceBDT: 110000 },
+];
+export const ADDONS = { complexBDT: 3000, revisionBDT: 1000, fastRate: 0.2, popupFastRate: 0.25 };

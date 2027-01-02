@@ -17,7 +17,6 @@ import Testimonials from "@/components/Testimonials";
 import ViewfinderHero from "@/components/features/viewfinder-hero/ViewfinderHero";
 import BeforeAfter from "@/components/features/before-after/BeforeAfter";
 import BentoServices from "@/components/features/bento-services/BentoServices";
-import QuoteCalculator from "@/components/features/quote-calculator/QuoteCalculator";
 import { features } from "@/config/features";
 import { services, work, processSteps, showreel, slideImages, reels, films } from "@/lib/data";
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -198,7 +197,6 @@ export default function Home() {
         </div>
       </div></section>
 
-      {features.quoteCalculator && <QuoteCalculator />}
       <Testimonials />
       <Faq />
 
