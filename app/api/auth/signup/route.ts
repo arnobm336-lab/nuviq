@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { store, hashPassword, validEmail, newCode, codeHash, setPending, RESEND_COOLDOWNS } from "@/lib/auth";
+import { store, hashPassword, validEmail, newCode, codeHash, setPending, RESEND_COOLDOWNS, rateLimited, recordFail } from "@/lib/auth";
 import { sendEmail } from "@/lib/email";
 export async function POST(req: Request) {
   const b = await req.json().catch(() => ({}));
@@ -14,6 +14,8 @@ export async function POST(req: Request) {
   if (!/[0-9]/.test(b.password)) return NextResponse.json({ error: "Password must contain a number (0-9)." }, { status: 400 });
   if (!/[^A-Za-z0-9]/.test(b.password)) return NextResponse.json({ error: "Password must contain a symbol (e.g. !@#$)." }, { status: 400 });
   const email = b.email.toLowerCase();
+  if (rateLimited("signup:" + email)) return NextResponse.json({ error: "Too many signup attempts for this email. Please wait 15 minutes and try again." }, { status: 429 });
+  recordFail("signup:" + email);
   const existing = [...store.users.values()].find(u => u.email === email);
   if (existing && existing.emailVerified) return NextResponse.json({ error: "An account with this email already exists. Please log in instead." }, { status: 409 });
   const code = newCode();

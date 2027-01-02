@@ -25,5 +25,5 @@ export async function POST(req:Request){ // avatar upload
 }
 export async function DELETE(){
  const u=await currentUser();if(!u)return NextResponse.json({error:"Unauthorized"},{status:401});
- store.users.delete(u.email);await clearSession();return NextResponse.json({ok:true});
+ store.users.delete(u.id);await clearSession();return NextResponse.json({ok:true});
 }
