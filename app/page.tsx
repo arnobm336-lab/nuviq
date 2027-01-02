@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "AI Ad Agency in Bangladesh for Commercials & Product Films",
   description: "NUVIQ AI Studio is an AI advertising agency in Bangladesh making commercials, product films, UGC ads and reels for brands — human-directed, delivered in days, without a shoot.",
+  openGraph: { images: [{ url: "/images/showreel-poster.webp", alt: "NUVIQ AI Studio" }] },
   alternates: { canonical: "https://nuviqaistudio.com/" },
 };
 import Link from "next/link";
@@ -47,6 +48,7 @@ export default function Home() {
             <div><b>70%</b><span>saved vs shoot</span></div>
             <div><b>2</b><span>revision rounds</span></div>
           </div>
+          <p className="hero-stats-note">*Based on typical shoot costs in Bangladesh.</p>
         </div>
       </section>
 
@@ -105,7 +107,7 @@ export default function Home() {
           <Link href="/services" className="btn btn-gold" data-reveal>Order now ↗</Link>
         </div>
         <div className="spotlight-frame" data-reveal>
-          <Showreel videoUrl="https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/spotlight-film.webm" control="volume" badgeClassName="spotlight-sound-badge" />
+          <Showreel videoUrl="https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/spotlight-film.webm" poster="/images/spotlight-poster.webp" control="volume" badgeClassName="spotlight-sound-badge" />
           <span className="spotlight-beam" aria-hidden="true" />
         </div>
       </div></section>

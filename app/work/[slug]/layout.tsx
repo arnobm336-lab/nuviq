@@ -11,6 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${title} — NUVIQ AI Studio`,
     description: `Watch the ${title} for ${brand}, made by NUVIQ AI Studio without a shoot.`,
     alternates: { canonical: `https://nuviqaistudio.com/work/${slug}` },
+    openGraph: { images: [{ url: (reel ?? film)?.poster ?? "/images/showreel-poster.webp", alt: title }] },
   };
 }
 export default function Layout({ children }: { children: React.ReactNode }) { return children; }

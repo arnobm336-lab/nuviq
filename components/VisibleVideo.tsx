@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { mp4Fallback } from "@/lib/video";
 
 /** Plays only while on screen; pauses when scrolled away. */
 export default function VisibleVideo({ src, poster }: { src: string; poster?: string }) {
@@ -13,7 +14,10 @@ export default function VisibleVideo({ src, poster }: { src: string; poster?: st
     return () => io.disconnect();
   }, []);
   return (
-    <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none"
-      controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()} />
+    <video ref={ref} poster={poster} muted loop playsInline preload="none"
+      controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()}>
+      <source src={src} type={src.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+      {mp4Fallback(src) && <source src={mp4Fallback(src)} type="video/mp4" />}
+    </video>
   );
 }

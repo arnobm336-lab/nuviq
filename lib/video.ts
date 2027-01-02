@@ -71,3 +71,6 @@ export function playerEmbed(src: VideoSource, opts?: { mutedAutoplay?: boolean }
   }
   return null;
 }
+
+// Safari/iPhone fallback: Cloudinary serves H.264 mp4 from the same asset
+export const mp4Fallback = (url?: string) => url && url.includes("res.cloudinary.com") && url.endsWith(".webm") ? url.replace(/\.webm$/, ".mp4") : undefined;

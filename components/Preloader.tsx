@@ -21,7 +21,7 @@ export default function Preloader() {
     const start = performance.now();
     let raf = 0;
     const tick = (t: number) => {
-      const p = Math.min(100, Math.round(((t - start) / 1700) * 100));
+      const p = Math.min(100, Math.round(((t - start) / 900) * 100));
       setProgress(p);
       if (p < 100) raf = requestAnimationFrame(tick);
       else finish();
@@ -31,7 +31,7 @@ export default function Preloader() {
       sessionStorage.setItem("nuviq-preloaded", "1");
       setPhase("out");
       document.body.style.overflow = "";
-      setTimeout(() => setPhase("gone"), 950);
+      setTimeout(() => setPhase("gone"), 300);
     };
     (window as unknown as { __nuviqSkip?: () => void }).__nuviqSkip = finish;
     return () => { cancelAnimationFrame(raf); document.body.style.overflow = ""; };

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About the Studio",
   description: "Meet the founders of NUVIQ AI Studio — human taste, AI speed. An AI advertising studio working with brands in Bangladesh and worldwide.",
+  openGraph: { images: [{ url: "/images/arnob-cofounder.webp", alt: "NUVIQ AI Studio" }] },
   alternates: { canonical: "https://nuviqaistudio.com/studio" },
 };
 import Link from "next/link";

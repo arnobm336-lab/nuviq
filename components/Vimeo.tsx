@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { parseVideo, previewEmbed } from "@/lib/video";
+import { parseVideo, previewEmbed, mp4Fallback } from "@/lib/video";
 import Link from "next/link";
 
 export type WorkItem = {
@@ -33,7 +33,7 @@ export function VimeoCard({ item, large, autoplay }: { item: WorkItem; large?: b
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={item.poster} alt={item.title} loading="lazy" />
           {((autoplay && visible) || hover) && src && (src.kind === "file" ? (
-            <video src={src.url} autoPlay muted loop playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()} />
+            <video autoPlay muted loop playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()}><source src={src.url} type={src.url.endsWith(".webm") ? "video/webm" : "video/mp4"} />{mp4Fallback(src.url) && <source src={mp4Fallback(src.url)} type="video/mp4" />}</video>
           ) : (
             <iframe title={`${item.title} preview`} src={previewEmbed(src) ?? undefined}
               allow="autoplay; fullscreen" loading="lazy" />

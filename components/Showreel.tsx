@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { parseVideo, playerEmbed } from "@/lib/video";
+import { parseVideo, playerEmbed, mp4Fallback } from "@/lib/video";
 
 /**
  * Autoplay-muted video with NO media controls.
@@ -91,6 +91,7 @@ export function Showreel({ videoUrl, poster, label = "Showreel — ", badgeClass
         <video ref={videoRef} autoPlay muted loop playsInline preload="auto" poster={poster} controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()}
           aria-label="NUVIQ showreel">
           <source src={videoUrl} type={videoUrl.endsWith(".webm") ? "video/webm" : "video/mp4"} />
+          {mp4Fallback(videoUrl) && <source src={mp4Fallback(videoUrl)} type="video/mp4" />}
         </video>
         {badge}
       </>

@@ -3,7 +3,7 @@ import { use, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { parseVideo, playerEmbed } from "@/lib/video";
+import { parseVideo, playerEmbed, mp4Fallback } from "@/lib/video";
 import { work, reels, films } from "@/lib/data";
 
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -47,7 +47,7 @@ export default function WorkCasePage({ params }: { params: Promise<{ slug: strin
           <p className="case-brand">NUVIQ <span>AI STUDIO</span></p>
           <div className={`case-player ${ratio === "9:16" ? "case-vertical" : ""}`}>
             {src && (src.kind === "file" ? (
-              <video src={src.url} autoPlay controls playsInline controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()} />
+              <video autoPlay controls playsInline poster={cur.poster} controlsList="nodownload" disablePictureInPicture draggable={false} onContextMenu={e => e.preventDefault()}><source src={src.url} type={src.url.endsWith(".webm") ? "video/webm" : "video/mp4"} />{mp4Fallback(src.url) && <source src={mp4Fallback(src.url)} type="video/mp4" />}</video>
             ) : (
               <iframe title={cur.title} src={playerEmbed(src) ?? undefined}
                 allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />

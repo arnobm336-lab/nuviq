@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "AI Commercials, Product Films & UGC Ads",
   description: "AI commercials, TVCs, OVCs, pop-up ads, UGC, product photography, logo, banner and packaging design — every service an ad needs, without a shoot.",
+  openGraph: { images: [{ url: "/images/services-hero.webp", alt: "NUVIQ AI Studio" }] },
   alternates: { canonical: "https://nuviqaistudio.com/services" },
 };
 import Link from "next/link";

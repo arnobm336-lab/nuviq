@@ -4,6 +4,7 @@ import { posts } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "Blog — AI Advertising Insights",
   description: "Guides on AI commercials, pricing and advertising strategy for brands in Bangladesh and worldwide, from NUVIQ AI Studio.",
+  openGraph: { images: [{ url: "/images/showreel-poster.webp", alt: "NUVIQ AI Studio" }] },
   alternates: { canonical: "https://nuviqaistudio.com/blog" },
 };
 const fmtDate = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
