@@ -65,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </div>
                 <div className="footer-col"><h4>Studio</h4><Link href="/work">Work</Link><Link href="/services">Services</Link><Link href="/pricing">Pricing</Link><Link href="/studio">About</Link></div>
                 <div className="footer-col"><h4>Services</h4><Link href="/services">AI Commercials</Link><Link href="/services">AI UGC Ads</Link><Link href="/services">Product Photoshoots</Link><Link href="/services">Motion &amp; Logo</Link></div>
-                <div className="footer-col"><h4>Start</h4><Link href="/contact">Book a call</Link><Link href="/contact">Get a quote</Link><Link href="/concepts">Design concepts</Link></div>
+                <div className="footer-col"><h4>Start</h4><Link href="/contact">Book a call</Link><Link href="/contact">Get a quote</Link><Link href="/concepts">Design concepts</Link><Link href="/blog">Blog</Link></div>
               </div>
               <div className="footer-base"><span>© {new Date().getFullYear()} NUVIQ AI Studio. All rights reserved.</span><span><Link href="/privacy">Privacy Policy</Link> · <Link href="/terms">Terms &amp; Conditions</Link></span><span>Dhaka · Working worldwide</span></div>
             </div>
