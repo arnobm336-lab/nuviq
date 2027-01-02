@@ -7543,3 +7543,9 @@ html[data-mode="dark"] .work-card .work-meta .chip{color:#fff!important;border-c
   .compare-mcell-nuviq{background:#171410;color:#fff;border-bottom:1px solid rgba(243,238,229,.12)}
   .compare-mobile .compare-mcell:nth-last-child(-n+2){border-bottom:0}
 }
+
+/* Mobile light mode: Nuviq column heading + text white (custom) */
+@media (max-width:680px){
+  html[data-mode="light"] .compare-mobile .compare-mcell-nuviq,
+  html[data-mode="light"] .compare-mobile h3.compare-mcell-nuviq{color:#ffffff!important}
+}
