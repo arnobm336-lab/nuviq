@@ -3,7 +3,7 @@
 // NEXT_PUBLIC_FEATURE_<UPPER_SNAKE_NAME>=true (e.g. NEXT_PUBLIC_FEATURE_VIEWFINDER_HERO=true).
 const flag = (env: string | undefined) => env === "true";
 export const features = {
-  viewfinderHero: flag(process.env.NEXT_PUBLIC_FEATURE_VIEWFINDER_HERO),
+  viewfinderHero: process.env.NEXT_PUBLIC_FEATURE_VIEWFINDER_HERO !== "false", // on by Arnob 2027-01-02
   studioLight: flag(process.env.NEXT_PUBLIC_FEATURE_STUDIO_LIGHT),
   beforeAfter: flag(process.env.NEXT_PUBLIC_FEATURE_BEFORE_AFTER),
   promptStrip: flag(process.env.NEXT_PUBLIC_FEATURE_PROMPT_STRIP),
