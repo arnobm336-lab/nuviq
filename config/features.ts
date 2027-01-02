@@ -9,7 +9,7 @@ export const features = {
   promptStrip: flag(process.env.NEXT_PUBLIC_FEATURE_PROMPT_STRIP),
   bentoServices: flag(process.env.NEXT_PUBLIC_FEATURE_BENTO_SERVICES), // removed by Arnob 2027-01-02
   pinnedProcess: flag(process.env.NEXT_PUBLIC_FEATURE_PINNED_PROCESS),
-  quoteCalculator: flag(process.env.NEXT_PUBLIC_FEATURE_QUOTE_CALCULATOR),
+  quoteCalculator: process.env.NEXT_PUBLIC_FEATURE_QUOTE_CALCULATOR !== "false", // on by Arnob 2027-01-02
   reelsCarousel: flag(process.env.NEXT_PUBLIC_FEATURE_REELS_CAROUSEL),
   caseStack: flag(process.env.NEXT_PUBLIC_FEATURE_CASE_STACK),
   filmGrain: flag(process.env.NEXT_PUBLIC_FEATURE_FILM_GRAIN),
