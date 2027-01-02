@@ -6,19 +6,20 @@ export const metadata: Metadata = {
   description: "Guides on AI commercials, pricing and advertising strategy for brands in Bangladesh and worldwide, from NUVIQ AI Studio.",
   alternates: { canonical: "https://nuviqaistudio.com/blog" },
 };
+const fmtDate = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 export default function BlogPage() {
   return (
-    <section className="section"><div className="wrap">
+    <section className="blog-page"><div className="blog-container">
       <p className="eyebrow" data-reveal>Blog</p>
-      <h1 data-reveal style={{ marginTop: 18 }}>AI advertising,<br />explained.</h1>
-      <div className="svc-grid" style={{ marginTop: 40 }}>
+      <h1 className="blog-heading" data-reveal>AI advertising,<br />explained.</h1>
+      <div className={`blog-grid ${posts.length >= 3 ? "blog-grid-3" : ""}`}>
         {posts.map(p => (
-          <article key={p.slug} className="svc-tile" data-reveal>
-            <p className="eyebrow">{p.date} · {p.readMins} min read</p>
-            <h2 style={{ margin: "10px 0" }}><Link href={`/blog/${p.slug}`}>{p.title}</Link></h2>
-            <p>{p.description}</p>
-            <Link href={`/blog/${p.slug}`} className="btn btn-ghost">Read article ↗</Link>
-          </article>
+          <Link key={p.slug} href={`/blog/${p.slug}`} className="blog-card" data-reveal>
+            <p className="blog-date">{fmtDate(p.date)} · {p.readMins} min read</p>
+            <h2 className="blog-card-title">{p.title}</h2>
+            <p className="blog-desc">{p.description}</p>
+            <span className="blog-btn">Read article ↗</span>
+          </Link>
         ))}
       </div>
     </div></section>
