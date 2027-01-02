@@ -16,7 +16,7 @@ export function parseVideo(input?: string | null): VideoSource | null {
   if (!raw) return null;
   if (/^\d+$/.test(raw)) return { kind: "vimeo", id: raw };
 
-  // Relative site path, e.g. /videos/reel-01.webm
+  // Relative site path, e.g. https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/reel-01.webm
   if (/^\//.test(raw) && /\.(mp4|webm|mov)(\?|$)/i.test(raw)) return { kind: "file", url: raw };
 
   let url: URL;

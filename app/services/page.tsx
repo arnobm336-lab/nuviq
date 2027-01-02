@@ -25,19 +25,19 @@ const SERVICE_IMAGES: Record<string, string> = {
 };
 
 const SERVICE_VIDEOS: Record<string, string> = {
-  "ai-commercial-30s": "/videos/service-ai-commercial-30s.webm",
-  "ai-commercial-60s": "/videos/service-ai-commercial-60s.webm",
-  "ai-ugc": "/videos/service-ai-ugc-ads.webm",
-  "product-photoshoot": "/videos/service-ai-product-photoshoot.webm",
-  "motion-logo": "/videos/service-motion-logo-animation.webm",
-  "content-partner": "/videos/service-content-partner.webm",
-  "logo-design": "/videos/service-logo-design.webm",
-  "banner-design": "/videos/service-banner-design-billboard.webm",
-  "product-design": "/videos/service-product-design.webm",
-  "packaging-design": "/videos/service-packaging-design.webm",
-  "service-creative-banner": "/videos/service-service-banner-salon-phone.webm",
-  "popup-design": "/videos/service-pop-up-design-corner-logo.webm",
-  "motion-video": "/videos/service-motion-video-tv-room.webm",
+  "ai-commercial-30s": "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/service-ai-commercial-30s.webm",
+  "ai-commercial-60s": "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/service-ai-commercial-60s.webm",
+  "ai-ugc": "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/service-ai-ugc-ads.webm",
+  "product-photoshoot": "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/service-ai-product-photoshoot.webm",
+  "motion-logo": "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/service-motion-logo-animation.webm",
+  "content-partner": "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/service-content-partner.webm",
+  "logo-design": "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/service-logo-design.webm",
+  "banner-design": "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/service-banner-design-billboard.webm",
+  "product-design": "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/service-product-design.webm",
+  "packaging-design": "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/service-packaging-design.webm",
+  "service-creative-banner": "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/service-service-banner-salon-phone.webm",
+  "popup-design": "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/service-pop-up-design-corner-logo.webm",
+  "motion-video": "https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/service-motion-video-tv-room.webm",
 };
 export default function ServicesPage() {
   return (

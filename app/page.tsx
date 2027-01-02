@@ -99,7 +99,7 @@ export default function Home() {
           <Link href="/services" className="btn btn-gold" data-reveal>Order now ↗</Link>
         </div>
         <div className="spotlight-frame" data-reveal>
-          <Showreel videoUrl="/videos/spotlight-film.webm" control="volume" badgeClassName="spotlight-sound-badge" />
+          <Showreel videoUrl="https://res.cloudinary.com/sbvkl5gm/video/upload/nuviq/videos/spotlight-film.webm" control="volume" badgeClassName="spotlight-sound-badge" />
           <span className="spotlight-beam" aria-hidden="true" />
         </div>
       </div></section>
