@@ -7523,3 +7523,10 @@ html[data-mode="dark"] .work-card .work-meta .chip{color:#fff!important;border-c
   .compare-mcol-nuviq h3{color:#fff!important}
   .compare-mcol-nuviq p{border-bottom:1px solid rgba(243,238,229,.12)}
 }
+
+/* Mobile light mode: Nuviq column text white */
+@media (max-width:680px){
+  html[data-mode="light"] .compare-mcol-nuviq,
+  html[data-mode="light"] .compare-mcol-nuviq h3,
+  html[data-mode="light"] .compare-mcol-nuviq p{color:#fff!important}
+}
