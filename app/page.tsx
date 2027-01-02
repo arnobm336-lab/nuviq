@@ -136,7 +136,7 @@ export default function Home() {
             return (
               <div key={w.title} className="phone-wrap" data-reveal>
                 <Link href={`/work/${w.slug}?ratio=9:16`} className={`phone-frame ${ph.cls}`} aria-label={`${w.title} on ${ph.name}`}>
-                  <VisibleVideo src={w.videoUrl} poster={w.poster} centerOnly={i === 1} />
+                  <VisibleVideo src={w.videoUrl} poster={w.poster} />
                   <span className="phone-notch" aria-hidden="true" />
                   <span className="phone-cam" aria-hidden="true" />
                 </Link>

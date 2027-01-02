@@ -24,9 +24,7 @@ export default function Effects() {
       touchMultiplier: 1.4,
       syncTouch: false,      // native touch scrolling on phones
     });
-    lenis.on("scroll", (e: { velocity?: number }) => { ScrollTrigger.update();
-      const v = Math.min(3, 1 + Math.abs(e.velocity || 0) / 12);
-      document.documentElement.style.setProperty("--marquee-speed", String(v)); });
+    lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);   // one clock for Lenis + GSAP = no jitter
     gsap.ticker.lagSmoothing(0);
