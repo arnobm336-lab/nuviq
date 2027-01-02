@@ -5,7 +5,7 @@ import LogoMark from "./LogoMark";
 import {DASHBOARD_ROUTES,QUICK_LINKS} from "@/lib/dashboard-routes";
 export default function DashboardShell({user,children}:{user:any;children:React.ReactNode}){
  const pathname=usePathname();const router=useRouter();
- const [collapsed,setCollapsed]=useState(false);const [drawer,setDrawer]=useState(false);
+ const [drawer,setDrawer]=useState(false);
  const [palette,setPalette]=useState(false);const [query,setQuery]=useState("");const [clock,setClock]=useState("");
  useEffect(()=>{const tick=()=>setClock(new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));tick();const i=setInterval(tick,1000);return()=>clearInterval(i)},[]);
  useEffect(()=>{const onKey=(e:KeyboardEvent)=>{
@@ -13,10 +13,9 @@ export default function DashboardShell({user,children}:{user:any;children:React.
    if(e.key==="Escape")setPalette(false)};addEventListener("keydown",onKey);return()=>removeEventListener("keydown",onKey)},[]);
  const results=DASHBOARD_ROUTES.filter(r=>r.label.toLowerCase().includes(query.toLowerCase()));
  const signOut=async()=>{await fetch("/api/auth/logout",{method:"POST"});window.location.href="/"};
- return <div className={`dash ${collapsed?"dash-collapsed":""}`}>
+ return <div className="dash">
   <aside className={`dash-side ${drawer?"open":""}`}>
-   <div className="dash-logo"><Link href="/"><LogoMark width={130}/></Link>
-    <button aria-label="Collapse sidebar" onClick={()=>setCollapsed(!collapsed)}>◧</button></div>
+   <div className="dash-logo"><Link href="/"><LogoMark width={130}/></Link></div>
    <button className="dash-search" onClick={()=>setPalette(true)}>⌕ Search <kbd>⌘K</kbd></button>
    <p className="dash-sec">General</p>
    <nav>{DASHBOARD_ROUTES.map(r=><Link key={r.href} href={r.href} onClick={()=>setDrawer(false)}
