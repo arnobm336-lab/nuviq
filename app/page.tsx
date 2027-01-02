@@ -154,6 +154,20 @@ export default function Home() {
             <div key={a} className="compare-row"><b>{a}</b><span>{b}</span><span className="compare-nuviq">✓ {c}</span></div>
           ))}
         </div>
+        <div className="compare-mobile" data-reveal>
+          <div className="compare-mbox compare-mbox-trad">
+            <h3>Traditional shoot</h3>
+            {[["Getting started", "Studio, crew, models, schedule"], ["Delivery", "2–4 weeks"], ["Revisions", "Reshoot, extra cost"], ["Monthly content", "One shoot, few assets"], ["Cost", "Shoot budget every time"]].map(([a, b]) => (
+              <div key={a} className="compare-mrow"><b>{a}</b><span>{b}</span></div>
+            ))}
+          </div>
+          <div className="compare-mbox compare-mbox-nuviq">
+            <h3>Nuviq Ai Studio</h3>
+            {[["Getting started", "✓ Send your product photos"], ["Delivery", "✓ First cut in days"], ["Revisions", "✓ 2 rounds included"], ["Monthly content", "✓ Videos + statics, every month"], ["Cost", "✓ One monthly partner plan"]].map(([a, b]) => (
+              <div key={a} className="compare-mrow"><b>{a}</b><span>{b}</span></div>
+            ))}
+          </div>
+        </div>
         <div className="compare-foot" data-reveal>
           <p>Same product. New story. Every month.</p>
           <Link href="/contact" className="btn compare-btn">Start with a call</Link>
@@ -162,7 +176,7 @@ export default function Home() {
 
       <section className="section" style={{ paddingTop: 0 }}><div className="wrap">
         <div className="section-head">
-          <div><p className="eyebrow" data-reveal>How it works</p><h2 data-reveal>How it works</h2></div>
+          <div><p className="eyebrow" data-reveal>How it works</p><h2 data-reveal>The Workflow</h2></div>
 
         </div>
         <div className="process">
