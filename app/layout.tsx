@@ -41,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5FGHM88Q" height="0" width="0" style={{ display: "none", visibility: "hidden" }} /></noscript>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-V5VRXQSHBS" strategy="afterInteractive" />
         <Script id="ga4" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-V5VRXQSHBS');`}</Script>
+        <Script id="clarity" strategy="afterInteractive">{`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","102pk7cjt69");`}</Script>
         <CurrencyProvider>
           <Preloader />
           <MediaGuard /><Magnetic />
