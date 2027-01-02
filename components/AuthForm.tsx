@@ -22,9 +22,6 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
         <button className="auth-social auth-google" onClick={() => social("google")}>
           <span className="auth-g">G</span> Continue with Gmail
         </button>
-        <button className="auth-social auth-x" onClick={() => social("twitter")}>
-          <span className="auth-xlogo">𝕏</span> Continue with X
-        </button>
         <div className="auth-divider"><span>or with email</span></div>
         <form onSubmit={async e => { e.preventDefault(); setMsg("Please wait…");
           const fd = new FormData(e.currentTarget);
