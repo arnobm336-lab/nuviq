@@ -14,6 +14,8 @@ import VisibleVideo from "@/components/VisibleVideo";
 import { Showreel } from "@/components/Showreel";
 import Faq from "@/components/Faq";
 import Testimonials from "@/components/Testimonials";
+import ViewfinderHero from "@/components/features/viewfinder-hero/ViewfinderHero";
+import { features } from "@/config/features";
 import { services, work, processSteps, showreel, slideImages, reels, films } from "@/lib/data";
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -22,6 +24,7 @@ export default function Home() {
     <>
       <section className="video-first">
         <Showreel videoUrl={showreel.videoUrl} poster={showreel.poster} control="both" />
+        {features.viewfinderHero && <ViewfinderHero />}
         <div className="scroll-hint">Scroll</div>
       </section>
 

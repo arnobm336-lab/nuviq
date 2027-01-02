@@ -6,7 +6,7 @@ Full-rollback point: commit `c61a374` (state before this foundation; tag `pre-up
 | Feature | Flag | Branch | Files | Revert |
 |---|---|---|---|---|
 | Foundation | — | main | `config/features.ts`, `lib/hooks.ts`, `docs/FEATURES.md`, `app/layout.tsx`, `app/globals.css` | git revert |
-| Viewfinder hero | `viewfinderHero` | feat/viewfinder-hero | — | flag off |
+| Viewfinder hero | `viewfinderHero` | main | `components/features/viewfinder-hero/`, mount in `app/page.tsx` | flag off |
 | Studio light | `studioLight` | feat/studio-light | — | flag off |
 | Before/After | `beforeAfter` | feat/before-after | — | flag off |
 | Prompt-to-film strip | `promptStrip` | feat/prompt-strip | — | flag off |
