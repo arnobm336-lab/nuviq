@@ -7499,3 +7499,5 @@ html[data-mode="dark"] .work-card .work-meta .chip{color:#fff!important;border-c
   .pricing-scope .cards .addon-check span{font-size:.68rem!important;letter-spacing:0}
   .pricing-scope .cards .addon-check{gap:8px}
 }
+
+.auth-msg{text-align:center}
